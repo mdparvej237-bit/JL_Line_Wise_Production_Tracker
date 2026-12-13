@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JL_Line_Wise_Production_Tracker</title>
+  <style>
+    :root {
+      --bg-main: #eef7f9;
+      --bg-card: #ffffff;
+      --bg-soft: #f5fbfc;
+      --primary: #0ea5a4;
+      --primary-dark: #0f766e;
+      --accent-blue: #0284c7;
+      --accent-mint: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-coral: #f97316;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #d8ecef;
+      --shadow: 0 6px 20px rgba(14, 116, 144, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: linear-gradient(180deg, #e8f6f8 0%, #f4fafb 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: var(--primary-dark);
+      word-break: break-word;
+    }
+
+    .brand-badge {
+      background: #e0f2fe;
+      color: var(--accent-blue);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #f8fcfd;
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #0d9488);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 22px auto;
+      padding: 0 20px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2-split { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.14);
+    }
+
+    input[readonly] {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .sub-wh-box {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .sub-wh-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 10px;
+    }
+
+    .calc-card {
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid transparent;
+    }
+
+    .calc-sah { background: #e0f2fe; border-color: #bae6fd; }
+    .calc-wh  { background: #ccfbf1; border-color: #99f6e4; }
+    .calc-eff { background: #ffedd5; border-color: #fed7aa; }
+
+    .calc-label { font-size: 12.5px; font-weight: 700; color: #334155; }
+    .calc-val   { font-size: 26px; font-weight: 800; margin: 4px 0; color: #0f172a; }
+    .calc-sub   { font-size: 11.5px; color: #475569; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Buyer Folders */
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .folder-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .folder-card:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .folder-card.active {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14);
+    }
+
+    .folder-icon { font-size: 20px; margin-bottom: 6px; }
+    .folder-name { font-weight: 700; font-size: 14px; color: #0f172a; }
+    .folder-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f0f9ff;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+
+    tr.subtotal-row td {
+      background: #f0fdf4;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    tr.grandtotal-row td {
+      background: #e0f2fe;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .badge-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f766e;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.3);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>JL_Line_Wise_Production_Tracker</span>
+      <span class="brand-badge">Smart Hub</span>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-tab="entry" onclick="switchTab('entry')">Floor Production Entry</button>
+      <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">Admin SMV & Buyer Folders</button>
+      <button class="nav-btn" data-tab="performance" onclick="switchTab('performance')">Line Wise Performance</button>
+      <button class="nav-btn" data-tab="details" onclick="switchTab('details')">Line Wise Production Details</button>
+    </nav>
+
+    <div class="sync-pill">
+      <span class="dot"></span>
+      <span id="syncStatusText">Live Sync Ready</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- TAB 1: FLOOR ENTRY -->
+    <section id="tab-entry" class="tab-section">
+      <div class="page-header">
+        <h1 class="page-title">Floor Production Entry</h1>
+        <span class="badge-warn" id="smvSyncSpeed">SMV Auto-Sync: &lt; 1 sec</span>
+      </div>
+
+      <div class="card">
+        <div class="section-label">1. Select Date, Line, Buyer & Style</div>
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="entryDate">Date</label>
+            <input type="date" id="entryDate" />
+          </div>
+          <div class="form-group">
+            <label for="entryLine">Line</label>
+            <select id="entryLine">
+              <option value="Line-01">Line-01</option>
+              <option value="Line-02">Line-02</option>
+              <option value="Line-03">Line-03</option>
+              <option value="Line-04">Line-04</option>
+              <option value="Line-05">Line-05</option>
+              <option value="Line-06">Line-06</option>
+              <option value="2nd Linking">2nd Linking</option>
+              <option value="Line-01 (2nd Linking)">Line-01 (2nd Linking)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="entryBuyer">Buyer</label>
+            <select id="entryBuyer" onchange="onBuyerChange()">
+              <option value="">-- Select Buyer --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="entryStyle">Style</label>
+            <select id="entryStyle" onchange="onStyleChange()">
+              <option value="">-- Select Style --</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2-split">
+        <div class="card">
+          <div class="section-label">2. Production, Manpower & Working Hour Inputs</div>
+          <div class="grid-4" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <div class="form-group">
+              <label for="entrySMV">SMV (Auto)</label>
+              <input type="number" step="0.01" id="entrySMV" readonly placeholder="0.00" />
+            </div>
+            <div class="form-group">
+              <label for="entryProd">Total Production</label>
+              <input type="number" step="1" id="entryProd" oninput="calculateLive()" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="entryMP">Total MP</label>
+              <input type="number" step="1" id="entryMP" oninput="calculateLive()" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="entryWH">W.H (Hours)</label>
+              <input type="number" step="0.1" id="entryWH" oninput="calculateLive()" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="sub-wh-box">
+            <div class="sub-wh-title">Sub W.H (Early Leave / Partial Duty Adjustment)</div>
+            <div class="grid-3" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="form-group">
+                <label for="entrySubMP">Sub MP (Early Leave Count)</label>
+                <input type="number" step="1" id="entrySubMP" oninput="calculateLive()" placeholder="0" />
+              </div>
+              <div class="form-group">
+                <label for="entrySubWH">Sub W.H (Duty Hours)</label>
+                <input type="number" step="0.1" id="entrySubWH" oninput="calculateLive()" placeholder="0" />
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button class="btn-primary" id="btnSubmitEntry" onclick="submitProductionEntry()">Submit to Google Sheet</button>
+            <button class="btn-secondary" onclick="resetEntryForm()">Clear Inputs</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">3. Live Auto Calculations</div>
+          <div class="grid-3" style="grid-template-columns: 1fr;">
+            <div class="calc-card calc-sah">
+              <div class="calc-label">Total SAH</div>
+              <div class="calc-val" id="liveSAH">0.00</div>
+              <div class="calc-sub">Formula: (Total Production × SMV) ÷ 60</div>
+            </div>
+            <div class="calc-card calc-wh">
+              <div class="calc-label">Total W.H</div>
+              <div class="calc-val" id="liveTotalWH">0.00</div>
+              <div class="calc-sub" id="whFormulaNote">Formula: (MP × W.H) + (Sub MP × Sub W.H)</div>
+            </div>
+            <div class="calc-card calc-eff">
+              <div class="calc-label">Efficiency %</div>
+              <div class="calc-val" id="liveEfficiency">0.00%</div>
+              <div class="calc-sub">Formula: (Total SAH ÷ Total W.H) × 100</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">
+          <span>Recent Floor Entries (Synced with Google Sheet)</span>
+          <button class="btn-secondary" onclick="refreshAllData(true)">Refresh Now</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Line</th>
+                <th>Buyer</th>
+                <th>Style</th>
+                <th>SMV</th>
+                <th>Total Production</th>
+                <th>Total SAH</th>
+                <th>Total W.H</th>
+                <th>TTL MP</th>
+                <th>W.H</th>
+                <th>Efficiency</th>
+              </tr>
+            </thead>
+            <tbody id="recentEntriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ADMIN SMV & BUYER FOLDERS -->
+    <section id="tab-admin" class="tab-section hidden">
+      <div class="page-header">
+        <h1 class="page-title">Admin SMV & Buyer Folders</h1>
+      </div>
+
+      <div class="grid-2-split">
+        <div class="card">
+          <div class="section-label">Add / Edit Style SMV</div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="adminBuyer">Buyer Name (New or Existing)</label>
+            <input type="text" id="adminBuyer" list="buyerDatalist" placeholder="e.g. H&M, Zara, Next" />
+            <datalist id="buyerDatalist"></datalist>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="adminStyle">Style No / Code</label>
+            <input type="text" id="adminStyle" placeholder="e.g. HM-2026-SW-04" />
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="adminDesc">Style Details / Description (Optional)</label>
+            <input type="text" id="adminDesc" placeholder="e.g. 12GG Crewneck Sweater" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="adminSMV">SMV (Minutes)</label>
+            <input type="number" step="0.01" id="adminSMV" placeholder="e.g. 14.50" />
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-primary" onclick="saveAdminSMV()">Save Style & SMV</button>
+            <button class="btn-secondary" onclick="clearAdminForm()">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">
+            <span>Buyer Folders & Style Search</span>
+            <input type="text" id="adminSearchInput" oninput="renderAdminFoldersAndTable()" placeholder="Search style or buyer..." style="max-width: 240px; padding: 7px 11px; font-size: 13px;" />
+          </div>
+
+          <div class="folders-grid" id="buyerFoldersContainer"></div>
+
+          <div class="section-label" id="activeFolderTitle">All Buyer Styles</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Buyer Folder</th>
+                  <th>Style</th>
+                  <th>Details</th>
+                  <th>SMV</th>
+                  <th>Updated</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminStyleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LINE WISE PERFORMANCE -->
+    <section id="tab-performance" class="tab-section hidden">
+      <div class="page-header">
+        <h1 class="page-title">Line Wise Performance</h1>
+        <span class="badge-warn">2nd Linking Excluded from Performance Summary</span>
+      </div>
+
+      <div class="card">
+        <div class="grid-4" style="align-items: end;">
+          <div class="form-group">
+            <label for="perfFromDate">From Date</label>
+            <input type="date" id="perfFromDate" onchange="renderPerformanceTable()" />
+          </div>
+          <div class="form-group">
+            <label for="perfToDate">To Date</label>
+            <input type="date" id="perfToDate" onchange="renderPerformanceTable()" />
+          </div>
+          <div class="form-group">
+            <button class="btn-secondary" onclick="resetPerfDates()">Show All Dates</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Line Wise Performance Summary (Excluding 2nd Linking)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Line</th>
+                <th>Total Production</th>
+                <th>Total SAH</th>
+                <th>Total W.H</th>
+                <th>Avg W.H</th>
+                <th>Efficiency (%)</th>
+              </tr>
+            </thead>
+            <tbody id="performanceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LINE WISE PRODUCTION DETAILS -->
+    <section id="tab-details" class="tab-section hidden">
+      <div class="page-header">
+        <h1 class="page-title">Line Wise Production Details</h1>
+        <span class="brand-badge">Date-Wise Style Production Only</span>
+      </div>
+
+      <div class="card">
+        <div class="grid-4" style="align-items: end;">
+          <div class="form-group">
+            <label for="detailLine">Select Line</label>
+            <select id="detailLine" onchange="renderProductionDetails()">
+              <option value="ALL">All Lines</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="detailFromDate">From Date</label>
+            <input type="date" id="detailFromDate" onchange="renderProductionDetails()" />
+          </div>
+          <div class="form-group">
+            <label for="detailToDate">To Date</label>
+            <input type="date" id="detailToDate" onchange="renderProductionDetails()" />
+          </div>
+          <div class="form-group">
+            <button class="btn-secondary" onclick="resetDetailFilters()">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Date Wise Style Production (Production Pcs Only)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Buyer</th>
+                <th>Style</th>
+                <th>Production (Pcs)</th>
+              </tr>
+            </thead>
+            <tbody id="productionDetailsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqkA1SACKLmEZT4wGUAKQ9rB9RCXtYP7DmMZjD4ZI_oa98IUHXU8O0oeVZQwTZ-LFYyA/exec";
+
+    let appState = {
+      styles: [],
+      entries: [],
+      selectedBuyerFolder: "ALL"
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      setTimeout(() => box.classList.remove("show"), 2600);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      if (tabName === "performance") renderPerformanceTable();
+      if (tabName === "details") renderProductionDetails();
+      if (tabName === "admin") renderAdminFoldersAndTable();
+    }
+
+    function loadFromLocalCache() {
+      try {
+        const cached = localStorage.getItem("jl_line_wise_prod_tracker_v1");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          appState.styles = parsed.styles || [];
+          appState.entries = parsed.entries || [];
+          populateBuyerAndStyleDropdowns();
+          renderRecentEntries();
+          renderAdminFoldersAndTable();
+          renderPerformanceTable();
+          renderProductionDetails();
+        }
+      } catch (e) {}
+    }
+
+    function saveToLocalCache() {
+      try {
+        localStorage.setItem("jl_line_wise_prod_tracker_v1", JSON.stringify({
+          styles: appState.styles,
+          entries: appState.entries
+        }));
+      } catch (e) {}
+    }
+
+    async function refreshAllData(showMsg = false) {
+      const startTime = performance.now();
+      try {
+        const res = await fetch(APPS_SCRIPT_URL + "?action=getAll&t=" + Date.now());
+        const data = await res.json();
+        if (data.status === "success") {
+          appState.styles = data.styles || [];
+          appState.entries = data.entries || [];
+          saveToLocalCache();
+          populateBuyerAndStyleDropdowns();
+          renderRecentEntries();
+          renderAdminFoldersAndTable();
+          renderPerformanceTable();
+          renderProductionDetails();
+
+          const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+          document.getElementById("smvSyncSpeed").textContent = `SMV Synced in ${elapsed}s`;
+          document.getElementById("syncStatusText").textContent = "Google Sheet Synced";
+          if (showMsg) showToast("Synced with Google Sheet");
+        }
+      } catch (err) {
+        document.getElementById("syncStatusText").textContent = "Offline / Cache Mode";
+      }
+    }
+
+    function populateBuyerAndStyleDropdowns() {
+      const buyers = [...new Set(appState.styles.map(s => s.buyer).filter(Boolean))].sort();
+      const buyerSelect = document.getElementById("entryBuyer");
+      const currentBuyer = buyerSelect.value;
+
+      buyerSelect.innerHTML = '<option value="">-- Select Buyer --</option>';
+      buyers.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        opt.textContent = b;
+        buyerSelect.appendChild(opt);
+      });
+
+      const datalist = document.getElementById("buyerDatalist");
+      datalist.innerHTML = "";
+      buyers.forEach(b => {
+        const o = document.createElement("option");
+        o.value = b;
+        datalist.appendChild(o);
+      });
+
+      if (currentBuyer && buyers.includes(currentBuyer)) {
+        buyerSelect.value = currentBuyer;
+      }
+      onBuyerChange();
+
+      const linesFromEntries = [...new Set(appState.entries.map(e => e.line).filter(Boolean))];
+      const defaultLines = ["Line-01", "Line-02", "Line-03", "Line-04", "Line-05", "Line-06", "2nd Linking", "Line-01 (2nd Linking)"];
+      const allLines = [...new Set([...defaultLines, ...linesFromEntries])];
+      const detailLineSelect = document.getElementById("detailLine");
+      const prevDetailLine = detailLineSelect.value || "ALL";
+      detailLineSelect.innerHTML = '<option value="ALL">All Lines</option>';
+      allLines.forEach(ln => {
+        const op = document.createElement("option");
+        op.value = ln;
+        op.textContent = ln;
+        detailLineSelect.appendChild(op);
+      });
+      detailLineSelect.value = prevDetailLine;
+    }
+
+    function onBuyerChange() {
+      const buyer = document.getElementById("entryBuyer").value;
+      const styleSelect = document.getElementById("entryStyle");
+      const currentStyle = styleSelect.value;
+
+      const filteredStyles = buyer
+        ? appState.styles.filter(s => s.buyer === buyer)
+        : appState.styles;
+
+      styleSelect.innerHTML = '<option value="">-- Select Style --</option>';
+      filteredStyles.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.style;
+        opt.dataset.buyer = item.buyer;
+        opt.dataset.smv = item.smv;
+        opt.textContent = buyer ? item.style : `${item.style} (${item.buyer})`;
+        styleSelect.appendChild(opt);
+      });
+
+      if (currentStyle && filteredStyles.some(x => x.style === currentStyle)) {
+        styleSelect.value = currentStyle;
+      }
+      onStyleChange();
+    }
+
+    function onStyleChange() {
+      const t0 = performance.now();
+      const styleSelect = document.getElementById("entryStyle");
+      const buyerSelect = document.getElementById("entryBuyer");
+      const selectedStyle = styleSelect.value;
+      const selectedBuyer = buyerSelect.value;
+
+      let matched = null;
+      if (selectedStyle) {
+        matched = appState.styles.find(s =>
+          s.style === selectedStyle && (!selectedBuyer || s.buyer === selectedBuyer)
+        ) || appState.styles.find(s => s.style === selectedStyle);
+      }
+
+      if (matched) {
+        if (!selectedBuyer) {
+          buyerSelect.value = matched.buyer;
+        }
+        document.getElementById("entrySMV").value = Number(matched.smv).toFixed(2);
+      } else {
+        document.getElementById("entrySMV").value = "";
+      }
+
+      const ms = (performance.now() - t0).toFixed(0);
+      document.getElementById("smvSyncSpeed").textContent = `SMV Updated in ${ms}ms (< 1s)`;
+      calculateLive();
+    }
+
+    function calculateLive() {
+      const smv = parseFloat(document.getElementById("entrySMV").value) || 0;
+      const prod = parseFloat(document.getElementById("entryProd").value) || 0;
+      const mp = parseFloat(document.getElementById("entryMP").value) || 0;
+      const wh = parseFloat(document.getElementById("entryWH").value) || 0;
+      const subMP = parseFloat(document.getElementById("entrySubMP").value) || 0;
+      const subWH = parseFloat(document.getElementById("entrySubWH").value) || 0;
+
+      const totalSAH = (prod * smv) / 60;
+      const baseWH = mp * wh;
+      const extraSubWH = subMP * subWH;
+      const totalWH = baseWH + extraSubWH;
+      const effPct = totalWH > 0 ? (totalSAH / totalWH) * 100 : 0;
+
+      document.getElementById("liveSAH").textContent = totalSAH.toFixed(2);
+      document.getElementById("liveTotalWH").textContent = totalWH.toFixed(2);
+      document.getElementById("liveEfficiency").textContent = effPct.toFixed(2) + "%";
+
+      if (subMP > 0 || subWH > 0) {
+        document.getElementById("whFormulaNote").textContent =
+          `(${mp} × ${wh}) + (${subMP} × ${subWH}) = ${baseWH.toFixed(1)} + ${extraSubWH.toFixed(1)} = ${totalWH.toFixed(2)}`;
+      } else {
+        document.getElementById("whFormulaNote").textContent =
+          `Formula: (${mp} × ${wh}) + (${subMP} × ${subWH})`;
+      }
+    }
+
+    async function submitProductionEntry() {
+      const date = document.getElementById("entryDate").value;
+      const line = document.getElementById("entryLine").value;
+      const buyer = document.getElementById("entryBuyer").value.trim();
+      const style = document.getElementById("entryStyle").value.trim();
+      const smv = parseFloat(document.getElementById("entrySMV").value) || 0;
+      const totalProduction = parseFloat(document.getElementById("entryProd").value) || 0;
+      const ttlMP = parseFloat(document.getElementById("entryMP").value) || 0;
+      const wh = parseFloat(document.getElementById("entryWH").value) || 0;
+      const subMP = parseFloat(document.getElementById("entrySubMP").value) || 0;
+      const subWH = parseFloat(document.getElementById("entrySubWH").value) || 0;
+
+      if (!line || !buyer || !style || totalProduction <= 0 || smv <= 0) {
+        showToast("Please select Buyer, Style (with SMV) and enter Production");
+        return;
+      }
+
+      const totalSAH = Number(((totalProduction * smv) / 60).toFixed(2));
+      const totalWH = Number(((ttlMP * wh) + (subMP * subWH)).toFixed(2));
+      const efficiency = totalWH > 0 ? Number(((totalSAH / totalWH) * 100).toFixed(2)) : 0;
+
+      const newEntry = {
+        line, buyer, style, smv, totalProduction,
+        totalSAH, totalWH, ttlMP, wh, efficiency,
+        date, subMP, subWH
+      };
+
+      appState.entries.push(newEntry);
+      saveToLocalCache();
+      renderRecentEntries();
+      renderPerformanceTable();
+      renderProductionDetails();
+      showToast("Saved & syncing to Google Sheet...");
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "addProduction", ...newEntry })
+        });
+        setTimeout(() => refreshAllData(false), 1200);
+      } catch (e) {}
+    }
+
+    function resetEntryForm() {
+      document.getElementById("entryProd").value = "";
+      document.getElementById("entryMP").value = "";
+      document.getElementById("entryWH").value = "";
+      document.getElementById("entrySubMP").value = "";
+      document.getElementById("entrySubWH").value = "";
+      calculateLive();
+    }
+
+    function renderRecentEntries() {
+      const tbody = document.getElementById("recentEntriesBody");
+      const latest = [...appState.entries].reverse().slice(0, 20);
+      if (!latest.length) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#64748b;">No production entries yet</td></tr>';
+        return;
+      }
+      tbody.innerHTML = latest.map(r => `
+        <tr>
+          <td>${r.date || "-"}</td>
+          <td><strong>${r.line}</strong></td>
+          <td>${r.buyer}</td>
+          <td>${r.style}</td>
+          <td>${Number(r.smv).toFixed(2)}</td>
+          <td>${Number(r.totalProduction).toLocaleString()}</td>
+          <td>${Number(r.totalSAH).toFixed(2)}</td>
+          <td>${Number(r.totalWH).toFixed(2)}</td>
+          <td>${r.ttlMP}</td>
+          <td>${r.wh}</td>
+          <td><strong>${Number(r.efficiency).toFixed(2)}%</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    async function saveAdminSMV() {
+      const buyer = document.getElementById("adminBuyer").value.trim();
+      const style = document.getElementById("adminStyle").value.trim();
+      const description = document.getElementById("adminDesc").value.trim();
+      const smv = parseFloat(document.getElementById("adminSMV").value);
+
+      if (!buyer || !style || isNaN(smv) || smv <= 0) {
+        showToast("Enter valid Buyer, Style and SMV");
+        return;
+      }
+
+      const nowStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      const idx = appState.styles.findIndex(s =>
+        s.buyer.toLowerCase() === buyer.toLowerCase() && s.style.toLowerCase() === style.toLowerCase()
+      );
+
+      const record = { buyer, style, description, smv, updatedAt: nowStr };
+      if (idx >= 0) {
+        appState.styles[idx] = record;
+      } else {
+        appState.styles.push(record);
+      }
+
+      appState.selectedBuyerFolder = buyer;
+      saveToLocalCache();
+      populateBuyerAndStyleDropdowns();
+      onStyleChange();
+      renderAdminFoldersAndTable();
+      showToast(`Saved ${style} (${smv}) under ${buyer}`);
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "saveSMV", ...record })
+        });
+      } catch (e) {}
+    }
+
+    function editAdminStyle(buyer, style) {
+      const item = appState.styles.find(s => s.buyer === buyer && s.style === style);
+      if (!item) return;
+      document.getElementById("adminBuyer").value = item.buyer;
+      document.getElementById("adminStyle").value = item.style;
+      document.getElementById("adminDesc").value = item.description || "";
+      document.getElementById("adminSMV").value = item.smv;
+      document.getElementById("adminStyle").focus();
+    }
+
+    async function deleteAdminStyle(buyer, style) {
+      if (!confirm(`Delete style "${style}" from "${buyer}"?`)) return;
+      appState.styles = appState.styles.filter(s => !(s.buyer === buyer && s.style === style));
+      saveToLocalCache();
+      populateBuyerAndStyleDropdowns();
+      onStyleChange();
+      renderAdminFoldersAndTable();
+      showToast("Style deleted");
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "deleteSMV", buyer, style })
+        });
+      } catch (e) {}
+    }
+
+    function clearAdminForm() {
+      document.getElementById("adminBuyer").value = "";
+      document.getElementById("adminStyle").value = "";
+      document.getElementById("adminDesc").value = "";
+      document.getElementById("adminSMV").value = "";
+    }
+
+    function renderAdminFoldersAndTable() {
+      const searchQ = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
+      const buyers = [...new Set(appState.styles.map(s => s.buyer).filter(Boolean))].sort();
+
+      const folderContainer = document.getElementById("buyerFoldersContainer");
+      let folderHtml = `
+        <div class="folder-card ${appState.selectedBuyerFolder === "ALL" ? "active" : ""}" onclick="selectBuyerFolder('ALL')">
+          <div class="folder-icon">📁</div>
+          <div class="folder-name">All Buyers</div>
+          <div class="folder-meta">${appState.styles.length} Styles</div>
+        </div>
+      `;
+
+      buyers.forEach(b => {
+        const count = appState.styles.filter(s => s.buyer === b).length;
+        const activeClass = appState.selectedBuyerFolder === b ? "active" : "";
+        folderHtml += `
+          <div class="folder-card ${activeClass}" onclick="selectBuyerFolder('${escapeJs(b)}')">
+            <div class="folder-icon">📂</div>
+            <div class="folder-name">${escapeHtml(b)}</div>
+            <div class="folder-meta">${count} ${count === 1 ? "Style" : "Styles"}</div>
+          </div>
+        `;
+      });
+      folderContainer.innerHTML = folderHtml;
+
+      document.getElementById("activeFolderTitle").textContent =
+        appState.selectedBuyerFolder === "ALL" ? "All Buyer Styles" : `${appState.selectedBuyerFolder} Folder — Style List`;
+
+      const filtered = appState.styles.filter(item => {
+        const matchFolder = appState.selectedBuyerFolder === "ALL" || item.buyer === appState.selectedBuyerFolder;
+        const matchSearch = !searchQ ||
+          item.buyer.toLowerCase().includes(searchQ) ||
+          item.style.toLowerCase().includes(searchQ) ||
+          (item.description || "").toLowerCase().includes(searchQ);
+        return matchFolder && matchSearch;
+      });
+
+      const tbody = document.getElementById("adminStyleTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;">No matching style found</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td><strong>${escapeHtml(item.buyer)}</strong></td>
+          <td>${escapeHtml(item.style)}</td>
+          <td>${escapeHtml(item.description || "-")}</td>
+          <td><strong>${Number(item.smv).toFixed(2)}</strong></td>
+          <td>${escapeHtml(item.updatedAt || "-")}</td>
+          <td>
+            <button class="btn-edit" onclick="editAdminStyle('${escapeJs(item.buyer)}', '${escapeJs(item.style)}')">Edit</button>
+            <button class="btn-del" onclick="deleteAdminStyle('${escapeJs(item.buyer)}', '${escapeJs(item.style)}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function selectBuyerFolder(buyer) {
+      appState.selectedBuyerFolder = buyer;
+      renderAdminFoldersAndTable();
+    }
+
+    function renderPerformanceTable() {
+      const fromD = document.getElementById("perfFromDate").value;
+      const toD = document.getElementById("perfToDate").value;
+      const tbody = document.getElementById("performanceTableBody");
+
+      const map = {};
+      appState.entries.forEach(e => {
+        const line = (e.line || "").trim();
+        if (!line) return;
+
+        if (line.toLowerCase().includes("2nd linking") || line.toLowerCase().includes("2nd likning")) {
+          return;
+        }
+
+        if (fromD && e.date && e.date < fromD) return;
+        if (toD && e.date && e.date > toD) return;
+
+        if (!map[line]) {
+          map[line] = { prod: 0, sah: 0, wh: 0, whSum: 0, count: 0 };
+        }
+        map[line].prod += Number(e.totalProduction) || 0;
+        map[line].sah += Number(e.totalSAH) || 0;
+        map[line].wh += Number(e.totalWH) || 0;
+        map[line].whSum += Number(e.wh) || 0;
+        map[line].count += 1;
+      });
+
+      const lines = Object.keys(map).sort();
+      if (!lines.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;">No line performance data available</td></tr>';
+        return;
+      }
+
+      let grandProd = 0, grandSAH = 0, grandWH = 0, grandAvgSum = 0;
+
+      const rowsHtml = lines.map(line => {
+        const d = map[line];
+        const avgWH = d.count > 0 ? d.whSum / d.count : 0;
+        const eff = d.wh > 0 ? (d.sah / d.wh) * 100 : 0;
+
+        grandProd += d.prod;
+        grandSAH += d.sah;
+        grandWH += d.wh;
+        grandAvgSum += avgWH;
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(line)}</strong></td>
+            <td>${d.prod.toLocaleString()}</td>
+            <td>${d.sah.toFixed(2)}</td>
+            <td>${d.wh.toFixed(2)}</td>
+            <td>${avgWH.toFixed(2)}</td>
+            <td><strong>${eff.toFixed(2)}%</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      const totalEff = grandWH > 0 ? (grandSAH / grandWH) * 100 : 0;
+      const totalAvgWH = lines.length > 0 ? grandAvgSum / lines.length : 0;
+
+      tbody.innerHTML = rowsHtml + `
+        <tr class="grandtotal-row">
+          <td>Total / Avg</td>
+          <td>${grandProd.toLocaleString()}</td>
+          <td>${grandSAH.toFixed(2)}</td>
+          <td>${grandWH.toFixed(2)}</td>
+          <td>${totalAvgWH.toFixed(2)}</td>
+          <td>${totalEff.toFixed(2)}%</td>
+        </tr>
+      `;
+    }
+
+    function resetPerfDates() {
+      document.getElementById("perfFromDate").value = "";
+      document.getElementById("perfToDate").value = "";
+      renderPerformanceTable();
+    }
+
+    function renderProductionDetails() {
+      const selectedLine = document.getElementById("detailLine").value;
+      const fromD = document.getElementById("detailFromDate").value;
+      const toD = document.getElementById("detailToDate").value;
+      const tbody = document.getElementById("productionDetailsBody");
+
+      const filtered = appState.entries.filter(e => {
+        if (selectedLine !== "ALL" && e.line !== selectedLine) return false;
+        if (fromD && e.date && e.date < fromD) return false;
+        if (toD && e.date && e.date > toD) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b;">No production records found for selected filter</td></tr>';
+        return;
+      }
+
+      const byDate = {};
+      filtered.forEach(item => {
+        const dt = item.date || "Unscheduled Date";
+        if (!byDate[dt]) byDate[dt] = {};
+        const key = `${item.buyer}|||${item.style}`;
+        byDate[dt][key] = (byDate[dt][key] || 0) + (Number(item.totalProduction) || 0);
+      });
+
+      const sortedDates = Object.keys(byDate).sort();
+      let html = "";
+      let grandTotalPcs = 0;
+
+      sortedDates.forEach(dt => {
+        let dayTotal = 0;
+        const styleKeys = Object.keys(byDate[dt]);
+        styleKeys.forEach(k => {
+          const [buyer, style] = k.split("|||");
+          const pcs = byDate[dt][k];
+          dayTotal += pcs;
+          html += `
+            <tr>
+              <td>${escapeHtml(dt)}</td>
+              <td>${escapeHtml(buyer)}</td>
+              <td>${escapeHtml(style)}</td>
+              <td><strong>${pcs.toLocaleString()} Pcs</strong></td>
+            </tr>
+          `;
+        });
+        grandTotalPcs += dayTotal;
+        html += `
+          <tr class="subtotal-row">
+            <td>Subtotal (${escapeHtml(dt)})</td>
+            <td>-</td>
+            <td>-</td>
+            <td>${dayTotal.toLocaleString()} Pcs</td>
+          </tr>
+        `;
+      });
+
+      html += `
+        <tr class="grandtotal-row">
+          <td>Grand Total</td>
+          <td>-</td>
+          <td>-</td>
+          <td>${grandTotalPcs.toLocaleString()} Pcs</td>
+        </tr>
+      `;
+
+      tbody.innerHTML = html;
+    }
+
+    function resetDetailFilters() {
+      document.getElementById("detailLine").value = "ALL";
+      document.getElementById("detailFromDate").value = "";
+      document.getElementById("detailToDate").value = "";
+      renderProductionDetails();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    document.getElementById("entryDate").valueAsDate = new Date();
+    loadFromLocalCache();
+    refreshAllData(false);
+    setInterval(() => refreshAllData(false), 8000);
+  </script>
+</body>
+</html>
