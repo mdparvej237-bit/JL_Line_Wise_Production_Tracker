@@ -531,33 +531,6 @@
           </div>
         </div>
       </div>
-
-      <div class="card">
-        <div class="section-label">
-          <span>Recent Floor Entries (Synced with Google Sheet)</span>
-          <button class="btn-secondary" onclick="refreshAllData(true)">Refresh Now</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Line</th>
-                <th>Buyer</th>
-                <th>Style</th>
-                <th>SMV</th>
-                <th>Total Production</th>
-                <th>Total SAH</th>
-                <th>Total W.H</th>
-                <th>TTL MP</th>
-                <th>W.H</th>
-                <th>Efficiency</th>
-              </tr>
-            </thead>
-            <tbody id="recentEntriesBody"></tbody>
-          </table>
-        </div>
-      </div>
     </section>
 
     <!-- TAB 2: ADMIN SMV & BUYER FOLDERS -->
@@ -751,7 +724,6 @@
           appState.styles = parsed.styles || [];
           appState.entries = parsed.entries || [];
           populateBuyerAndStyleDropdowns();
-          renderRecentEntries();
           renderAdminFoldersAndTable();
           renderPerformanceTable();
           renderProductionDetails();
@@ -778,7 +750,6 @@
           appState.entries = data.entries || [];
           saveToLocalCache();
           populateBuyerAndStyleDropdowns();
-          renderRecentEntries();
           renderAdminFoldersAndTable();
           renderPerformanceTable();
           renderProductionDetails();
@@ -943,10 +914,12 @@
 
       appState.entries.push(newEntry);
       saveToLocalCache();
-      renderRecentEntries();
       renderPerformanceTable();
       renderProductionDetails();
-      showToast("Saved & syncing to Google Sheet...");
+
+      // Clear entry form immediately after save
+      resetEntryForm(true);
+      showToast("Saved to Google Sheet & form cleared");
 
       try {
         await fetch(APPS_SCRIPT_URL, {
@@ -959,37 +932,18 @@
       } catch (e) {}
     }
 
-    function resetEntryForm() {
+    function resetEntryForm(clearSelection = false) {
+      if (clearSelection) {
+        document.getElementById("entryBuyer").value = "";
+        document.getElementById("entryStyle").innerHTML = '<option value="">-- Select Style --</option>';
+        document.getElementById("entrySMV").value = "";
+      }
       document.getElementById("entryProd").value = "";
       document.getElementById("entryMP").value = "";
       document.getElementById("entryWH").value = "";
       document.getElementById("entrySubMP").value = "";
       document.getElementById("entrySubWH").value = "";
       calculateLive();
-    }
-
-    function renderRecentEntries() {
-      const tbody = document.getElementById("recentEntriesBody");
-      const latest = [...appState.entries].reverse().slice(0, 20);
-      if (!latest.length) {
-        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#64748b;">No production entries yet</td></tr>';
-        return;
-      }
-      tbody.innerHTML = latest.map(r => `
-        <tr>
-          <td>${r.date || "-"}</td>
-          <td><strong>${r.line}</strong></td>
-          <td>${r.buyer}</td>
-          <td>${r.style}</td>
-          <td>${Number(r.smv).toFixed(2)}</td>
-          <td>${Number(r.totalProduction).toLocaleString()}</td>
-          <td>${Number(r.totalSAH).toFixed(2)}</td>
-          <td>${Number(r.totalWH).toFixed(2)}</td>
-          <td>${r.ttlMP}</td>
-          <td>${r.wh}</td>
-          <td><strong>${Number(r.efficiency).toFixed(2)}%</strong></td>
-        </tr>
-      `).join("");
     }
 
     async function saveAdminSMV() {
