@@ -42,7 +42,7 @@
       top: 0;
       z-index: 120;
       width: 100%;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(203, 213, 225, 0.75);
       padding: 10px 18px;
@@ -108,7 +108,7 @@
       border: 1px solid transparent;
       background: #f8fafc;
       color: #334155;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 13px;
       font-size: 12.5px;
       font-weight: 700;
@@ -145,6 +145,12 @@
       background: var(--mint-grad);
       color: #ffffff;
       box-shadow: 0 5px 14px rgba(16, 185, 129, 0.28);
+    }
+
+    .nav-btn[data-tab="control"].active {
+      background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.28);
     }
 
     .sync-card {
@@ -344,6 +350,58 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       align-items: end;
+    }
+
+    /* Control Panel Page Cards */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .control-tile {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .control-tile-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .control-tile-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .status-pill-open {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .status-pill-locked {
+      display: inline-block;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
     }
 
     .input-box {
@@ -680,7 +738,7 @@
 
     @media (max-width: 1080px) {
       .split-grid { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4, .control-grid { grid-template-columns: repeat(2, 1fr); }
       .grid-filters { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -697,7 +755,7 @@
       .nav-btn { text-align: center; padding: 9px 8px; font-size: 12px; }
       .page-title { font-size: 19px; }
       .surface-card { padding: 14px; border-radius: 16px; }
-      .grid-4, .grid-3, .grid-2, .grid-filters { grid-template-columns: 1fr; }
+      .grid-4, .grid-3, .grid-2, .grid-filters, .control-grid { grid-template-columns: 1fr; }
       .btn-primary-grad, .btn-mint-grad, .btn-ghost, .btn-excel { width: 100%; justify-content: center; text-align: center; }
       .kpi-val { font-size: 23px; }
     }
@@ -720,6 +778,7 @@
         <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">Admin SMV & Folders</button>
         <button class="nav-btn" data-tab="performance" onclick="switchTab('performance')">Line Performance</button>
         <button class="nav-btn" data-tab="details" onclick="switchTab('details')">Production Details</button>
+        <button class="nav-btn" data-tab="control" onclick="switchTab('control')">Control Panel</button>
       </nav>
 
       <div class="sync-card">
@@ -1048,6 +1107,25 @@
       </div>
     </section>
 
+    <!-- PAGE 5: CONTROL PANEL (PIN ACCESS FOR ALL PAGES) -->
+    <section id="tab-control" class="tab-page hidden">
+      <div class="page-top">
+        <div>
+          <h1 class="page-title">Control Panel</h1>
+          <p class="page-sub">PIN-protected access control for all pages & floor entry</p>
+        </div>
+        <div class="chip-row">
+          <span class="chip-blue" id="cpSessionBadge">Session: Locked</span>
+          <button class="lock-btn" onclick="logoutSession()">Lock All & Logout</button>
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div class="sec-ribbon ribbon-purple">All Pages Access Gateway</div>
+        <div class="control-grid" id="controlPanelGrid"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- PIN Modal -->
@@ -1093,11 +1171,11 @@
       pendingPinMode = mode;
       pendingTargetTab = targetTab;
       document.getElementById("pinModalTitle").textContent =
-        mode === "entry" ? "Entry PIN Required" : "Page PIN Required";
+        mode === "entry" ? "Entry PIN Required" : "Control Panel PIN Required";
       document.getElementById("pinModalSub").textContent =
         mode === "entry"
           ? "Enter Entry PIN to submit production data"
-          : "Enter Page PIN to access this view";
+          : "Enter PIN to access pages via Control Panel";
       const inp = document.getElementById("pinInput");
       inp.value = "";
       document.getElementById("pinModal").classList.remove("hidden");
@@ -1116,6 +1194,7 @@
         if (val === _k1) {
           entryUnlocked = true;
           closePinModal();
+          renderControlPanel();
           executeProductionEntry();
         } else {
           showToast("Invalid Entry PIN");
@@ -1126,10 +1205,11 @@
           pageUnlocked = true;
           const nextTab = pendingTargetTab;
           closePinModal();
+          renderControlPanel();
           if (nextTab) activateTabDirectly(nextTab);
-          showToast("Pages unlocked");
+          showToast("Access granted");
         } else {
-          showToast("Invalid Page PIN");
+          showToast("Invalid PIN");
           document.getElementById("pinInput").value = "";
         }
       }
@@ -1143,6 +1223,7 @@
       closePinModal();
       resetEntryForm(true);
       clearAdminForm();
+      renderControlPanel();
       activateTabDirectly("entry");
       showToast("Logged out & locked successfully");
     }
@@ -1158,6 +1239,7 @@
       if (tab === "admin") renderAdminView();
       if (tab === "performance") renderPerformanceView();
       if (tab === "details") renderDetailsView();
+      if (tab === "control") renderControlPanel();
     }
 
     function switchTab(tab) {
@@ -1170,6 +1252,71 @@
         return;
       }
       activateTabDirectly(tab);
+    }
+
+    function openPageFromControl(tab) {
+      if (tab === "entry" || pageUnlocked) {
+        activateTabDirectly(tab);
+        return;
+      }
+      openPinModal("page", tab);
+    }
+
+    function renderControlPanel() {
+      const badge = document.getElementById("cpSessionBadge");
+      if (badge) {
+        badge.textContent = pageUnlocked ? "Session: Unlocked" : "Session: Locked";
+      }
+
+      const cards = [
+        {
+          tab: "entry",
+          title: "Floor Production Entry",
+          desc: "Daily floor entry, SMV auto-sync, SAH & efficiency calculation",
+          btnClass: "btn-primary-grad",
+          statusText: entryUnlocked ? "Entry PIN Verified" : "Entry PIN on Submit"
+        },
+        {
+          tab: "admin",
+          title: "Admin SMV & Folders",
+          desc: "Manage buyer folders, style SMV, edit, delete & export Excel",
+          btnClass: "btn-mint-grad",
+          statusText: pageUnlocked ? "Unlocked" : "PIN Required"
+        },
+        {
+          tab: "performance",
+          title: "Line Wise Performance",
+          desc: "Lines 01–16 efficiency & SAH summary (2nd Linking excluded)",
+          btnClass: "btn-primary-grad",
+          statusText: pageUnlocked ? "Unlocked" : "PIN Required"
+        },
+        {
+          tab: "details",
+          title: "Production Details",
+          desc: "Line Wise → Style Wise → Date Wise production (Pcs)",
+          btnClass: "btn-mint-grad",
+          statusText: pageUnlocked ? "Unlocked" : "PIN Required"
+        }
+      ];
+
+      const grid = document.getElementById("controlPanelGrid");
+      if (!grid) return;
+
+      grid.innerHTML = cards.map(c => {
+        const isOpen = c.tab === "entry" || pageUnlocked;
+        return `
+          <div class="control-tile">
+            <div>
+              <span class="${isOpen ? "status-pill-open" : "status-pill-locked"}">${c.statusText}</span>
+              <div class="control-tile-title" style="margin-top:10px;">${c.title}</div>
+              <div class="control-tile-desc">${c.desc}</div>
+            </div>
+            <button class="${c.btnClass}" style="padding:10px 14px;font-size:13px;" onclick="openPageFromControl('${c.tab}')">
+              ${isOpen ? "Open Page" : "Enter PIN & Open"}
+            </button>
+          </div>
+        `;
+      }).join("");
     }
 
     function initLineDropdowns() {
@@ -1684,7 +1831,6 @@
       renderPerformanceView();
     }
 
-    // Production Details: Line Wise -> Style Wise -> Date Wise Production (Pcs)
     function renderDetailsView() {
       const selLine = document.getElementById("detailLine").value;
       const fromD = document.getElementById("detailFrom").value;
@@ -1785,6 +1931,7 @@
     }
 
     initLineDropdowns();
+    renderControlPanel();
     document.getElementById("entryDate").valueAsDate = new Date();
     loadCache();
     fetchSheetData(false);
