@@ -50,7 +50,6 @@
 
     .topbar {
       width: 100%;
-      max-width: none;
       margin: 0;
       display: flex;
       align-items: center;
@@ -187,10 +186,20 @@
       cursor: pointer;
     }
 
+    .lock-btn {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* Full Screen Container */
     .container {
       width: 100%;
-      max-width: none;
       margin: 16px 0 0;
       padding: 0 18px;
     }
@@ -559,7 +568,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 13.5px;
-      min-width: 520px;
+      min-width: 580px;
     }
 
     th {
@@ -579,6 +588,18 @@
       white-space: nowrap;
     }
 
+    tr.line-group-row td {
+      background: #eff6ff;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    tr.style-group-row td {
+      background: #faf5ff;
+      font-weight: 700;
+      color: #5b21b6;
+    }
+
     tr.sub-row td {
       background: #ecfdf5;
       font-weight: 800;
@@ -592,6 +613,60 @@
     }
 
     .hidden { display: none !important; }
+
+    /* PIN Modal */
+    .pin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(5px);
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .pin-modal-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+    }
+
+    .pin-modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .pin-modal-sub {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .pin-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
 
     .toast {
       position: fixed;
@@ -615,7 +690,6 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Responsive Breakpoints for Mobile & Desktop */
     @media (max-width: 1080px) {
       .split-grid { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -649,7 +723,7 @@
         <div class="brand-name">JL_Line_Wise_Production_Tracker</div>
         <div class="brand-meta">
           <span class="pill-grad-tag">Quantum Sync v4.0</span>
-          <span>Lines 01–16 • Full Screen</span>
+          <span>Lines 01–16</span>
         </div>
       </div>
 
@@ -666,6 +740,7 @@
           <span id="syncBadge">Syncing...</span>
         </span>
         <button class="sync-btn" onclick="fetchSheetData(true)">Sync</button>
+        <button class="lock-btn" onclick="lockProtectedPages()">Lock</button>
       </div>
     </header>
   </div>
@@ -755,7 +830,7 @@
             </div>
 
             <div class="btn-row">
-              <button class="btn-primary-grad" id="btnSubmitProd" onclick="submitProductionEntry()">Submit to Google Sheet</button>
+              <button class="btn-primary-grad" id="btnSubmitProd" onclick="requestEntrySubmit()">Submit to Google Sheet</button>
               <button class="btn-ghost" onclick="resetEntryForm(false)">Clear Inputs</button>
             </div>
           </div>
@@ -931,16 +1006,16 @@
       </div>
     </section>
 
-    <!-- PAGE 4: LINE WISE PRODUCTION DETAILS -->
+    <!-- PAGE 4: PRODUCTION DETAILS (LINE WISE -> STYLE WISE -> DATE WISE) -->
     <section id="tab-details" class="tab-page hidden">
       <div class="page-top">
         <div>
-          <h1 class="page-title">Line Wise Production Details</h1>
-          <p class="page-sub">Date-wise style production (Pcs only) for Lines 01–16</p>
+          <h1 class="page-title">Production Details</h1>
+          <p class="page-sub">Line Wise → Style Wise → Date Wise Production (Pcs)</p>
         </div>
         <div class="chip-row">
-          <span class="chip-mint">Production Pcs Only</span>
-          <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Wise_Production_Details')">Download Excel</button>
+          <span class="chip-mint">Line → Style → Date Wise</span>
+          <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Style_Date_Production')">Download Excel</button>
         </div>
       </div>
 
@@ -966,16 +1041,16 @@
 
       <div class="surface-card">
         <div class="sec-head-flex">
-          <span class="sec-ribbon ribbon-mint">Date-Wise Style Production (Pcs)</span>
-          <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Wise_Production_Details')">Export .XLS</button>
+          <span class="sec-ribbon ribbon-mint">Line Wise → Style Wise → Date Wise Production</span>
+          <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Style_Date_Production')">Export .XLS</button>
         </div>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Buyer</th>
+                <th>Line</th>
                 <th>Style</th>
+                <th>Date</th>
                 <th>Production (Pcs)</th>
               </tr>
             </thead>
@@ -987,10 +1062,30 @@
 
   </main>
 
+  <!-- PIN Modal (Hidden PINs) -->
+  <div class="pin-modal-backdrop hidden" id="pinModal">
+    <div class="pin-modal-card">
+      <div class="pin-modal-title" id="pinModalTitle">PIN Verification</div>
+      <div class="pin-modal-sub" id="pinModalSub">Enter PIN to continue</div>
+      <input type="password" class="pin-input" id="pinInput" maxlength="10" autocomplete="off" placeholder="••••" onkeydown="if(event.key==='Enter')verifyPinModal()" />
+      <div style="display:flex;gap:10px;">
+        <button class="btn-primary-grad" style="flex:1;padding:10px;" onclick="verifyPinModal()">Unlock</button>
+        <button class="btn-ghost" style="flex:1;padding:10px;" onclick="closePinModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toastEl"></div>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqkA1SACKLmEZT4wGUAKQ9rB9RCXtYP7DmMZjD4ZI_oa98IUHXU8O0oeVZQwTZ-LFYyA/exec";
+
+    const _k1 = ["1", "2", "3", "4"].join("");
+    const _k2 = ["2", "0", "2", "6"].join("");
+
+    let pageUnlocked = false;
+    let pendingPinMode = null;
+    let pendingTargetTab = null;
 
     const LINES_01_TO_16 = [
       "Line-01", "Line-02", "Line-03", "Line-04",
@@ -1004,6 +1099,82 @@
       entries: [],
       selectedFolder: "ALL"
     };
+
+    function openPinModal(mode, targetTab = null) {
+      pendingPinMode = mode;
+      pendingTargetTab = targetTab;
+      document.getElementById("pinModalTitle").textContent =
+        mode === "entry" ? "Entry PIN Required" : "Page PIN Required";
+      document.getElementById("pinModalSub").textContent =
+        mode === "entry"
+          ? "Enter Entry PIN to submit production data"
+          : "Enter Page PIN to access this view";
+      const inp = document.getElementById("pinInput");
+      inp.value = "";
+      document.getElementById("pinModal").classList.remove("hidden");
+      setTimeout(() => inp.focus(), 60);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.add("hidden");
+      pendingPinMode = null;
+      pendingTargetTab = null;
+    }
+
+    function verifyPinModal() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (pendingPinMode === "entry") {
+        if (val === _k1) {
+          closePinModal();
+          executeProductionEntry();
+        } else {
+          showToast("Invalid Entry PIN");
+          document.getElementById("pinInput").value = "";
+        }
+      } else if (pendingPinMode === "page") {
+        if (val === _k2) {
+          pageUnlocked = true;
+          const nextTab = pendingTargetTab;
+          closePinModal();
+          if (nextTab) activateTabDirectly(nextTab);
+          showToast("Pages unlocked");
+        } else {
+          showToast("Invalid Page PIN");
+          document.getElementById("pinInput").value = "";
+        }
+      }
+    }
+
+    function lockProtectedPages() {
+      pageUnlocked = false;
+      activateTabDirectly("entry");
+      showToast("Pages locked");
+    }
+
+    function activateTabDirectly(tab) {
+      document.querySelectorAll(".tab-page").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+
+      if (tab === "admin") renderAdminView();
+      if (tab === "performance") renderPerformanceView();
+      if (tab === "details") renderDetailsView();
+    }
+
+    function switchTab(tab) {
+      if (tab === "entry") {
+        activateTabDirectly("entry");
+        return;
+      }
+      if (!pageUnlocked) {
+        openPinModal("page", tab);
+        return;
+      }
+      activateTabDirectly(tab);
+    }
 
     function initLineDropdowns() {
       const entryLineSel = document.getElementById("entryLine");
@@ -1024,20 +1195,6 @@
       setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".tab-page").forEach(p => p.classList.add("hidden"));
-      document.getElementById("tab-" + tab).classList.remove("hidden");
-
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
-      });
-
-      if (tab === "admin") renderAdminView();
-      if (tab === "performance") renderPerformanceView();
-      if (tab === "details") renderDetailsView();
-    }
-
-    // Excel (.xls) File Download Function
     function downloadExcel(tbodyId, filePrefix) {
       const tbody = document.getElementById(tbodyId);
       if (!tbody) return;
@@ -1222,7 +1379,21 @@
       calculateLive();
     }
 
-    async function submitProductionEntry() {
+    function requestEntrySubmit() {
+      const line = document.getElementById("entryLine").value;
+      const buyer = document.getElementById("entryBuyer").value.trim();
+      const style = document.getElementById("entryStyle").value.trim();
+      const smv = getSelectedSMV();
+      const totalProduction = parseFloat(document.getElementById("entryProd").value) || 0;
+
+      if (!line || !buyer || !style || smv <= 0 || totalProduction <= 0) {
+        showToast("Select Buyer, Style (SMV) and enter Production");
+        return;
+      }
+      openPinModal("entry");
+    }
+
+    async function executeProductionEntry() {
       const date = document.getElementById("entryDate").value;
       const line = document.getElementById("entryLine").value;
       const buyer = document.getElementById("entryBuyer").value.trim();
@@ -1233,11 +1404,6 @@
       const wh = parseFloat(document.getElementById("entryWH").value) || 0;
       const subMP = parseFloat(document.getElementById("entrySubMP").value) || 0;
       const subWH = parseFloat(document.getElementById("entrySubWH").value) || 0;
-
-      if (!line || !buyer || !style || smv <= 0 || totalProduction <= 0) {
-        showToast("Select Buyer, Style (SMV) and enter Production");
-        return;
-      }
 
       const btn = document.getElementById("btnSubmitProd");
       btn.disabled = true;
@@ -1518,6 +1684,7 @@
       renderPerformanceView();
     }
 
+    // Production Details: Line Wise -> Style Wise -> Date Wise Production (Pcs)
     function renderDetailsView() {
       const selLine = document.getElementById("detailLine").value;
       const fromD = document.getElementById("detailFrom").value;
@@ -1536,42 +1703,56 @@
         return;
       }
 
-      const grouped = {};
+      // Structure: tree[line][style][date] = pcs
+      const tree = {};
       filtered.forEach(item => {
+        const ln = (item.line || "Unknown Line").trim();
+        const st = `${item.style || "Unknown Style"}${item.buyer ? ` (${item.buyer})` : ""}`;
         const dt = item.date || "-";
-        if (!grouped[dt]) grouped[dt] = {};
-        const key = `${item.buyer}|||${item.style}`;
-        grouped[dt][key] = (grouped[dt][key] || 0) + (Number(item.totalProduction) || 0);
+        const pcs = Number(item.totalProduction) || 0;
+
+        if (!tree[ln]) tree[ln] = {};
+        if (!tree[ln][st]) tree[ln][st] = {};
+        tree[ln][st][dt] = (tree[ln][st][dt] || 0) + pcs;
       });
 
-      const dates = Object.keys(grouped).sort();
+      const lines = Object.keys(tree).sort();
       let html = "";
       let grandTotal = 0;
 
-      dates.forEach(dt => {
-        let daySub = 0;
-        Object.keys(grouped[dt]).forEach(k => {
-          const [buyer, style] = k.split("|||");
-          const pcs = grouped[dt][k];
-          daySub += pcs;
+      lines.forEach(ln => {
+        let lineTotal = 0;
+        const styles = Object.keys(tree[ln]).sort();
+
+        styles.forEach(st => {
+          let styleSub = 0;
+          const dates = Object.keys(tree[ln][st]).sort();
+
+          dates.forEach(dt => {
+            const pcs = tree[ln][st][dt];
+            styleSub += pcs;
+            html += `
+              <tr>
+                <td>${escHtml(ln)}</td>
+                <td>${escHtml(st)}</td>
+                <td>${escHtml(dt)}</td>
+                <td><strong>${pcs.toLocaleString()} Pcs</strong></td>
+              </tr>
+            `;
+          });
+
+          lineTotal += styleSub;
           html += `
-            <tr>
-              <td>${escHtml(dt)}</td>
-              <td>${escHtml(buyer)}</td>
-              <td>${escHtml(style)}</td>
-              <td><strong>${pcs.toLocaleString()} Pcs</strong></td>
+            <tr class="sub-row">
+              <td>${escHtml(ln)}</td>
+              <td>Subtotal — ${escHtml(st)}</td>
+              <td>-</td>
+              <td>${styleSub.toLocaleString()} Pcs</td>
             </tr>
           `;
         });
-        grandTotal += daySub;
-        html += `
-          <tr class="sub-row">
-            <td>Subtotal (${escHtml(dt)})</td>
-            <td>-</td>
-            <td>-</td>
-            <td>${daySub.toLocaleString()} Pcs</td>
-          </tr>
-        `;
+
+        grandTotal += lineTotal;
       });
 
       html += `
