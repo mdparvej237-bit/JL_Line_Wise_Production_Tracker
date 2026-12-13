@@ -187,9 +187,9 @@
     }
 
     .lock-btn {
-      background: #fffbeb;
-      color: #b45309;
-      border: 1px solid #fde68a;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
       border-radius: 999px;
       padding: 3px 10px;
       font-size: 11px;
@@ -588,18 +588,6 @@
       white-space: nowrap;
     }
 
-    tr.line-group-row td {
-      background: #eff6ff;
-      font-weight: 800;
-      color: #1d4ed8;
-    }
-
-    tr.style-group-row td {
-      background: #faf5ff;
-      font-weight: 700;
-      color: #5b21b6;
-    }
-
     tr.sub-row td {
       background: #ecfdf5;
       font-weight: 800;
@@ -740,7 +728,7 @@
           <span id="syncBadge">Syncing...</span>
         </span>
         <button class="sync-btn" onclick="fetchSheetData(true)">Sync</button>
-        <button class="lock-btn" onclick="lockProtectedPages()">Lock</button>
+        <button class="lock-btn" onclick="logoutSession()">Logout</button>
       </div>
     </header>
   </div>
@@ -1062,7 +1050,7 @@
 
   </main>
 
-  <!-- PIN Modal (Hidden PINs) -->
+  <!-- PIN Modal -->
   <div class="pin-modal-backdrop hidden" id="pinModal">
     <div class="pin-modal-card">
       <div class="pin-modal-title" id="pinModalTitle">PIN Verification</div>
@@ -1084,6 +1072,7 @@
     const _k2 = ["2", "0", "2", "6"].join("");
 
     let pageUnlocked = false;
+    let entryUnlocked = false;
     let pendingPinMode = null;
     let pendingTargetTab = null;
 
@@ -1125,6 +1114,7 @@
       const val = document.getElementById("pinInput").value.trim();
       if (pendingPinMode === "entry") {
         if (val === _k1) {
+          entryUnlocked = true;
           closePinModal();
           executeProductionEntry();
         } else {
@@ -1145,10 +1135,16 @@
       }
     }
 
-    function lockProtectedPages() {
+    function logoutSession() {
       pageUnlocked = false;
+      entryUnlocked = false;
+      pendingPinMode = null;
+      pendingTargetTab = null;
+      closePinModal();
+      resetEntryForm(true);
+      clearAdminForm();
       activateTabDirectly("entry");
-      showToast("Pages locked");
+      showToast("Logged out & locked successfully");
     }
 
     function activateTabDirectly(tab) {
@@ -1390,7 +1386,11 @@
         showToast("Select Buyer, Style (SMV) and enter Production");
         return;
       }
-      openPinModal("entry");
+      if (entryUnlocked) {
+        executeProductionEntry();
+      } else {
+        openPinModal("entry");
+      }
     }
 
     async function executeProductionEntry() {
@@ -1703,7 +1703,6 @@
         return;
       }
 
-      // Structure: tree[line][style][date] = pcs
       const tree = {};
       filtered.forEach(item => {
         const ln = (item.line || "Unknown Line").trim();
