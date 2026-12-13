@@ -144,6 +144,17 @@
       color: #047857;
     }
 
+    .sync-now-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .live-dot {
       width: 8px;
       height: 8px;
@@ -365,6 +376,7 @@
     }
 
     .btn-save:hover { transform: translateY(-1px); }
+    .btn-save:disabled { opacity: 0.6; cursor: wait; }
 
     .btn-clear {
       background: #f8fafc;
@@ -577,8 +589,11 @@
       </nav>
 
       <div class="status-box">
-        <span class="live-dot"></span>
-        <span id="syncBadge">Sheet1 Synced</span>
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span class="live-dot"></span>
+          <span id="syncBadge">Syncing...</span>
+        </span>
+        <button class="sync-now-btn" onclick="fetchSheetData(true)">Sync</button>
       </div>
     </header>
   </div>
@@ -670,7 +685,7 @@
             </div>
 
             <div class="action-row">
-              <button class="btn-save" onclick="submitProductionEntry()">Submit to Google Sheet</button>
+              <button class="btn-save" id="btnSubmitProd" onclick="submitProductionEntry()">Submit to Google Sheet</button>
               <button class="btn-clear" onclick="resetEntryForm(false)">Clear Inputs</button>
             </div>
           </div>
@@ -735,7 +750,7 @@
           </div>
 
           <div class="action-row" style="margin-top:0;">
-            <button class="btn-save" onclick="saveAdminSMV()">Save Style & SMV</button>
+            <button class="btn-save" id="btnSaveSMV" onclick="saveAdminSMV()">Save Style & SMV</button>
             <button class="btn-clear" onclick="clearAdminForm()">Clear</button>
           </div>
         </div>
@@ -921,7 +936,7 @@
       const el = document.getElementById("toastEl");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2500);
+      setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function switchTab(tab) {
@@ -961,12 +976,21 @@
       } catch (e) {}
     }
 
-    async function fetchSheetData() {
+    async function callAppsScript(paramsObj) {
+      const qs = new URLSearchParams({ ...paramsObj, _t: Date.now() }).toString();
+      const res = await fetch(`${APPS_SCRIPT_URL}?${qs}`, {
+        method: "GET",
+        redirect: "follow",
+        cache: "no-store"
+      });
+      return await res.json();
+    }
+
+    async function fetchSheetData(notify = false) {
       const t0 = performance.now();
       try {
-        const res = await fetch(APPS_SCRIPT_URL + "?action=getAll&t=" + Date.now());
-        const data = await res.json();
-        if (data.status === "success") {
+        const data = await callAppsScript({ action: "getAll" });
+        if (data && data.status === "success") {
           state.styles = data.styles || [];
           state.entries = data.entries || [];
           saveCache();
@@ -976,19 +1000,21 @@
           renderDetailsView();
           const sec = ((performance.now() - t0) / 1000).toFixed(2);
           document.getElementById("smvSpeedBadge").textContent = `SMV Sync: ${sec}s`;
-          document.getElementById("syncBadge").textContent = "Sheet1 Synced";
+          document.getElementById("syncBadge").textContent = "Sheet1 Live";
+          if (notify) showToast("Synced with Google Sheet");
         }
       } catch (e) {
-        document.getElementById("syncBadge").textContent = "Offline / Cache";
+        document.getElementById("syncBadge").textContent = "Cache Mode";
+        if (notify) showToast("Network issue — using cached data");
       }
     }
 
     function syncDropdowns() {
-      const buyers = [...new Set(state.styles.map(s => s.buyer).filter(Boolean))].sort();
+      const buyers = [...new Set(state.styles.map(s => String(s.buyer || "").trim()).filter(Boolean))].sort();
       const buyerSel = document.getElementById("entryBuyer");
       const prevBuyer = buyerSel.value;
 
-      buyerSel.innerHTML = `<option value="">-- Select Buyer --</option>` +
+      buyerSel.innerHTML = `<option value="">-- Select Buyer (${buyers.length}) --</option>` +
         buyers.map(b => `<option value="${escAttr(b)}">${escHtml(b)}</option>`).join("");
 
       document.getElementById("buyerListData").innerHTML =
@@ -1001,12 +1027,15 @@
     }
 
     function onBuyerChange() {
-      const buyer = document.getElementById("entryBuyer").value;
+      const buyer = String(document.getElementById("entryBuyer").value || "").trim().toLowerCase();
       const styleSel = document.getElementById("entryStyle");
       const prevStyle = styleSel.value;
 
-      const list = buyer ? state.styles.filter(s => s.buyer === buyer) : state.styles;
-      styleSel.innerHTML = `<option value="">-- Select Style --</option>` +
+      const list = buyer
+        ? state.styles.filter(s => String(s.buyer || "").trim().toLowerCase() === buyer)
+        : state.styles;
+
+      styleSel.innerHTML = `<option value="">-- Select Style (${list.length}) --</option>` +
         list.map(s => `<option value="${escAttr(s.style)}">${escHtml(buyer ? s.style : `${s.style} (${s.buyer})`)}</option>`).join("");
 
       if (prevStyle && list.some(x => x.style === prevStyle)) {
@@ -1016,13 +1045,14 @@
     }
 
     function getSelectedSMV() {
-      const styleVal = document.getElementById("entryStyle").value;
-      const buyerVal = document.getElementById("entryBuyer").value;
+      const styleVal = String(document.getElementById("entryStyle").value || "").trim().toLowerCase();
+      const buyerVal = String(document.getElementById("entryBuyer").value || "").trim().toLowerCase();
       if (!styleVal) return 0;
 
       const found = state.styles.find(s =>
-        s.style === styleVal && (!buyerVal || s.buyer === buyerVal)
-      ) || state.styles.find(s => s.style === styleVal);
+        String(s.style || "").trim().toLowerCase() === styleVal &&
+        (!buyerVal || String(s.buyer || "").trim().toLowerCase() === buyerVal)
+      ) || state.styles.find(s => String(s.style || "").trim().toLowerCase() === styleVal);
 
       if (found && !buyerVal) {
         document.getElementById("entryBuyer").value = found.buyer;
@@ -1089,6 +1119,10 @@
         return;
       }
 
+      const btn = document.getElementById("btnSubmitProd");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
       const totalSAH = Number(((totalProduction * smv) / 60).toFixed(2));
       const totalWH = Number(((ttlMP * wh) + (subMP * subWH)).toFixed(2));
       const efficiency = totalWH > 0 ? Number(((totalSAH / totalWH) * 100).toFixed(2)) : 0;
@@ -1103,20 +1137,28 @@
       saveCache();
       renderPerformanceView();
       renderDetailsView();
-
-      // Blank entry form immediately after save
       resetEntryForm(true);
-      showToast("Saved & form cleared");
 
       try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "addProduction", ...record })
+        const res = await callAppsScript({
+          action: "addProduction",
+          date, line, buyer, style, smv,
+          totalProduction, ttlMP, wh, subMP, subWH
         });
-        setTimeout(fetchSheetData, 1200);
-      } catch (e) {}
+        if (res && res.status === "success") {
+          state.styles = res.styles || state.styles;
+          state.entries = res.entries || state.entries;
+          saveCache();
+          renderPerformanceView();
+          renderDetailsView();
+          showToast("Saved to Google Sheet!");
+        }
+      } catch (e) {
+        showToast("Saved locally (will sync when online)");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit to Google Sheet";
+      }
     }
 
     async function saveAdminSMV() {
@@ -1129,6 +1171,10 @@
         showToast("Enter Buyer, Style and SMV");
         return;
       }
+
+      const btn = document.getElementById("btnSaveSMV");
+      btn.disabled = true;
+      btn.textContent = "Syncing to Cloud...";
 
       const updatedAt = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       const idx = state.styles.findIndex(s =>
@@ -1144,16 +1190,28 @@
       syncDropdowns();
       onStyleChange();
       renderAdminView();
-      showToast(`Saved ${style} (${smv}) in ${buyer}`);
 
       try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "saveSMV", ...item })
+        const res = await callAppsScript({
+          action: "saveSMV",
+          buyer, style, description, smv
         });
-      } catch (e) {}
+        if (res && res.status === "success") {
+          state.styles = res.styles || state.styles;
+          saveCache();
+          syncDropdowns();
+          onStyleChange();
+          renderAdminView();
+          showToast(`Synced ${style} (${smv}) across all devices!`);
+        } else {
+          showToast("Warning: Check Apps Script New Version Deploy");
+        }
+      } catch (e) {
+        showToast("Error syncing to Google Sheet");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Style & SMV";
+      }
     }
 
     function editStyle(buyer, style) {
@@ -1172,15 +1230,16 @@
       syncDropdowns();
       onStyleChange();
       renderAdminView();
-      showToast("Deleted");
 
       try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "deleteSMV", buyer, style })
-        });
+        const res = await callAppsScript({ action: "deleteSMV", buyer, style });
+        if (res && res.status === "success") {
+          state.styles = res.styles || state.styles;
+          saveCache();
+          syncDropdowns();
+          renderAdminView();
+          showToast("Deleted from Google Sheet");
+        }
       } catch (e) {}
     }
 
@@ -1412,11 +1471,15 @@
       return String(v || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
+    function escAttr(v) {
+      return String(v || "").replace(/"/g, "&quot;");
+    }
+
     initLineDropdowns();
     document.getElementById("entryDate").valueAsDate = new Date();
     loadCache();
-    fetchSheetData();
-    setInterval(fetchSheetData, 8000);
+    fetchSheetData(false);
+    setInterval(() => fetchSheetData(false), 6000);
   </script>
 </body>
 </html>
