@@ -36,6 +36,40 @@
       overflow-x: hidden;
     }
 
+    /* Login Page */
+    .login-shell {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 42px rgba(30, 64, 175, 0.12);
+    }
+
+    .login-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 10px;
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+
     /* Full-Screen Top Header */
     .topbar-wrap {
       position: sticky;
@@ -108,7 +142,7 @@
       border: 1px solid transparent;
       background: #f8fafc;
       color: #334155;
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 13px;
       font-size: 12.5px;
       font-weight: 700;
@@ -145,12 +179,6 @@
       background: var(--mint-grad);
       color: #ffffff;
       box-shadow: 0 5px 14px rgba(16, 185, 129, 0.28);
-    }
-
-    .nav-btn[data-tab="control"].active {
-      background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
-      color: #ffffff;
-      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.28);
     }
 
     .sync-card {
@@ -192,7 +220,7 @@
       cursor: pointer;
     }
 
-    .lock-btn {
+    .logout-btn {
       background: #fff1f2;
       color: #be123c;
       border: 1px solid #fecdd3;
@@ -350,58 +378,6 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       align-items: end;
-    }
-
-    /* Control Panel Page Cards */
-    .control-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .control-tile {
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .control-tile-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .control-tile-desc {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
-
-    .status-pill-open {
-      display: inline-block;
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .status-pill-locked {
-      display: inline-block;
-      background: #fff1f2;
-      color: #be123c;
-      border: 1px solid #fecdd3;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
     }
 
     .input-box {
@@ -660,60 +636,6 @@
 
     .hidden { display: none !important; }
 
-    /* PIN Modal */
-    .pin-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.35);
-      backdrop-filter: blur(5px);
-      z-index: 1500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .pin-modal-card {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      width: 100%;
-      max-width: 360px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
-    }
-
-    .pin-modal-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .pin-modal-sub {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      margin-bottom: 14px;
-    }
-
-    .pin-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #cbd5e1;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-align: center;
-      outline: none;
-      margin-bottom: 14px;
-    }
-
-    .pin-input:focus {
-      border-color: #0284c7;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-    }
-
     .toast {
       position: fixed;
       bottom: 18px;
@@ -738,7 +660,7 @@
 
     @media (max-width: 1080px) {
       .split-grid { grid-template-columns: 1fr; }
-      .grid-4, .control-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .grid-filters { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -755,7 +677,7 @@
       .nav-btn { text-align: center; padding: 9px 8px; font-size: 12px; }
       .page-title { font-size: 19px; }
       .surface-card { padding: 14px; border-radius: 16px; }
-      .grid-4, .grid-3, .grid-2, .grid-filters, .control-grid { grid-template-columns: 1fr; }
+      .grid-4, .grid-3, .grid-2, .grid-filters { grid-template-columns: 1fr; }
       .btn-primary-grad, .btn-mint-grad, .btn-ghost, .btn-excel { width: 100%; justify-content: center; text-align: center; }
       .kpi-val { font-size: 23px; }
     }
@@ -763,382 +685,376 @@
 </head>
 <body>
 
-  <div class="topbar-wrap">
-    <header class="topbar">
-      <div class="brand-card">
-        <div class="brand-name">JL_Line_Wise_Production_Tracker</div>
-        <div class="brand-meta">
-          <span class="pill-grad-tag">Quantum Sync v4.0</span>
-          <span>Lines 01–16</span>
-        </div>
+  <!-- LOGIN PAGE -->
+  <div class="login-shell" id="loginPage">
+    <div class="login-box">
+      <div class="sec-ribbon ribbon-blue">JL_Line_Wise_Production_Tracker</div>
+      <h1 class="login-title">System Login</h1>
+      <p class="login-sub">Sign in to access Floor Entry & Production Reports</p>
+
+      <div class="input-box" style="margin-bottom:12px;">
+        <label for="loginRole">Access Mode</label>
+        <select id="loginRole">
+          <option value="floor">Floor Entry User</option>
+          <option value="admin">Admin & Reports</option>
+        </select>
       </div>
 
-      <nav class="nav-group">
-        <button class="nav-btn active" data-tab="entry" onclick="switchTab('entry')">Floor Entry</button>
-        <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">Admin SMV & Folders</button>
-        <button class="nav-btn" data-tab="performance" onclick="switchTab('performance')">Line Performance</button>
-        <button class="nav-btn" data-tab="details" onclick="switchTab('details')">Production Details</button>
-        <button class="nav-btn" data-tab="control" onclick="switchTab('control')">Control Panel</button>
-      </nav>
-
-      <div class="sync-card">
-        <span style="display:flex;align-items:center;gap:8px;">
-          <span class="pulse-dot"></span>
-          <span id="syncBadge">Syncing...</span>
-        </span>
-        <button class="sync-btn" onclick="fetchSheetData(true)">Sync</button>
-        <button class="lock-btn" onclick="logoutSession()">Logout</button>
+      <div class="input-box" style="margin-bottom:16px;">
+        <label for="loginPinInput">PIN</label>
+        <input type="password" id="loginPinInput" autocomplete="off" placeholder="Enter PIN" onkeydown="if(event.key==='Enter')handleLogin()" />
       </div>
-    </header>
+
+      <button class="btn-primary-grad" style="width:100%;" onclick="handleLogin()">Login</button>
+    </div>
   </div>
 
-  <main class="container">
-
-    <!-- PAGE 1: FLOOR PRODUCTION ENTRY -->
-    <section id="tab-entry" class="tab-page">
-      <div class="page-top">
-        <div>
-          <h1 class="page-title">Floor Production Entry</h1>
-          <p class="page-sub">Real-time floor entry with instant SMV, SAH, Total W.H & Efficiency calculation</p>
+  <!-- MAIN APPLICATION (SHOWN AFTER LOGIN) -->
+  <div id="appShell" class="hidden">
+    <div class="topbar-wrap">
+      <header class="topbar">
+        <div class="brand-card">
+          <div class="brand-name">JL_Line_Wise_Production_Tracker</div>
+          <div class="brand-meta">
+            <span class="pill-grad-tag">Quantum Sync v4.0</span>
+            <span>Lines 01–16</span>
+          </div>
         </div>
-        <div class="chip-row">
-          <span class="chip-blue" id="smvSpeedBadge">SMV Sync: &lt; 1s</span>
-          <span class="chip-mint">Lines 01–16 Active</span>
-        </div>
-      </div>
 
-      <div class="split-grid">
-        <div>
+        <nav class="nav-group">
+          <button class="nav-btn active" data-tab="entry" onclick="switchTab('entry')">Floor Entry</button>
+          <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">Admin SMV & Folders</button>
+          <button class="nav-btn" data-tab="performance" onclick="switchTab('performance')">Line Performance</button>
+          <button class="nav-btn" data-tab="details" onclick="switchTab('details')">Production Details</button>
+        </nav>
+
+        <div class="sync-card">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="pulse-dot"></span>
+            <span id="syncBadge">Syncing...</span>
+          </span>
+          <button class="sync-btn" onclick="fetchSheetData(true)">Sync</button>
+          <button class="logout-btn" onclick="logoutSession()">Logout</button>
+        </div>
+      </header>
+    </div>
+
+    <main class="container">
+
+      <!-- PAGE 1: FLOOR PRODUCTION ENTRY -->
+      <section id="tab-entry" class="tab-page">
+        <div class="page-top">
+          <div>
+            <h1 class="page-title">Floor Production Entry</h1>
+            <p class="page-sub">Real-time floor entry with instant SMV, SAH, Total W.H & Efficiency calculation</p>
+          </div>
+          <div class="chip-row">
+            <span class="chip-blue" id="smvSpeedBadge">SMV Sync: &lt; 1s</span>
+            <span class="chip-mint">Lines 01–16 Active</span>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="surface-card">
+              <div class="sec-ribbon ribbon-blue">1. Date, Line (01–16), Buyer & Style</div>
+              <div class="grid-4">
+                <div class="input-box">
+                  <label for="entryDate">Date</label>
+                  <input type="date" id="entryDate" />
+                </div>
+                <div class="input-box">
+                  <label for="entryLine">Line (01 to 16)</label>
+                  <select id="entryLine"></select>
+                </div>
+                <div class="input-box">
+                  <label for="entryBuyer">Buyer</label>
+                  <select id="entryBuyer" onchange="onBuyerChange()">
+                    <option value="">-- Select Buyer --</option>
+                  </select>
+                </div>
+                <div class="input-box">
+                  <label for="entryStyle">Style</label>
+                  <select id="entryStyle" onchange="onStyleChange()">
+                    <option value="">-- Select Style --</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <div class="sec-head-flex">
+                <span class="sec-ribbon ribbon-mint">2. Production, Manpower & Working Hours</span>
+                <span class="smv-pill-box">
+                  <span>SMV:</span>
+                  <span id="entrySMVDisplay">0.00</span>
+                </span>
+              </div>
+
+              <div class="grid-3">
+                <div class="input-box">
+                  <label for="entryProd">Total Production (Pcs)</label>
+                  <input type="number" step="1" id="entryProd" oninput="calculateLive()" placeholder="0" />
+                </div>
+                <div class="input-box">
+                  <label for="entryMP">Total MP</label>
+                  <input type="number" step="1" id="entryMP" oninput="calculateLive()" placeholder="0" />
+                </div>
+                <div class="input-box">
+                  <label for="entryWH">W.H (Hours)</label>
+                  <input type="number" step="0.1" id="entryWH" oninput="calculateLive()" placeholder="0" />
+                </div>
+              </div>
+
+              <div class="subwh-card">
+                <div class="subwh-top">
+                  <span>Sub W.H (Early Leave Adjustment)</span>
+                  <span style="font-size:11px;font-weight:600;">Total W.H = (MP × W.H) + (Sub MP × Sub W.H)</span>
+                </div>
+                <div class="grid-2">
+                  <div class="input-box">
+                    <label for="entrySubMP">Sub MP (Early Leave Count)</label>
+                    <input type="number" step="1" id="entrySubMP" oninput="calculateLive()" placeholder="0" />
+                  </div>
+                  <div class="input-box">
+                    <label for="entrySubWH">Sub W.H (Duty Hours)</label>
+                    <input type="number" step="0.1" id="entrySubWH" oninput="calculateLive()" placeholder="0" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn-primary-grad" id="btnSubmitProd" onclick="submitProductionEntry()">Submit to Google Sheet</button>
+                <button class="btn-ghost" onclick="resetEntryForm(false)">Clear Inputs</button>
+              </div>
+            </div>
+          </div>
+
           <div class="surface-card">
-            <div class="sec-ribbon ribbon-blue">1. Date, Line (01–16), Buyer & Style</div>
-            <div class="grid-4">
-              <div class="input-box">
-                <label for="entryDate">Date</label>
-                <input type="date" id="entryDate" />
+            <div class="sec-ribbon ribbon-coral">3. Live Calculated Metrics</div>
+            <div class="kpi-col">
+              <div class="kpi-grad-card kpi-grad-blue">
+                <div class="kpi-lbl">Total SAH</div>
+                <div class="kpi-val" id="liveSAH">0.00</div>
+                <div class="kpi-note">(Total Production × SMV) ÷ 60</div>
               </div>
-              <div class="input-box">
-                <label for="entryLine">Line (01 to 16)</label>
-                <select id="entryLine"></select>
+
+              <div class="kpi-grad-card kpi-grad-mint">
+                <div class="kpi-lbl">Total W.H</div>
+                <div class="kpi-val" id="liveTotalWH">0.00</div>
+                <div class="kpi-note" id="liveWHDetail">(MP × W.H) + (Sub MP × Sub W.H)</div>
               </div>
-              <div class="input-box">
-                <label for="entryBuyer">Buyer</label>
-                <select id="entryBuyer" onchange="onBuyerChange()">
-                  <option value="">-- Select Buyer --</option>
-                </select>
+
+              <div class="kpi-grad-card kpi-grad-coral">
+                <div class="kpi-lbl">Efficiency %</div>
+                <div class="kpi-val" id="liveEfficiency">0.00%</div>
+                <div class="kpi-note">(Total SAH ÷ Total W.H) × 100</div>
               </div>
-              <div class="input-box">
-                <label for="entryStyle">Style</label>
-                <select id="entryStyle" onchange="onStyleChange()">
-                  <option value="">-- Select Style --</option>
-                </select>
-              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: ADMIN SMV & BUYER FOLDERS -->
+      <section id="tab-admin" class="tab-page hidden">
+        <div class="page-top">
+          <div>
+            <h1 class="page-title">Admin SMV & Buyer Folders</h1>
+            <p class="page-sub">Create buyer folders automatically, manage style SMV, search, edit, delete & export Excel</p>
+          </div>
+          <div class="chip-row" id="adminStatsChips"></div>
+        </div>
+
+        <div class="split-grid">
+          <div class="surface-card">
+            <div class="sec-ribbon ribbon-purple">Add / Edit Style SMV</div>
+            <div class="input-box" style="margin-bottom:12px;">
+              <label for="adminBuyer">Buyer Name</label>
+              <input type="text" id="adminBuyer" list="buyerListData" placeholder="e.g. H&M, Zara, Next" />
+              <datalist id="buyerListData"></datalist>
+            </div>
+            <div class="input-box" style="margin-bottom:12px;">
+              <label for="adminStyle">Style No / Code</label>
+              <input type="text" id="adminStyle" placeholder="e.g. HM-2026-SW-04" />
+            </div>
+            <div class="input-box" style="margin-bottom:12px;">
+              <label for="adminDesc">Style Details (Optional)</label>
+              <input type="text" id="adminDesc" placeholder="e.g. 12GG Sweater" />
+            </div>
+            <div class="input-box" style="margin-bottom:14px;">
+              <label for="adminSMV">SMV (Minutes)</label>
+              <input type="number" step="0.01" id="adminSMV" placeholder="e.g. 14.50" />
+            </div>
+            <div class="btn-row" style="margin-top:0;">
+              <button class="btn-mint-grad" id="btnSaveSMV" onclick="saveAdminSMV()">Save Style & SMV</button>
+              <button class="btn-ghost" onclick="clearAdminForm()">Clear</button>
             </div>
           </div>
 
           <div class="surface-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-mint">2. Production, Manpower & Working Hours</span>
-              <span class="smv-pill-box">
-                <span>SMV:</span>
-                <span id="entrySMVDisplay">0.00</span>
-              </span>
-            </div>
-
-            <div class="grid-3">
-              <div class="input-box">
-                <label for="entryProd">Total Production (Pcs)</label>
-                <input type="number" step="1" id="entryProd" oninput="calculateLive()" placeholder="0" />
-              </div>
-              <div class="input-box">
-                <label for="entryMP">Total MP</label>
-                <input type="number" step="1" id="entryMP" oninput="calculateLive()" placeholder="0" />
-              </div>
-              <div class="input-box">
-                <label for="entryWH">W.H (Hours)</label>
-                <input type="number" step="0.1" id="entryWH" oninput="calculateLive()" placeholder="0" />
+              <span class="sec-ribbon ribbon-blue">Buyer Folders & Directory</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search style or buyer..." style="padding:7px 11px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:12.5px;max-width:210px;" />
+                <button class="btn-excel" onclick="downloadExcel('adminStyleBody', 'JL_SMV_Database')">Download Excel</button>
               </div>
             </div>
 
-            <div class="subwh-card">
-              <div class="subwh-top">
-                <span>Sub W.H (Early Leave Adjustment)</span>
-                <span style="font-size:11px;font-weight:600;">Total W.H = (MP × W.H) + (Sub MP × Sub W.H)</span>
-              </div>
-              <div class="grid-2">
-                <div class="input-box">
-                  <label for="entrySubMP">Sub MP (Early Leave Count)</label>
-                  <input type="number" step="1" id="entrySubMP" oninput="calculateLive()" placeholder="0" />
-                </div>
-                <div class="input-box">
-                  <label for="entrySubWH">Sub W.H (Duty Hours)</label>
-                  <input type="number" step="0.1" id="entrySubWH" oninput="calculateLive()" placeholder="0" />
-                </div>
-              </div>
+            <div class="folder-grid" id="adminFoldersGrid"></div>
+
+            <div class="sec-head-flex" style="margin-bottom:10px;">
+              <strong id="adminFolderHeading" style="font-size:14px;color:#0f172a;">All Buyer Styles</strong>
             </div>
 
-            <div class="btn-row">
-              <button class="btn-primary-grad" id="btnSubmitProd" onclick="requestEntrySubmit()">Submit to Google Sheet</button>
-              <button class="btn-ghost" onclick="resetEntryForm(false)">Clear Inputs</button>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Buyer</th>
+                    <th>Style</th>
+                    <th>Details</th>
+                    <th>SMV</th>
+                    <th>Updated</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStyleBody"></tbody>
+              </table>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: LINE WISE PERFORMANCE -->
+      <section id="tab-performance" class="tab-page hidden">
+        <div class="page-top">
+          <div>
+            <h1 class="page-title">Line Wise Performance (Lines 01–16)</h1>
+            <p class="page-sub">Line-wise Production, SAH, W.H, Avg W.H & Efficiency</p>
+          </div>
+          <div class="chip-row">
+            <span class="chip-amber">2nd Linking Excluded from Summary</span>
+            <button class="btn-excel" onclick="downloadExcel('performanceBody', 'JL_Line_Wise_Performance')">Download Excel</button>
           </div>
         </div>
 
         <div class="surface-card">
-          <div class="sec-ribbon ribbon-coral">3. Live Calculated Metrics</div>
-          <div class="kpi-col">
-            <div class="kpi-grad-card kpi-grad-blue">
-              <div class="kpi-lbl">Total SAH</div>
-              <div class="kpi-val" id="liveSAH">0.00</div>
-              <div class="kpi-note">(Total Production × SMV) ÷ 60</div>
+          <div class="grid-filters" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="input-box">
+              <label for="perfFrom">From Date</label>
+              <input type="date" id="perfFrom" onchange="renderPerformanceView()" />
             </div>
-
-            <div class="kpi-grad-card kpi-grad-mint">
-              <div class="kpi-lbl">Total W.H</div>
-              <div class="kpi-val" id="liveTotalWH">0.00</div>
-              <div class="kpi-note" id="liveWHDetail">(MP × W.H) + (Sub MP × Sub W.H)</div>
+            <div class="input-box">
+              <label for="perfTo">To Date</label>
+              <input type="date" id="perfTo" onchange="renderPerformanceView()" />
             </div>
-
-            <div class="kpi-grad-card kpi-grad-coral">
-              <div class="kpi-lbl">Efficiency %</div>
-              <div class="kpi-val" id="liveEfficiency">0.00%</div>
-              <div class="kpi-note">(Total SAH ÷ Total W.H) × 100</div>
+            <div class="input-box">
+              <button class="btn-ghost" onclick="resetPerfFilter()">Show All Dates</button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- PAGE 2: ADMIN SMV & BUYER FOLDERS -->
-    <section id="tab-admin" class="tab-page hidden">
-      <div class="page-top">
-        <div>
-          <h1 class="page-title">Admin SMV & Buyer Folders</h1>
-          <p class="page-sub">Create buyer folders automatically, manage style SMV, search, edit, delete & export Excel</p>
-        </div>
-        <div class="chip-row" id="adminStatsChips"></div>
-      </div>
-
-      <div class="split-grid">
-        <div class="surface-card">
-          <div class="sec-ribbon ribbon-purple">Add / Edit Style SMV</div>
-          <div class="input-box" style="margin-bottom:12px;">
-            <label for="adminBuyer">Buyer Name</label>
-            <input type="text" id="adminBuyer" list="buyerListData" placeholder="e.g. H&M, Zara, Next" />
-            <datalist id="buyerListData"></datalist>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="kpi-grad-card kpi-grad-blue">
+            <div class="kpi-lbl">Total Production</div>
+            <div class="kpi-val" id="perfTotalProd">0</div>
+            <div class="kpi-note">Lines 01–16 (excl. 2nd Linking)</div>
           </div>
-          <div class="input-box" style="margin-bottom:12px;">
-            <label for="adminStyle">Style No / Code</label>
-            <input type="text" id="adminStyle" placeholder="e.g. HM-2026-SW-04" />
+          <div class="kpi-grad-card kpi-grad-mint">
+            <div class="kpi-lbl">Total SAH</div>
+            <div class="kpi-val" id="perfTotalSAH">0.00</div>
+            <div class="kpi-note">Standard Allowed Hours</div>
           </div>
-          <div class="input-box" style="margin-bottom:12px;">
-            <label for="adminDesc">Style Details (Optional)</label>
-            <input type="text" id="adminDesc" placeholder="e.g. 12GG Sweater" />
+          <div class="kpi-grad-card kpi-grad-purple">
+            <div class="kpi-lbl">Total W.H</div>
+            <div class="kpi-val" id="perfTotalWH">0.00</div>
+            <div class="kpi-note">Working Hours</div>
           </div>
-          <div class="input-box" style="margin-bottom:14px;">
-            <label for="adminSMV">SMV (Minutes)</label>
-            <input type="number" step="0.01" id="adminSMV" placeholder="e.g. 14.50" />
-          </div>
-          <div class="btn-row" style="margin-top:0;">
-            <button class="btn-mint-grad" id="btnSaveSMV" onclick="saveAdminSMV()">Save Style & SMV</button>
-            <button class="btn-ghost" onclick="clearAdminForm()">Clear</button>
+          <div class="kpi-grad-card kpi-grad-coral">
+            <div class="kpi-lbl">Overall Efficiency</div>
+            <div class="kpi-val" id="perfTotalEff">0.00%</div>
+            <div class="kpi-note">Total SAH ÷ Total W.H</div>
           </div>
         </div>
 
         <div class="surface-card">
           <div class="sec-head-flex">
-            <span class="sec-ribbon ribbon-blue">Buyer Folders & Directory</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search style or buyer..." style="padding:7px 11px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:12.5px;max-width:210px;" />
-              <button class="btn-excel" onclick="downloadExcel('adminStyleBody', 'JL_SMV_Database')">Download Excel</button>
-            </div>
+            <span class="sec-ribbon ribbon-coral">Line Wise Performance Summary</span>
+            <button class="btn-excel" onclick="downloadExcel('performanceBody', 'JL_Line_Wise_Performance')">Export .XLS</button>
           </div>
-
-          <div class="folder-grid" id="adminFoldersGrid"></div>
-
-          <div class="sec-head-flex" style="margin-bottom:10px;">
-            <strong id="adminFolderHeading" style="font-size:14px;color:#0f172a;">All Buyer Styles</strong>
-          </div>
-
           <div class="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th>Buyer</th>
-                  <th>Style</th>
-                  <th>Details</th>
-                  <th>SMV</th>
-                  <th>Updated</th>
-                  <th>Action</th>
+                  <th>Line</th>
+                  <th>Total Production</th>
+                  <th>Total SAH</th>
+                  <th>Total W.H</th>
+                  <th>Avg W.H</th>
+                  <th>Efficiency (%)</th>
                 </tr>
               </thead>
-              <tbody id="adminStyleBody"></tbody>
+              <tbody id="performanceBody"></tbody>
             </table>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PAGE 3: LINE WISE PERFORMANCE -->
-    <section id="tab-performance" class="tab-page hidden">
-      <div class="page-top">
-        <div>
-          <h1 class="page-title">Line Wise Performance (Lines 01–16)</h1>
-          <p class="page-sub">Line-wise Production, SAH, W.H, Avg W.H & Efficiency</p>
-        </div>
-        <div class="chip-row">
-          <span class="chip-amber">2nd Linking Excluded from Summary</span>
-          <button class="btn-excel" onclick="downloadExcel('performanceBody', 'JL_Line_Wise_Performance')">Download Excel</button>
-        </div>
-      </div>
-
-      <div class="surface-card">
-        <div class="grid-filters" style="grid-template-columns: repeat(3, 1fr);">
-          <div class="input-box">
-            <label for="perfFrom">From Date</label>
-            <input type="date" id="perfFrom" onchange="renderPerformanceView()" />
+      <!-- PAGE 4: PRODUCTION DETAILS (LINE WISE -> STYLE WISE -> DATE WISE) -->
+      <section id="tab-details" class="tab-page hidden">
+        <div class="page-top">
+          <div>
+            <h1 class="page-title">Production Details</h1>
+            <p class="page-sub">Line Wise → Style Wise → Date Wise Production (Pcs)</p>
           </div>
-          <div class="input-box">
-            <label for="perfTo">To Date</label>
-            <input type="date" id="perfTo" onchange="renderPerformanceView()" />
-          </div>
-          <div class="input-box">
-            <button class="btn-ghost" onclick="resetPerfFilter()">Show All Dates</button>
+          <div class="chip-row">
+            <span class="chip-mint">Line → Style → Date Wise</span>
+            <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Style_Date_Production')">Download Excel</button>
           </div>
         </div>
-      </div>
 
-      <div class="grid-4" style="margin-bottom:16px;">
-        <div class="kpi-grad-card kpi-grad-blue">
-          <div class="kpi-lbl">Total Production</div>
-          <div class="kpi-val" id="perfTotalProd">0</div>
-          <div class="kpi-note">Lines 01–16 (excl. 2nd Linking)</div>
-        </div>
-        <div class="kpi-grad-card kpi-grad-mint">
-          <div class="kpi-lbl">Total SAH</div>
-          <div class="kpi-val" id="perfTotalSAH">0.00</div>
-          <div class="kpi-note">Standard Allowed Hours</div>
-        </div>
-        <div class="kpi-grad-card kpi-grad-purple">
-          <div class="kpi-lbl">Total W.H</div>
-          <div class="kpi-val" id="perfTotalWH">0.00</div>
-          <div class="kpi-note">Working Hours</div>
-        </div>
-        <div class="kpi-grad-card kpi-grad-coral">
-          <div class="kpi-lbl">Overall Efficiency</div>
-          <div class="kpi-val" id="perfTotalEff">0.00%</div>
-          <div class="kpi-note">Total SAH ÷ Total W.H</div>
-        </div>
-      </div>
-
-      <div class="surface-card">
-        <div class="sec-head-flex">
-          <span class="sec-ribbon ribbon-coral">Line Wise Performance Summary</span>
-          <button class="btn-excel" onclick="downloadExcel('performanceBody', 'JL_Line_Wise_Performance')">Export .XLS</button>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Line</th>
-                <th>Total Production</th>
-                <th>Total SAH</th>
-                <th>Total W.H</th>
-                <th>Avg W.H</th>
-                <th>Efficiency (%)</th>
-              </tr>
-            </thead>
-            <tbody id="performanceBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 4: PRODUCTION DETAILS (LINE WISE -> STYLE WISE -> DATE WISE) -->
-    <section id="tab-details" class="tab-page hidden">
-      <div class="page-top">
-        <div>
-          <h1 class="page-title">Production Details</h1>
-          <p class="page-sub">Line Wise → Style Wise → Date Wise Production (Pcs)</p>
-        </div>
-        <div class="chip-row">
-          <span class="chip-mint">Line → Style → Date Wise</span>
-          <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Style_Date_Production')">Download Excel</button>
-        </div>
-      </div>
-
-      <div class="surface-card">
-        <div class="grid-filters" style="grid-template-columns: repeat(4, 1fr);">
-          <div class="input-box">
-            <label for="detailLine">Select Line (01–16)</label>
-            <select id="detailLine" onchange="renderDetailsView()"></select>
-          </div>
-          <div class="input-box">
-            <label for="detailFrom">From Date</label>
-            <input type="date" id="detailFrom" onchange="renderDetailsView()" />
-          </div>
-          <div class="input-box">
-            <label for="detailTo">To Date</label>
-            <input type="date" id="detailTo" onchange="renderDetailsView()" />
-          </div>
-          <div class="input-box">
-            <button class="btn-ghost" onclick="resetDetailsFilter()">Reset Filters</button>
+        <div class="surface-card">
+          <div class="grid-filters" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="input-box">
+              <label for="detailLine">Select Line (01–16)</label>
+              <select id="detailLine" onchange="renderDetailsView()"></select>
+            </div>
+            <div class="input-box">
+              <label for="detailFrom">From Date</label>
+              <input type="date" id="detailFrom" onchange="renderDetailsView()" />
+            </div>
+            <div class="input-box">
+              <label for="detailTo">To Date</label>
+              <input type="date" id="detailTo" onchange="renderDetailsView()" />
+            </div>
+            <div class="input-box">
+              <button class="btn-ghost" onclick="resetDetailsFilter()">Reset Filters</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="surface-card">
-        <div class="sec-head-flex">
-          <span class="sec-ribbon ribbon-mint">Line Wise → Style Wise → Date Wise Production</span>
-          <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Style_Date_Production')">Export .XLS</button>
+        <div class="surface-card">
+          <div class="sec-head-flex">
+            <span class="sec-ribbon ribbon-mint">Line Wise → Style Wise → Date Wise Production</span>
+            <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Style_Date_Production')">Export .XLS</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Line</th>
+                  <th>Style</th>
+                  <th>Date</th>
+                  <th>Production (Pcs)</th>
+                </tr>
+              </thead>
+              <tbody id="detailsBody"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Line</th>
-                <th>Style</th>
-                <th>Date</th>
-                <th>Production (Pcs)</th>
-              </tr>
-            </thead>
-            <tbody id="detailsBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PAGE 5: CONTROL PANEL (PIN ACCESS FOR ALL PAGES) -->
-    <section id="tab-control" class="tab-page hidden">
-      <div class="page-top">
-        <div>
-          <h1 class="page-title">Control Panel</h1>
-          <p class="page-sub">PIN-protected access control for all pages & floor entry</p>
-        </div>
-        <div class="chip-row">
-          <span class="chip-blue" id="cpSessionBadge">Session: Locked</span>
-          <button class="lock-btn" onclick="logoutSession()">Lock All & Logout</button>
-        </div>
-      </div>
-
-      <div class="surface-card">
-        <div class="sec-ribbon ribbon-purple">All Pages Access Gateway</div>
-        <div class="control-grid" id="controlPanelGrid"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PIN Modal -->
-  <div class="pin-modal-backdrop hidden" id="pinModal">
-    <div class="pin-modal-card">
-      <div class="pin-modal-title" id="pinModalTitle">PIN Verification</div>
-      <div class="pin-modal-sub" id="pinModalSub">Enter PIN to continue</div>
-      <input type="password" class="pin-input" id="pinInput" maxlength="10" autocomplete="off" placeholder="••••" onkeydown="if(event.key==='Enter')verifyPinModal()" />
-      <div style="display:flex;gap:10px;">
-        <button class="btn-primary-grad" style="flex:1;padding:10px;" onclick="verifyPinModal()">Unlock</button>
-        <button class="btn-ghost" style="flex:1;padding:10px;" onclick="closePinModal()">Cancel</button>
-      </div>
-    </div>
+    </main>
   </div>
 
   <div class="toast" id="toastEl"></div>
@@ -1146,13 +1062,10 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqkA1SACKLmEZT4wGUAKQ9rB9RCXtYP7DmMZjD4ZI_oa98IUHXU8O0oeVZQwTZ-LFYyA/exec";
 
-    const _k1 = ["1", "2", "3", "4"].join("");
-    const _k2 = ["2", "0", "2", "6"].join("");
+    const _pEntry = ["1", "2", "3", "4"].join("");
+    const _pAdmin = ["2", "0", "2", "6"].join("");
 
-    let pageUnlocked = false;
-    let entryUnlocked = false;
-    let pendingPinMode = null;
-    let pendingTargetTab = null;
+    let currentRole = null;
 
     const LINES_01_TO_16 = [
       "Line-01", "Line-02", "Line-03", "Line-04",
@@ -1167,65 +1080,36 @@
       selectedFolder: "ALL"
     };
 
-    function openPinModal(mode, targetTab = null) {
-      pendingPinMode = mode;
-      pendingTargetTab = targetTab;
-      document.getElementById("pinModalTitle").textContent =
-        mode === "entry" ? "Entry PIN Required" : "Control Panel PIN Required";
-      document.getElementById("pinModalSub").textContent =
-        mode === "entry"
-          ? "Enter Entry PIN to submit production data"
-          : "Enter PIN to access pages via Control Panel";
-      const inp = document.getElementById("pinInput");
-      inp.value = "";
-      document.getElementById("pinModal").classList.remove("hidden");
-      setTimeout(() => inp.focus(), 60);
-    }
+    function handleLogin() {
+      const role = document.getElementById("loginRole").value;
+      const pin = document.getElementById("loginPinInput").value.trim();
 
-    function closePinModal() {
-      document.getElementById("pinModal").classList.add("hidden");
-      pendingPinMode = null;
-      pendingTargetTab = null;
-    }
+      const valid = (role === "floor" && (pin === _pEntry || pin === _pAdmin)) ||
+                    (role === "admin" && pin === _pAdmin);
 
-    function verifyPinModal() {
-      const val = document.getElementById("pinInput").value.trim();
-      if (pendingPinMode === "entry") {
-        if (val === _k1) {
-          entryUnlocked = true;
-          closePinModal();
-          renderControlPanel();
-          executeProductionEntry();
-        } else {
-          showToast("Invalid Entry PIN");
-          document.getElementById("pinInput").value = "";
-        }
-      } else if (pendingPinMode === "page") {
-        if (val === _k2) {
-          pageUnlocked = true;
-          const nextTab = pendingTargetTab;
-          closePinModal();
-          renderControlPanel();
-          if (nextTab) activateTabDirectly(nextTab);
-          showToast("Access granted");
-        } else {
-          showToast("Invalid PIN");
-          document.getElementById("pinInput").value = "";
-        }
+      if (!valid) {
+        showToast("Invalid PIN");
+        document.getElementById("loginPinInput").value = "";
+        return;
       }
+
+      currentRole = role;
+      document.getElementById("loginPinInput").value = "";
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+
+      const defaultTab = role === "admin" ? "admin" : "entry";
+      activateTabDirectly(defaultTab);
+      showToast("Logged in");
     }
 
     function logoutSession() {
-      pageUnlocked = false;
-      entryUnlocked = false;
-      pendingPinMode = null;
-      pendingTargetTab = null;
-      closePinModal();
+      currentRole = null;
       resetEntryForm(true);
       clearAdminForm();
-      renderControlPanel();
-      activateTabDirectly("entry");
-      showToast("Logged out & locked successfully");
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("loginPage").classList.remove("hidden");
+      showToast("Logged out");
     }
 
     function activateTabDirectly(tab) {
@@ -1239,84 +1123,18 @@
       if (tab === "admin") renderAdminView();
       if (tab === "performance") renderPerformanceView();
       if (tab === "details") renderDetailsView();
-      if (tab === "control") renderControlPanel();
     }
 
     function switchTab(tab) {
-      if (tab === "entry") {
-        activateTabDirectly("entry");
-        return;
-      }
-      if (!pageUnlocked) {
-        openPinModal("page", tab);
-        return;
+      if (tab !== "entry" && currentRole !== "admin") {
+        const pin = prompt("Enter Admin PIN:");
+        if (pin !== _pAdmin) {
+          showToast("Access denied");
+          return;
+        }
+        currentRole = "admin";
       }
       activateTabDirectly(tab);
-    }
-
-    function openPageFromControl(tab) {
-      if (tab === "entry" || pageUnlocked) {
-        activateTabDirectly(tab);
-        return;
-      }
-      openPinModal("page", tab);
-    }
-
-    function renderControlPanel() {
-      const badge = document.getElementById("cpSessionBadge");
-      if (badge) {
-        badge.textContent = pageUnlocked ? "Session: Unlocked" : "Session: Locked";
-      }
-
-      const cards = [
-        {
-          tab: "entry",
-          title: "Floor Production Entry",
-          desc: "Daily floor entry, SMV auto-sync, SAH & efficiency calculation",
-          btnClass: "btn-primary-grad",
-          statusText: entryUnlocked ? "Entry PIN Verified" : "Entry PIN on Submit"
-        },
-        {
-          tab: "admin",
-          title: "Admin SMV & Folders",
-          desc: "Manage buyer folders, style SMV, edit, delete & export Excel",
-          btnClass: "btn-mint-grad",
-          statusText: pageUnlocked ? "Unlocked" : "PIN Required"
-        },
-        {
-          tab: "performance",
-          title: "Line Wise Performance",
-          desc: "Lines 01–16 efficiency & SAH summary (2nd Linking excluded)",
-          btnClass: "btn-primary-grad",
-          statusText: pageUnlocked ? "Unlocked" : "PIN Required"
-        },
-        {
-          tab: "details",
-          title: "Production Details",
-          desc: "Line Wise → Style Wise → Date Wise production (Pcs)",
-          btnClass: "btn-mint-grad",
-          statusText: pageUnlocked ? "Unlocked" : "PIN Required"
-        }
-      ];
-
-      const grid = document.getElementById("controlPanelGrid");
-      if (!grid) return;
-
-      grid.innerHTML = cards.map(c => {
-        const isOpen = c.tab === "entry" || pageUnlocked;
-        return `
-          <div class="control-tile">
-            <div>
-              <span class="${isOpen ? "status-pill-open" : "status-pill-locked"}">${c.statusText}</span>
-              <div class="control-tile-title" style="margin-top:10px;">${c.title}</div>
-              <div class="control-tile-desc">${c.desc}</div>
-            </div>
-            <button class="${c.btnClass}" style="padding:10px 14px;font-size:13px;" onclick="openPageFromControl('${c.tab}')">
-              ${isOpen ? "Open Page" : "Enter PIN & Open"}
-            </button>
-          </div>
-        `;
-      }).join("");
     }
 
     function initLineDropdowns() {
@@ -1522,25 +1340,7 @@
       calculateLive();
     }
 
-    function requestEntrySubmit() {
-      const line = document.getElementById("entryLine").value;
-      const buyer = document.getElementById("entryBuyer").value.trim();
-      const style = document.getElementById("entryStyle").value.trim();
-      const smv = getSelectedSMV();
-      const totalProduction = parseFloat(document.getElementById("entryProd").value) || 0;
-
-      if (!line || !buyer || !style || smv <= 0 || totalProduction <= 0) {
-        showToast("Select Buyer, Style (SMV) and enter Production");
-        return;
-      }
-      if (entryUnlocked) {
-        executeProductionEntry();
-      } else {
-        openPinModal("entry");
-      }
-    }
-
-    async function executeProductionEntry() {
+    async function submitProductionEntry() {
       const date = document.getElementById("entryDate").value;
       const line = document.getElementById("entryLine").value;
       const buyer = document.getElementById("entryBuyer").value.trim();
@@ -1551,6 +1351,11 @@
       const wh = parseFloat(document.getElementById("entryWH").value) || 0;
       const subMP = parseFloat(document.getElementById("entrySubMP").value) || 0;
       const subWH = parseFloat(document.getElementById("entrySubWH").value) || 0;
+
+      if (!line || !buyer || !style || smv <= 0 || totalProduction <= 0) {
+        showToast("Select Buyer, Style (SMV) and enter Production");
+        return;
+      }
 
       const btn = document.getElementById("btnSubmitProd");
       btn.disabled = true;
@@ -1931,7 +1736,6 @@
     }
 
     initLineDropdowns();
-    renderControlPanel();
     document.getElementById("entryDate").valueAsDate = new Date();
     loadCache();
     fetchSheetData(false);
