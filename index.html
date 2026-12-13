@@ -15,8 +15,8 @@
       --mint-grad: linear-gradient(135deg, #059669 0%, #10b981 100%);
       --purple-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
       --coral-grad: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
-      --shadow-card: 0 12px 30px rgba(30, 64, 175, 0.08);
-      --shadow-pill: 0 6px 16px rgba(15, 23, 42, 0.07);
+      --shadow-card: 0 10px 26px rgba(30, 64, 175, 0.07);
+      --shadow-pill: 0 5px 14px rgba(15, 23, 42, 0.06);
     }
 
     * {
@@ -31,24 +31,27 @@
       background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 48px;
+      width: 100%;
+      padding-bottom: 44px;
       overflow-x: hidden;
     }
 
-    /* Colorful Top Header */
+    /* Full-Screen Top Header */
     .topbar-wrap {
       position: sticky;
       top: 0;
       z-index: 120;
-      background: rgba(255, 255, 255, 0.84);
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(203, 213, 225, 0.7);
-      padding: 10px 16px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.75);
+      padding: 10px 18px;
     }
 
     .topbar {
-      max-width: 1400px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: none;
+      margin: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -59,7 +62,7 @@
     .brand-card {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 8px 14px;
       box-shadow: var(--shadow-pill);
     }
@@ -93,7 +96,7 @@
     .nav-group {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 5px;
       box-shadow: var(--shadow-pill);
       display: flex;
@@ -106,8 +109,8 @@
       border: 1px solid transparent;
       background: #f8fafc;
       color: #334155;
-      padding: 8px 14px;
-      border-radius: 14px;
+      padding: 8px 15px;
+      border-radius: 13px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
@@ -148,7 +151,7 @@
     .sync-card {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 8px 14px;
       box-shadow: var(--shadow-pill);
       display: flex;
@@ -184,10 +187,12 @@
       cursor: pointer;
     }
 
+    /* Full Screen Container */
     .container {
-      max-width: 1400px;
-      margin: 20px auto 0;
-      padding: 0 16px;
+      width: 100%;
+      max-width: none;
+      margin: 16px 0 0;
+      padding: 0 18px;
     }
 
     .page-top {
@@ -216,6 +221,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .chip-mint {
@@ -266,6 +272,7 @@
       padding: 20px;
       box-shadow: var(--shadow-card);
       margin-bottom: 16px;
+      width: 100%;
     }
 
     .sec-ribbon {
@@ -299,9 +306,10 @@
 
     .split-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
+      grid-template-columns: 1.45fr 0.85fr;
       gap: 18px;
       align-items: start;
+      width: 100%;
     }
 
     .grid-4 {
@@ -324,7 +332,7 @@
 
     .grid-filters {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       align-items: end;
     }
@@ -432,6 +440,23 @@
 
     .btn-mint-grad:hover { transform: translateY(-1px); }
     .btn-mint-grad:disabled { opacity: 0.65; cursor: wait; }
+
+    .btn-excel {
+      background: var(--mint-grad);
+      color: #ffffff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-excel:hover { transform: translateY(-1px); }
 
     .btn-ghost {
       background: #f8fafc;
@@ -598,6 +623,8 @@
     }
 
     @media (max-width: 640px) {
+      .topbar-wrap { padding: 8px 12px; }
+      .container { padding: 0 12px; }
       .topbar { flex-direction: column; align-items: stretch; }
       .brand-card, .sync-card { width: 100%; justify-content: space-between; }
       .nav-group {
@@ -607,9 +634,9 @@
       }
       .nav-btn { text-align: center; padding: 9px 8px; font-size: 12px; }
       .page-title { font-size: 19px; }
-      .surface-card { padding: 15px; border-radius: 16px; }
+      .surface-card { padding: 14px; border-radius: 16px; }
       .grid-4, .grid-3, .grid-2, .grid-filters { grid-template-columns: 1fr; }
-      .btn-primary-grad, .btn-mint-grad, .btn-ghost { width: 100%; text-align: center; }
+      .btn-primary-grad, .btn-mint-grad, .btn-ghost, .btn-excel { width: 100%; justify-content: center; text-align: center; }
       .kpi-val { font-size: 23px; }
     }
   </style>
@@ -622,7 +649,7 @@
         <div class="brand-name">JL_Line_Wise_Production_Tracker</div>
         <div class="brand-meta">
           <span class="pill-grad-tag">Quantum Sync v4.0</span>
-          <span>Lines 01–16</span>
+          <span>Lines 01–16 • Full Screen</span>
         </div>
       </div>
 
@@ -764,7 +791,7 @@
       <div class="page-top">
         <div>
           <h1 class="page-title">Admin SMV & Buyer Folders</h1>
-          <p class="page-sub">Create buyer folders automatically, manage style SMV, search, edit & delete</p>
+          <p class="page-sub">Create buyer folders automatically, manage style SMV, search, edit, delete & export Excel</p>
         </div>
         <div class="chip-row" id="adminStatsChips"></div>
       </div>
@@ -798,7 +825,10 @@
         <div class="surface-card">
           <div class="sec-head-flex">
             <span class="sec-ribbon ribbon-blue">Buyer Folders & Directory</span>
-            <input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search style or buyer..." style="padding:7px 11px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:12.5px;max-width:220px;" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search style or buyer..." style="padding:7px 11px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:12.5px;max-width:210px;" />
+              <button class="btn-excel" onclick="downloadExcel('adminStyleBody', 'JL_SMV_Database')">Download Excel</button>
+            </div>
           </div>
 
           <div class="folder-grid" id="adminFoldersGrid"></div>
@@ -833,7 +863,10 @@
           <h1 class="page-title">Line Wise Performance (Lines 01–16)</h1>
           <p class="page-sub">Line-wise Production, SAH, W.H, Avg W.H & Efficiency</p>
         </div>
-        <span class="chip-amber">2nd Linking Excluded from Summary</span>
+        <div class="chip-row">
+          <span class="chip-amber">2nd Linking Excluded from Summary</span>
+          <button class="btn-excel" onclick="downloadExcel('performanceBody', 'JL_Line_Wise_Performance')">Download Excel</button>
+        </div>
       </div>
 
       <div class="surface-card">
@@ -876,7 +909,10 @@
       </div>
 
       <div class="surface-card">
-        <div class="sec-ribbon ribbon-coral">Line Wise Performance Summary</div>
+        <div class="sec-head-flex">
+          <span class="sec-ribbon ribbon-coral">Line Wise Performance Summary</span>
+          <button class="btn-excel" onclick="downloadExcel('performanceBody', 'JL_Line_Wise_Performance')">Export .XLS</button>
+        </div>
         <div class="table-scroll">
           <table>
             <thead>
@@ -902,7 +938,10 @@
           <h1 class="page-title">Line Wise Production Details</h1>
           <p class="page-sub">Date-wise style production (Pcs only) for Lines 01–16</p>
         </div>
-        <span class="chip-mint">Production Pcs Only</span>
+        <div class="chip-row">
+          <span class="chip-mint">Production Pcs Only</span>
+          <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Wise_Production_Details')">Download Excel</button>
+        </div>
       </div>
 
       <div class="surface-card">
@@ -926,7 +965,10 @@
       </div>
 
       <div class="surface-card">
-        <div class="sec-ribbon ribbon-mint">Date-Wise Style Production (Pcs)</div>
+        <div class="sec-head-flex">
+          <span class="sec-ribbon ribbon-mint">Date-Wise Style Production (Pcs)</span>
+          <button class="btn-excel" onclick="downloadExcel('detailsBody', 'JL_Line_Wise_Production_Details')">Export .XLS</button>
+        </div>
         <div class="table-scroll">
           <table>
             <thead>
@@ -993,6 +1035,41 @@
       if (tab === "admin") renderAdminView();
       if (tab === "performance") renderPerformanceView();
       if (tab === "details") renderDetailsView();
+    }
+
+    // Excel (.xls) File Download Function
+    function downloadExcel(tbodyId, filePrefix) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const table = tbody.closest("table");
+      if (!table) return;
+
+      const clone = table.cloneNode(true);
+      clone.querySelectorAll("button").forEach(b => b.remove());
+
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Report</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+        </head>
+        <body>${clone.outerHTML}</body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `${filePrefix}_${today}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Excel file downloaded");
     }
 
     function loadCache() {
