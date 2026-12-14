@@ -260,6 +260,7 @@
       border-radius: 16px;
       padding: 12px;
       margin-bottom: 14px;
+      text-align: center;
     }
 
     .brand-name {
@@ -273,6 +274,7 @@
     .brand-meta {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       margin-top: 6px;
       font-size: 11px;
@@ -296,6 +298,7 @@
       letter-spacing: 0.7px;
       color: #047857;
       padding: 0 8px 6px;
+      text-align: center;
     }
 
     .nav-stack {
@@ -307,7 +310,7 @@
 
     .nav-btn {
       width: 100%;
-      text-align: left;
+      text-align: center;
       border: 1px solid transparent;
       background: rgba(240, 253, 250, 0.85);
       color: #1e293b;
@@ -319,6 +322,7 @@
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
     }
 
@@ -470,6 +474,7 @@
       min-width: 0;
       width: 100%;
       padding: 18px 22px 50px;
+      text-align: center;
     }
 
     .tab-page {
@@ -484,6 +489,7 @@
       gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+      text-align: center;
     }
 
     .page-title {
@@ -504,6 +510,7 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
     }
 
     .chip-mint { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
@@ -531,6 +538,7 @@
       position: relative;
       overflow: hidden;
       transition: transform 0.2s ease;
+      text-align: center;
     }
 
     .glossy-kpi:hover { transform: translateY(-2px); }
@@ -541,9 +549,9 @@
     .gk-teal      { background: linear-gradient(135deg, #0f766e 0%, #2dd4bf 100%); color: #ffffff; }
     .gk-amber     { background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%); color: #ffffff; }
 
-    .gk-lbl { font-size: 12px; font-weight: 800; opacity: 0.95; }
-    .gk-val { font-size: 25px; font-weight: 900; margin: 3px 0; letter-spacing: -0.4px; }
-    .gk-sub { font-size: 11px; font-weight: 600; opacity: 0.9; }
+    .gk-lbl { font-size: 12px; font-weight: 800; opacity: 0.95; text-align: center; }
+    .gk-val { font-size: 25px; font-weight: 900; margin: 3px 0; letter-spacing: -0.4px; text-align: center; }
+    .gk-sub { font-size: 11px; font-weight: 600; opacity: 0.9; text-align: center; }
 
     .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
@@ -555,6 +563,7 @@
     .sec-ribbon {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       color: #ffffff;
       padding: 6px 14px;
@@ -584,16 +593,17 @@
     .input-box {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 5px;
     }
 
     .pill-lbl {
       display: inline-block;
-      align-self: flex-start;
       padding: 2px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
+      text-align: center;
     }
 
     .lbl-emerald { background: #059669; color: #ffffff; }
@@ -614,6 +624,7 @@
       font-size: 13.5px;
       font-weight: 600;
       outline: none;
+      text-align: center;
       transition: all 0.18s ease;
     }
 
@@ -662,6 +673,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      justify-content: center;
       margin-top: 14px;
     }
 
@@ -705,6 +717,7 @@
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -758,6 +771,7 @@
       cursor: pointer;
       border: 2px solid transparent;
       transition: all 0.2s ease;
+      text-align: center;
     }
 
     .folder-tile:nth-child(4n+1) { background: #ecfdf5; border-color: #6ee7b7; }
@@ -771,8 +785,8 @@
       transform: translateY(-2px);
     }
 
-    .folder-name { font-size: 13.5px; font-weight: 800; color: #0f172a; }
-    .folder-info { font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; }
+    .folder-name { font-size: 13.5px; font-weight: 800; color: #0f172a; text-align: center; }
+    .folder-info { font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; text-align: center; }
 
     .note-box-mint {
       background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%);
@@ -780,6 +794,7 @@
       border-radius: 16px;
       padding: 14px;
       margin-top: 14px;
+      text-align: center;
     }
 
     .note-box-amber {
@@ -788,11 +803,13 @@
       border-radius: 16px;
       padding: 14px;
       margin-top: 14px;
+      text-align: center;
     }
 
     .note-line-chips {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
       margin-top: 8px;
     }
@@ -805,6 +822,7 @@
       font-size: 12px;
       font-weight: 700;
       color: #064e3b;
+      text-align: center;
     }
 
     .table-scroll {
@@ -827,7 +845,7 @@
       background: linear-gradient(90deg, #0d9488 0%, #10b981 55%, #06b6d4 100%);
       color: #ffffff;
       font-weight: 800;
-      text-align: left;
+      text-align: center !important;
       padding: 10px 12px;
       white-space: nowrap;
     }
@@ -837,6 +855,7 @@
       border-bottom: 1px solid #ecfdf5;
       color: #1e293b;
       white-space: nowrap;
+      text-align: center !important;
     }
 
     tbody tr:nth-child(even) td { background: #f8fafc; }
@@ -846,12 +865,14 @@
       background: #fefce8 !important;
       font-weight: 800;
       color: #854d0e;
+      text-align: center !important;
     }
 
     tr.total-row td {
       background: linear-gradient(90deg, #d1fae5 0%, #fef9c3 100%) !important;
       font-weight: 800;
       color: #064e3b;
+      text-align: center !important;
     }
 
     .op-badge {
@@ -860,28 +881,31 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
+      text-align: center;
     }
 
     .op-link { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
     .op-trim { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
     .op-2nd  { background: #cffafe; color: #155e75; border: 1px solid #67e8f9; }
 
-    /* WIP Balance Cell Highlights (Trimming - Linking) */
     .wip-neg-cell {
       background: #fee2e2 !important;
       color: #b91c1c !important;
       font-weight: 900;
+      text-align: center !important;
     }
 
     .wip-pos-cell {
       background: #dcfce7 !important;
       color: #15803d !important;
       font-weight: 900;
+      text-align: center !important;
     }
 
     .wip-zero-cell {
       color: #475569;
       font-weight: 700;
+      text-align: center !important;
     }
 
     .hidden { display: none !important; }
@@ -899,6 +923,7 @@
       border-radius: 13px;
       font-size: 13px;
       font-weight: 700;
+      text-align: center;
       box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
       z-index: 999;
       opacity: 0;
@@ -937,7 +962,7 @@
         border-radius: 18px;
         margin-bottom: 11px;
       }
-      .page-top { margin-bottom: 10px; }
+      .page-top { margin-bottom: 10px; justify-content: center; }
       .page-title { font-size: 17.5px; }
       .page-sub { font-size: 11.5px; }
       .kpi-3-strip {
@@ -1067,12 +1092,12 @@
 
       <main class="main-area">
 
-        <!-- PAGE 1: FLOOR PRODUCTION ENTRY (WITH COLOR INPUT) -->
+        <!-- PAGE 1: FLOOR PRODUCTION ENTRY -->
         <section id="tab-entry" class="tab-page">
           <div class="page-top">
             <div>
               <h1 class="page-title">Floor Production Entry</h1>
-              <p class="page-sub">Lines 01–16 Active • Includes Color Column Sync with Google Sheet</p>
+              <p class="page-sub">Lines 01–16 Active • Color Synced with Google Sheet</p>
             </div>
             <div class="chip-row">
               <span class="chip-mint" id="smvSpeedBadge">SMV Sync: &lt; 1s</span>
@@ -1185,7 +1210,7 @@
           </div>
         </section>
 
-        <!-- PAGE 2: DAILY RAW ENTRY LOG (INCLUDES COLOR + DELETE FROM SHEET) -->
+        <!-- PAGE 2: DAILY RAW ENTRY LOG -->
         <section id="tab-rawLog" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -1490,7 +1515,7 @@
           </div>
         </section>
 
-        <!-- PAGE 6: STYLE WISE SUMMARY (COLOR WISE + WIP = TRIMMING - LINKING) -->
+        <!-- PAGE 6: STYLE WISE SUMMARY -->
         <section id="tab-styleSummary" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -2007,7 +2032,7 @@
 
     function loadCache() {
       try {
-        const raw = localStorage.getItem("jl_tracker_d03_color_cache");
+        const raw = localStorage.getItem("jl_tracker_d03_fixed_v3");
         if (raw) {
           const parsed = JSON.parse(raw);
           state.styles = parsed.styles || [];
@@ -2020,7 +2045,7 @@
 
     function saveCache() {
       try {
-        localStorage.setItem("jl_tracker_d03_color_cache", JSON.stringify({
+        localStorage.setItem("jl_tracker_d03_fixed_v3", JSON.stringify({
           styles: state.styles,
           entries: state.entries
         }));
@@ -2230,8 +2255,18 @@
       try {
         const res = await callAppsScript({
           action: "addProduction",
-          date, operation, line, buyer, style, color, smv,
-          totalProduction, ttlMP, wh, subMP, subWH
+          date: date,
+          operation: operation,
+          line: line,
+          buyer: buyer,
+          style: style,
+          color: color,
+          smv: smv,
+          totalProduction: totalProduction,
+          ttlMP: ttlMP,
+          wh: wh,
+          subMP: subMP,
+          subWH: subWH
         });
         if (res && res.status === "success") {
           state.styles = res.styles || state.styles;
@@ -2796,9 +2831,6 @@
       renderOverallKpi();
     }
 
-    // Color-wise Style Summary with WIP = Trimming - Linking
-    // Negative (Trimming < Linking): light red cell with "-X Pcs"
-    // Positive (Trimming > Linking): light green cell with "+X Pcs"
     function formatWipCell(wip) {
       if (wip < 0) {
         return `<td class="wip-neg-cell">-${Math.abs(wip).toLocaleString()} Pcs</td>`;
@@ -2853,7 +2885,6 @@
 
       let totLink = 0, totTrim = 0, totWip = 0;
       const html = list.map(item => {
-        // WIP = Trimming - Linking
         const wip = item.trimPcs - item.linkPcs;
         totLink += item.linkPcs;
         totTrim += item.trimPcs;
