@@ -24,7 +24,7 @@
       --teal-grad: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
       --shadow-card: 0 10px 26px rgba(30, 64, 175, 0.07);
       --shadow-pill: 0 5px 14px rgba(15, 23, 42, 0.06);
-      --sidebar-w: 255px;
+      --sidebar-w: 260px;
     }
 
     * {
@@ -316,7 +316,7 @@
     .nav-stack {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       width: 100%;
     }
 
@@ -326,9 +326,9 @@
       border: 1px solid transparent;
       background: #f8fafc;
       color: #334155;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 12px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -346,6 +346,8 @@
 
     .nav-btn[data-tab="entry"].active { background: var(--blue-grad); color: #ffffff; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25); }
     .nav-btn[data-tab="admin"].active { background: var(--purple-grad); color: #ffffff; box-shadow: 0 5px 14px rgba(99, 102, 241, 0.25); }
+    .nav-btn[data-tab="smvView"].active { background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%); color: #ffffff; box-shadow: 0 5px 14px rgba(79, 70, 229, 0.25); }
+    .nav-btn[data-tab="rawLog"].active { background: linear-gradient(135deg, #0d9488 0%, #2563eb 100%); color: #ffffff; box-shadow: 0 5px 14px rgba(13, 148, 136, 0.25); }
     .nav-btn[data-tab="linkingPerf"].active { background: var(--mint-grad); color: #ffffff; box-shadow: 0 5px 14px rgba(16, 185, 129, 0.25); }
     .nav-btn[data-tab="trimmingPerf"].active { background: var(--coral-grad); color: #ffffff; box-shadow: 0 5px 14px rgba(249, 115, 22, 0.25); }
     .nav-btn[data-tab="overallKpi"].active { background: var(--teal-grad); color: #ffffff; box-shadow: 0 5px 14px rgba(2, 132, 199, 0.25); }
@@ -354,7 +356,7 @@
     .nav-btn[data-tab="trimmingDetails"].active { background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%); color: #ffffff; }
 
     .sidebar-footer {
-      margin-top: 16px;
+      margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -844,6 +846,8 @@
     .folder-tile:nth-child(5n+4) { background: #fff1f2; border-color: #fecdd3; }
     .folder-tile:nth-child(5n+5) { background: #fffbeb; border-color: #fde68a; }
 
+    .folder-tile:hover { transform: translateY(-2px); }
+
     .folder-tile.active {
       border-color: #2563eb;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
@@ -866,7 +870,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      min-width: 540px;
+      min-width: 560px;
     }
 
     th {
@@ -900,6 +904,18 @@
       font-weight: 800;
       color: #1e3a8a;
     }
+
+    .op-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .op-link { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .op-trim { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .op-2nd  { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
 
     .hidden { display: none !important; }
 
@@ -1037,13 +1053,15 @@
           <div class="sidebar-label">Navigation Pages</div>
           <nav class="nav-stack">
             <button class="nav-btn active" data-tab="entry" onclick="switchTab('entry')">1. Floor Entry</button>
-            <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">2. Admin SMV & Folders</button>
-            <button class="nav-btn" data-tab="linkingPerf" onclick="switchTab('linkingPerf')">3. Linking Line Performance</button>
-            <button class="nav-btn" data-tab="trimmingPerf" onclick="switchTab('trimmingPerf')">4. Trimming Line Performance</button>
-            <button class="nav-btn" data-tab="overallKpi" onclick="switchTab('overallKpi')">5. Overall KPI Report</button>
+            <button class="nav-btn" data-tab="rawLog" onclick="switchTab('rawLog')">2. Daily Raw Entry Log</button>
+            <button class="nav-btn" data-tab="smvView" onclick="switchTab('smvView')">3. SMV Directory (View Only)</button>
+            <button class="nav-btn" data-tab="linkingPerf" onclick="switchTab('linkingPerf')">4. Linking Line Performance</button>
+            <button class="nav-btn" data-tab="trimmingPerf" onclick="switchTab('trimmingPerf')">5. Trimming Line Performance</button>
             <button class="nav-btn" data-tab="styleSummary" onclick="switchTab('styleSummary')">6. Style Wise Summary</button>
-            <button class="nav-btn" data-tab="linkingDetails" onclick="switchTab('linkingDetails')">7. Linking Production Details</button>
-            <button class="nav-btn" data-tab="trimmingDetails" onclick="switchTab('trimmingDetails')">8. Trimming Production Details</button>
+            <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">7. Admin SMV & Folders</button>
+            <button class="nav-btn" data-tab="overallKpi" onclick="switchTab('overallKpi')">8. Overall KPI Report</button>
+            <button class="nav-btn" data-tab="linkingDetails" onclick="switchTab('linkingDetails')">9. Linking Production Details</button>
+            <button class="nav-btn" data-tab="trimmingDetails" onclick="switchTab('trimmingDetails')">10. Trimming Production Details</button>
           </nav>
         </div>
 
@@ -1184,12 +1202,369 @@
           </div>
         </section>
 
-        <!-- PAGE 2: ADMIN SMV & BUYER FOLDERS -->
+        <!-- PAGE 2: DAILY RAW ENTRY LOG (ROW FILE VIEW + SEARCH) -->
+        <section id="tab-rawLog" class="tab-page hidden">
+          <div class="page-top">
+            <div>
+              <h1 class="page-title">Daily Raw Entry Log</h1>
+              <p class="page-sub">Row-by-row floor entries showing Line, Buyer, Style, Production, SAH, Manpower & Efficiency</p>
+            </div>
+            <div class="chip-row">
+              <span class="chip-blue" id="rawCountBadge">0 Rows</span>
+              <button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Download Excel</button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="grid-5">
+              <div class="input-box">
+                <label for="rawDate">Date (Default: Today)</label>
+                <input type="date" id="rawDate" onchange="renderRawLog()" />
+              </div>
+              <div class="input-box">
+                <label for="rawLine">Filter Line</label>
+                <select id="rawLine" onchange="renderRawLog()"></select>
+              </div>
+              <div class="input-box">
+                <label for="rawOp">Filter Operation</label>
+                <select id="rawOp" onchange="renderRawLog()">
+                  <option value="ALL">All Operations</option>
+                  <option value="Linking">Linking</option>
+                  <option value="Trimming">Trimming</option>
+                  <option value="2nd Linking">2nd Linking</option>
+                  <option value="2nd Trimming">2nd Trimming</option>
+                </select>
+              </div>
+              <div class="input-box">
+                <label for="rawSearch">Search Buyer / Style</label>
+                <input type="text" id="rawSearch" oninput="renderRawLog()" placeholder="Search buyer or style..." />
+              </div>
+              <div class="input-box" style="justify-content:end;">
+                <button class="btn-ghost" onclick="resetRawLogFilter()">Show All / Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-teal">Floor Entry Raw Sheet</span>
+              <button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Export .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Operation</th>
+                    <th>Line</th>
+                    <th>Buyer</th>
+                    <th>Style</th>
+                    <th>SMV</th>
+                    <th>Production</th>
+                    <th>Total SAH</th>
+                    <th>Total W.H</th>
+                    <th>Manpower</th>
+                    <th>W.H</th>
+                    <th>Efficiency (%)</th>
+                    <th>Sub MP</th>
+                    <th>Sub W.H</th>
+                  </tr>
+                </thead>
+                <tbody id="rawLogBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: SMV DIRECTORY (READ-ONLY / VIEW ONLY — NO EDIT ALLOWED) -->
+        <section id="tab-smvView" class="tab-page hidden">
+          <div class="page-top">
+            <div>
+              <h1 class="page-title">SMV Directory (View Only)</h1>
+              <p class="page-sub">Read-only Style SMV database synced from Admin SMV</p>
+            </div>
+            <div class="chip-row">
+              <span class="chip-purple">View Only • Admin Edit Protected</span>
+              <button class="btn-excel" onclick="downloadExcel('smvViewBody', 'JL_SMV_Directory_View')">Download Excel</button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="grid-filters" style="grid-template-columns: repeat(3, 1fr);">
+              <div class="input-box">
+                <label for="smvViewBuyerFilter">Filter by Buyer</label>
+                <select id="smvViewBuyerFilter" onchange="renderSmvViewOnly()">
+                  <option value="ALL">All Buyers</option>
+                </select>
+              </div>
+              <div class="input-box">
+                <label for="smvViewSearch">Search Style or Buyer</label>
+                <input type="text" id="smvViewSearch" oninput="renderSmvViewOnly()" placeholder="Search style code or buyer..." />
+              </div>
+              <div class="input-box">
+                <button class="btn-ghost" onclick="resetSmvViewFilter()">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-blue">All Buyer & Style SMV List</span>
+              <button class="btn-excel" onclick="downloadExcel('smvViewBody', 'JL_SMV_Directory_View')">Export .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Buyer</th>
+                    <th>Style</th>
+                    <th>Linking SMV</th>
+                    <th>Trimming SMV</th>
+                    <th>2nd Linking SMV</th>
+                    <th>2nd Trimming SMV</th>
+                    <th>Last Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="smvViewBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: LINKING LINE PERFORMANCE (INCLUDES MANPOWER COLUMN + 2ND LINKING SAH & W.H) -->
+        <section id="tab-linkingPerf" class="tab-page hidden">
+          <div class="page-top">
+            <div>
+              <h1 class="page-title">Linking Line Performance (Lines 01–16)</h1>
+              <p class="page-sub">Linking Production, Manpower, SAH & W.H (including 2nd Linking SAH & W.H)</p>
+            </div>
+            <div class="chip-row">
+              <span class="chip-mint">2nd Linking SAH & W.H Included</span>
+              <button class="btn-excel" onclick="downloadExcel('linkingPerfBody', 'JL_Linking_Line_Performance')">Download Excel</button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="grid-filters">
+              <div class="input-box">
+                <label for="linkFrom">From Date</label>
+                <input type="date" id="linkFrom" onchange="renderOperationPerf('Linking')" />
+              </div>
+              <div class="input-box">
+                <label for="linkTo">To Date</label>
+                <input type="date" id="linkTo" onchange="renderOperationPerf('Linking')" />
+              </div>
+              <div class="input-box">
+                <button class="btn-ghost" onclick="resetOpFilter('Linking')">Show All Dates</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-5" style="margin-bottom:14px;">
+            <div class="kpi-grad-card kpi-grad-blue">
+              <div class="kpi-lbl">Linking Production</div>
+              <div class="kpi-val" id="linkTotalProd">0</div>
+              <div class="kpi-note">Total Linking Pcs</div>
+            </div>
+            <div class="kpi-grad-card kpi-grad-teal">
+              <div class="kpi-lbl">Total Manpower</div>
+              <div class="kpi-val" id="linkTotalMP">0</div>
+              <div class="kpi-note">Date-wise Summed MP</div>
+            </div>
+            <div class="kpi-grad-card kpi-grad-mint">
+              <div class="kpi-lbl">Total SAH</div>
+              <div class="kpi-val" id="linkTotalSAH">0.00</div>
+              <div class="kpi-note">Linking + 2nd Linking SAH</div>
+            </div>
+            <div class="kpi-grad-card kpi-grad-purple">
+              <div class="kpi-lbl">Total W.H</div>
+              <div class="kpi-val" id="linkTotalWH">0.00</div>
+              <div class="kpi-note">Linking + 2nd Linking W.H</div>
+            </div>
+            <div class="kpi-grad-card kpi-grad-coral">
+              <div class="kpi-lbl">Efficiency (%)</div>
+              <div class="kpi-val" id="linkTotalEff">0.00%</div>
+              <div class="kpi-note">Total SAH ÷ Total W.H</div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-mint">Linking Line Performance Summary</span>
+              <button class="btn-excel" onclick="downloadExcel('linkingPerfBody', 'JL_Linking_Line_Performance')">Export .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Line</th>
+                    <th>Total Production</th>
+                    <th>Manpower</th>
+                    <th>Total SAH</th>
+                    <th>Total W.H</th>
+                    <th>Avg W.H</th>
+                    <th>Efficiency (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="linkingPerfBody"></tbody>
+              </table>
+            </div>
+
+            <div class="note-box-mint">
+              <div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note: 2nd Linking Production (Line-Wise Pcs)</div>
+              <div class="note-line-chips" id="secondLinkingNoteChips"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: TRIMMING LINE PERFORMANCE (INCLUDES MANPOWER COLUMN + 2ND TRIMMING SAH & W.H) -->
+        <section id="tab-trimmingPerf" class="tab-page hidden">
+          <div class="page-top">
+            <div>
+              <h1 class="page-title">Trimming Line Performance (Lines 01–16)</h1>
+              <p class="page-sub">Trimming Production, Manpower, SAH & W.H (including 2nd Trimming SAH & W.H)</p>
+            </div>
+            <div class="chip-row">
+              <span class="chip-amber">2nd Trimming SAH & W.H Included</span>
+              <button class="btn-excel" onclick="downloadExcel('trimmingPerfBody', 'JL_Trimming_Line_Performance')">Download Excel</button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="grid-filters">
+              <div class="input-box">
+                <label for="trimFrom">From Date</label>
+                <input type="date" id="trimFrom" onchange="renderOperationPerf('Trimming')" />
+              </div>
+              <div class="input-box">
+                <label for="trimTo">To Date</label>
+                <input type="date" id="trimTo" onchange="renderOperationPerf('Trimming')" />
+              </div>
+              <div class="input-box">
+                <button class="btn-ghost" onclick="resetOpFilter('Trimming')">Show All Dates</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-5" style="margin-bottom:14px;">
+            <div class="kpi-grad-card kpi-grad-blue">
+              <div class="kpi-lbl">Trimming Production</div>
+              <div class="kpi-val" id="trimTotalProd">0</div>
+              <div class="kpi-note">Total Trimming Pcs</div>
+            </div>
+            <div class="kpi-grad-card kpi-grad-teal">
+              <div class="kpi-lbl">Total Manpower</div>
+              <div class="kpi-val" id="trimTotalMP">0</div>
+              <div class="kpi-note">Date-wise Summed MP</div>
+            </div>
+            <div class="kpi-grad-card kpi-grad-mint">
+              <div class="kpi-lbl">Total SAH</div>
+              <div class="kpi-val" id="trimTotalSAH">0.00</div>
+              <div class="kpi-note">Trimming + 2nd Trimming SAH</div>
+            </div>
+            <div class="kpi-grad-card kpi-grad-purple">
+              <div class="kpi-lbl">Total W.H</div>
+              <div class="kpi-val" id="trimTotalWH">0.00</div>
+              <div class="kpi-note">Trimming + 2nd Trimming W.H</div>
+            </div>
+            <div class="kpi-grad-card kpi-grad-coral">
+              <div class="kpi-lbl">Efficiency (%)</div>
+              <div class="kpi-val" id="trimTotalEff">0.00%</div>
+              <div class="kpi-note">Total SAH ÷ Total W.H</div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-coral">Trimming Line Performance Summary</span>
+              <button class="btn-excel" onclick="downloadExcel('trimmingPerfBody', 'JL_Trimming_Line_Performance')">Export .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Line</th>
+                    <th>Total Production</th>
+                    <th>Manpower</th>
+                    <th>Total SAH</th>
+                    <th>Total W.H</th>
+                    <th>Avg W.H</th>
+                    <th>Efficiency (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="trimmingPerfBody"></tbody>
+              </table>
+            </div>
+
+            <div class="note-box-amber">
+              <div class="sec-ribbon ribbon-coral" style="margin-bottom:6px;">Note: 2nd Trimming Production (Line-Wise Pcs)</div>
+              <div class="note-line-chips" id="secondTrimmingNoteChips"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 6: STYLE WISE SUMMARY -->
+        <section id="tab-styleSummary" class="tab-page hidden">
+          <div class="page-top">
+            <div>
+              <h1 class="page-title">Style Wise Summary</h1>
+              <p class="page-sub">Buyer & Style wise total Linking Pcs and Trimming Pcs</p>
+            </div>
+            <div class="chip-row">
+              <span class="chip-purple">Buyer • Style • Linking & Trimming Pcs</span>
+              <button class="btn-excel" onclick="downloadExcel('styleSummaryBody', 'JL_Style_Wise_Summary')">Download Excel</button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="grid-filters" style="grid-template-columns: repeat(4, 1fr);">
+              <div class="input-box">
+                <label for="sumSearch">Search Buyer / Style</label>
+                <input type="text" id="sumSearch" oninput="renderStyleSummary()" placeholder="Filter buyer or style..." />
+              </div>
+              <div class="input-box">
+                <label for="sumFrom">From Date</label>
+                <input type="date" id="sumFrom" onchange="renderStyleSummary()" />
+              </div>
+              <div class="input-box">
+                <label for="sumTo">To Date</label>
+                <input type="date" id="sumTo" onchange="renderStyleSummary()" />
+              </div>
+              <div class="input-box">
+                <button class="btn-ghost" onclick="resetStyleSummaryFilter()">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-purple">Buyer & Style Production Summary</span>
+              <button class="btn-excel" onclick="downloadExcel('styleSummaryBody', 'JL_Style_Wise_Summary')">Export .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Buyer</th>
+                    <th>Style</th>
+                    <th>Linking Pcs</th>
+                    <th>Trimming Pcs</th>
+                  </tr>
+                </thead>
+                <tbody id="styleSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 7: ADMIN SMV & BUYER FOLDERS (ADMIN ONLY EDIT/ADD/DELETE) -->
         <section id="tab-admin" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Admin SMV & Buyer Folders</h1>
-              <p class="page-sub">Add Buyer, Style, Linking SMV, Trimming SMV, 2nd Linking SMV & 2nd Trimming SMV</p>
+              <p class="page-sub">Add, Edit & Delete Style SMV (Updates reflect in Floor Entry & View-Only SMV sheet)</p>
             </div>
             <div class="chip-row" id="adminStatsChips"></div>
           </div>
@@ -1268,169 +1643,7 @@
           </div>
         </section>
 
-        <!-- PAGE 3: LINKING LINE PERFORMANCE (SAH & W.H INCLUDES 2ND LINKING; NOTE SHOWS LINE-WISE 2ND LINKING PCS ONLY) -->
-        <section id="tab-linkingPerf" class="tab-page hidden">
-          <div class="page-top">
-            <div>
-              <h1 class="page-title">Linking Line Performance (Lines 01–16)</h1>
-              <p class="page-sub">Linking Production + SAH & W.H (including 2nd Linking SAH & W.H)</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip-mint">2nd Linking SAH & W.H Included</span>
-              <button class="btn-excel" onclick="downloadExcel('linkingPerfBody', 'JL_Linking_Line_Performance')">Download Excel</button>
-            </div>
-          </div>
-
-          <div class="surface-card">
-            <div class="grid-filters">
-              <div class="input-box">
-                <label for="linkFrom">From Date</label>
-                <input type="date" id="linkFrom" onchange="renderOperationPerf('Linking')" />
-              </div>
-              <div class="input-box">
-                <label for="linkTo">To Date</label>
-                <input type="date" id="linkTo" onchange="renderOperationPerf('Linking')" />
-              </div>
-              <div class="input-box">
-                <button class="btn-ghost" onclick="resetOpFilter('Linking')">Show All Dates</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-4" style="margin-bottom:14px;">
-            <div class="kpi-grad-card kpi-grad-blue">
-              <div class="kpi-lbl">Linking Production</div>
-              <div class="kpi-val" id="linkTotalProd">0</div>
-              <div class="kpi-note">Total Linking Pcs</div>
-            </div>
-            <div class="kpi-grad-card kpi-grad-mint">
-              <div class="kpi-lbl">Total SAH</div>
-              <div class="kpi-val" id="linkTotalSAH">0.00</div>
-              <div class="kpi-note">Linking + 2nd Linking SAH</div>
-            </div>
-            <div class="kpi-grad-card kpi-grad-purple">
-              <div class="kpi-lbl">Total W.H</div>
-              <div class="kpi-val" id="linkTotalWH">0.00</div>
-              <div class="kpi-note">Linking + 2nd Linking W.H</div>
-            </div>
-            <div class="kpi-grad-card kpi-grad-coral">
-              <div class="kpi-lbl">Efficiency (%)</div>
-              <div class="kpi-val" id="linkTotalEff">0.00%</div>
-              <div class="kpi-note">Total SAH ÷ Total W.H</div>
-            </div>
-          </div>
-
-          <div class="surface-card">
-            <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-mint">Linking Line Performance Summary</span>
-              <button class="btn-excel" onclick="downloadExcel('linkingPerfBody', 'JL_Linking_Line_Performance')">Export .XLS</button>
-            </div>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Line</th>
-                    <th>Total Production</th>
-                    <th>Total SAH</th>
-                    <th>Total W.H</th>
-                    <th>Avg W.H</th>
-                    <th>Efficiency (%)</th>
-                  </tr>
-                </thead>
-                <tbody id="linkingPerfBody"></tbody>
-              </table>
-            </div>
-
-            <!-- Separate Note: Only Line-wise 2nd Linking Production Pcs -->
-            <div class="note-box-mint">
-              <div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note: 2nd Linking Production (Line-Wise Pcs)</div>
-              <div class="note-line-chips" id="secondLinkingNoteChips"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- PAGE 4: TRIMMING LINE PERFORMANCE (SAH & W.H INCLUDES 2ND TRIMMING; NOTE SHOWS LINE-WISE 2ND TRIMMING PCS ONLY) -->
-        <section id="tab-trimmingPerf" class="tab-page hidden">
-          <div class="page-top">
-            <div>
-              <h1 class="page-title">Trimming Line Performance (Lines 01–16)</h1>
-              <p class="page-sub">Trimming Production + SAH & W.H (including 2nd Trimming SAH & W.H)</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip-amber">2nd Trimming SAH & W.H Included</span>
-              <button class="btn-excel" onclick="downloadExcel('trimmingPerfBody', 'JL_Trimming_Line_Performance')">Download Excel</button>
-            </div>
-          </div>
-
-          <div class="surface-card">
-            <div class="grid-filters">
-              <div class="input-box">
-                <label for="trimFrom">From Date</label>
-                <input type="date" id="trimFrom" onchange="renderOperationPerf('Trimming')" />
-              </div>
-              <div class="input-box">
-                <label for="trimTo">To Date</label>
-                <input type="date" id="trimTo" onchange="renderOperationPerf('Trimming')" />
-              </div>
-              <div class="input-box">
-                <button class="btn-ghost" onclick="resetOpFilter('Trimming')">Show All Dates</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-4" style="margin-bottom:14px;">
-            <div class="kpi-grad-card kpi-grad-blue">
-              <div class="kpi-lbl">Trimming Production</div>
-              <div class="kpi-val" id="trimTotalProd">0</div>
-              <div class="kpi-note">Total Trimming Pcs</div>
-            </div>
-            <div class="kpi-grad-card kpi-grad-mint">
-              <div class="kpi-lbl">Total SAH</div>
-              <div class="kpi-val" id="trimTotalSAH">0.00</div>
-              <div class="kpi-note">Trimming + 2nd Trimming SAH</div>
-            </div>
-            <div class="kpi-grad-card kpi-grad-purple">
-              <div class="kpi-lbl">Total W.H</div>
-              <div class="kpi-val" id="trimTotalWH">0.00</div>
-              <div class="kpi-note">Trimming + 2nd Trimming W.H</div>
-            </div>
-            <div class="kpi-grad-card kpi-grad-coral">
-              <div class="kpi-lbl">Efficiency (%)</div>
-              <div class="kpi-val" id="trimTotalEff">0.00%</div>
-              <div class="kpi-note">Total SAH ÷ Total W.H</div>
-            </div>
-          </div>
-
-          <div class="surface-card">
-            <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-coral">Trimming Line Performance Summary</span>
-              <button class="btn-excel" onclick="downloadExcel('trimmingPerfBody', 'JL_Trimming_Line_Performance')">Export .XLS</button>
-            </div>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Line</th>
-                    <th>Total Production</th>
-                    <th>Total SAH</th>
-                    <th>Total W.H</th>
-                    <th>Avg W.H</th>
-                    <th>Efficiency (%)</th>
-                  </tr>
-                </thead>
-                <tbody id="trimmingPerfBody"></tbody>
-              </table>
-            </div>
-
-            <!-- Separate Note: Only Line-wise 2nd Trimming Production Pcs -->
-            <div class="note-box-amber">
-              <div class="sec-ribbon ribbon-coral" style="margin-bottom:6px;">Note: 2nd Trimming Production (Line-Wise Pcs)</div>
-              <div class="note-line-chips" id="secondTrimmingNoteChips"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- PAGE 5: OVERALL KPI REPORT -->
+        <!-- PAGE 8: OVERALL KPI REPORT -->
         <section id="tab-overallKpi" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -1510,61 +1723,7 @@
           </div>
         </section>
 
-        <!-- PAGE 6: STYLE WISE SUMMARY -->
-        <section id="tab-styleSummary" class="tab-page hidden">
-          <div class="page-top">
-            <div>
-              <h1 class="page-title">Style Wise Summary</h1>
-              <p class="page-sub">Buyer & Style wise total Linking Pcs and Trimming Pcs</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip-purple">Buyer • Style • Linking & Trimming Pcs</span>
-              <button class="btn-excel" onclick="downloadExcel('styleSummaryBody', 'JL_Style_Wise_Summary')">Download Excel</button>
-            </div>
-          </div>
-
-          <div class="surface-card">
-            <div class="grid-filters" style="grid-template-columns: repeat(4, 1fr);">
-              <div class="input-box">
-                <label for="sumSearch">Search Buyer / Style</label>
-                <input type="text" id="sumSearch" oninput="renderStyleSummary()" placeholder="Filter buyer or style..." />
-              </div>
-              <div class="input-box">
-                <label for="sumFrom">From Date</label>
-                <input type="date" id="sumFrom" onchange="renderStyleSummary()" />
-              </div>
-              <div class="input-box">
-                <label for="sumTo">To Date</label>
-                <input type="date" id="sumTo" onchange="renderStyleSummary()" />
-              </div>
-              <div class="input-box">
-                <button class="btn-ghost" onclick="resetStyleSummaryFilter()">Reset Filters</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="surface-card">
-            <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-purple">Buyer & Style Production Summary</span>
-              <button class="btn-excel" onclick="downloadExcel('styleSummaryBody', 'JL_Style_Wise_Summary')">Export .XLS</button>
-            </div>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Buyer</th>
-                    <th>Style</th>
-                    <th>Linking Pcs</th>
-                    <th>Trimming Pcs</th>
-                  </tr>
-                </thead>
-                <tbody id="styleSummaryBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- PAGE 7: LINKING PRODUCTION DETAILS (DATE WISE: LINE, LINKING PCS, 2ND LINKING PCS) -->
+        <!-- PAGE 9: LINKING PRODUCTION DETAILS -->
         <section id="tab-linkingDetails" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -1618,7 +1777,7 @@
           </div>
         </section>
 
-        <!-- PAGE 8: TRIMMING PRODUCTION DETAILS (DATE WISE: LINE, TRIMMING PCS, 2ND TRIMMING PCS) -->
+        <!-- PAGE 10: TRIMMING PRODUCTION DETAILS -->
         <section id="tab-trimmingDetails" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -1681,10 +1840,12 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqkA1SACKLmEZT4wGUAKQ9rB9RCXtYP7DmMZjD4ZI_oa98IUHXU8O0oeVZQwTZ-LFYyA/exec";
 
+    // Entry Password PIN unlocks: Floor Entry, Daily Raw Entry Log, SMV Directory (View Only),
+    // Linking Line Performance, Trimming Line Performance, and Style Wise Summary
     const _operatorPin = ["1", "2", "3", "4"].join("");
     const _adminPin    = ["2", "0", "2", "6"].join("");
 
-    const OPERATOR_ALLOWED_TABS = ["entry", "linkingPerf", "trimmingPerf", "styleSummary"];
+    const OPERATOR_ALLOWED_TABS = ["entry", "rawLog", "smvView", "linkingPerf", "trimmingPerf", "styleSummary"];
     let accessLevel = null;
 
     const LINES_01_TO_16 = [
@@ -1699,6 +1860,12 @@
       entries: [],
       selectedFolder: "ALL"
     };
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+    }
 
     function toggleMobileSidebar(open) {
       document.getElementById("leftSidebar").classList.toggle("open", open);
@@ -1722,7 +1889,7 @@
       document.getElementById("appShell").classList.remove("hidden");
       applyRoleVisibility();
       activateTabDirectly("entry");
-      showToast(accessLevel === "admin" ? "Admin Access Granted" : "Entry & Performance Access");
+      showToast(accessLevel === "admin" ? "Admin Access Granted" : "Floor & Performance Access");
     }
 
     function applyRoleVisibility() {
@@ -1756,6 +1923,8 @@
 
       toggleMobileSidebar(false);
 
+      if (tab === "rawLog") renderRawLog();
+      if (tab === "smvView") renderSmvViewOnly();
       if (tab === "admin") renderAdminView();
       if (tab === "linkingPerf") renderOperationPerf("Linking");
       if (tab === "trimmingPerf") renderOperationPerf("Trimming");
@@ -1782,6 +1951,7 @@
       const lineOpts = `<option value="ALL">All Lines (01–16)</option>` +
         LINES_01_TO_16.map(ln => `<option value="${ln}">${ln}</option>`).join("");
 
+      document.getElementById("rawLine").innerHTML = lineOpts;
       document.getElementById("linkDetailLine").innerHTML = lineOpts;
       document.getElementById("trimDetailLine").innerHTML = lineOpts;
     }
@@ -1817,7 +1987,7 @@
       const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const today = new Date().toISOString().slice(0, 10);
+      const today = getTodayISO();
       a.href = url;
       a.download = `${filePrefix}_${today}.xls`;
       document.body.appendChild(a);
@@ -1829,7 +1999,7 @@
 
     function loadCache() {
       try {
-        const raw = localStorage.getItem("jl_tracker_v7_cache");
+        const raw = localStorage.getItem("jl_tracker_v8_cache");
         if (raw) {
           const parsed = JSON.parse(raw);
           state.styles = parsed.styles || [];
@@ -1842,7 +2012,7 @@
 
     function saveCache() {
       try {
-        localStorage.setItem("jl_tracker_v7_cache", JSON.stringify({
+        localStorage.setItem("jl_tracker_v8_cache", JSON.stringify({
           styles: state.styles,
           entries: state.entries
         }));
@@ -1850,6 +2020,8 @@
     }
 
     function renderAllReports() {
+      renderRawLog();
+      renderSmvViewOnly();
       renderAdminView();
       renderOperationPerf("Linking");
       renderOperationPerf("Trimming");
@@ -1897,6 +2069,14 @@
 
       buyerSel.innerHTML = `<option value="">-- Select Buyer (${buyers.length}) --</option>` +
         buyers.map(b => `<option value="${escAttr(b)}">${escHtml(b)}</option>`).join("");
+
+      const viewBuyerSel = document.getElementById("smvViewBuyerFilter");
+      const prevViewBuyer = viewBuyerSel.value;
+      viewBuyerSel.innerHTML = `<option value="ALL">All Buyers (${buyers.length})</option>` +
+        buyers.map(b => `<option value="${escAttr(b)}">${escHtml(b)}</option>`).join("");
+      if (prevViewBuyer && (prevViewBuyer === "ALL" || buyers.includes(prevViewBuyer))) {
+        viewBuyerSel.value = prevViewBuyer;
+      }
 
       document.getElementById("buyerListData").innerHTML =
         buyers.map(b => `<option value="${escAttr(b)}"></option>`).join("");
@@ -2049,6 +2229,140 @@
       }
     }
 
+    // Daily Raw Entry Log Renderer (Row-file style with search)
+    function renderRawLog() {
+      const filterDate = document.getElementById("rawDate").value;
+      const filterLine = document.getElementById("rawLine").value;
+      const filterOp   = document.getElementById("rawOp").value;
+      const q          = (document.getElementById("rawSearch").value || "").trim().toLowerCase();
+      const tbody      = document.getElementById("rawLogBody");
+
+      const rows = state.entries.filter(e => {
+        if (filterDate && e.date !== filterDate) return false;
+        if (filterLine !== "ALL" && e.line !== filterLine) return false;
+        if (filterOp !== "ALL" && String(e.operation || "").toLowerCase() !== filterOp.toLowerCase()) return false;
+        if (q) {
+          const hay = `${e.buyer} ${e.style} ${e.line} ${e.operation}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("rawCountBadge").textContent = `${rows.length} Rows`;
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;color:#64748b;">No raw entry rows found for selected filter</td></tr>`;
+        return;
+      }
+
+      let totProd = 0, totSAH = 0, totWH = 0, totMP = 0, totSubMP = 0;
+      const html = rows.map((r, idx) => {
+        const prod  = Number(r.totalProduction) || 0;
+        const sah   = Number(r.totalSAH) || 0;
+        const twh   = Number(r.totalWH) || 0;
+        const mp    = Number(r.ttlMP) || 0;
+        const wh    = Number(r.wh) || 0;
+        const eff   = Number(r.efficiency) || 0;
+        const smp   = Number(r.subMP) || 0;
+        const swh   = Number(r.subWH) || 0;
+
+        totProd  += prod;
+        totSAH   += sah;
+        totWH    += twh;
+        totMP    += mp;
+        totSubMP += smp;
+
+        const opLow = String(r.operation || "").toLowerCase();
+        const badgeCls = opLow === "linking" ? "op-link" : (opLow === "trimming" ? "op-trim" : "op-2nd");
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escHtml(r.date || "-")}</td>
+            <td><span class="op-badge ${badgeCls}">${escHtml(r.operation || "-")}</span></td>
+            <td><strong>${escHtml(r.line)}</strong></td>
+            <td>${escHtml(r.buyer)}</td>
+            <td>${escHtml(r.style)}</td>
+            <td>${(Number(r.smv) || 0).toFixed(2)}</td>
+            <td><strong>${prod.toLocaleString()}</strong></td>
+            <td>${sah.toFixed(2)}</td>
+            <td>${twh.toFixed(2)}</td>
+            <td><strong>${mp}</strong></td>
+            <td>${wh.toFixed(1)}</td>
+            <td><strong>${eff.toFixed(2)}%</strong></td>
+            <td>${smp}</td>
+            <td>${swh.toFixed(1)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const overallEff = totWH > 0 ? (totSAH / totWH) * 100 : 0;
+      tbody.innerHTML = html + `
+        <tr class="total-row">
+          <td>Total</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>${totProd.toLocaleString()}</td>
+          <td>${totSAH.toFixed(2)}</td>
+          <td>${totWH.toFixed(2)}</td>
+          <td>${totMP}</td>
+          <td>-</td>
+          <td>${overallEff.toFixed(2)}%</td>
+          <td>${totSubMP}</td>
+          <td>-</td>
+        </tr>
+      `;
+    }
+
+    function resetRawLogFilter() {
+      document.getElementById("rawDate").value = "";
+      document.getElementById("rawLine").value = "ALL";
+      document.getElementById("rawOp").value = "ALL";
+      document.getElementById("rawSearch").value = "";
+      renderRawLog();
+    }
+
+    // Read-Only SMV Directory Renderer (No Edit/Delete allowed here)
+    function renderSmvViewOnly() {
+      const buyerSel = document.getElementById("smvViewBuyerFilter").value;
+      const q        = (document.getElementById("smvViewSearch").value || "").trim().toLowerCase();
+      const tbody    = document.getElementById("smvViewBody");
+
+      const rows = state.styles.filter(s => {
+        if (buyerSel !== "ALL" && s.buyer !== buyerSel) return false;
+        if (q && !s.buyer.toLowerCase().includes(q) && !s.style.toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => a.buyer.localeCompare(b.buyer) || a.style.localeCompare(b.style));
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;">No styles found</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((s, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escHtml(s.buyer)}</strong></td>
+          <td>${escHtml(s.style)}</td>
+          <td><strong>${Number(s.linkingSmv || 0).toFixed(2)}</strong></td>
+          <td><strong>${Number(s.trimmingSmv || 0).toFixed(2)}</strong></td>
+          <td>${Number(s.secondLinkingSmv || 0) > 0 ? Number(s.secondLinkingSmv).toFixed(2) : "-"}</td>
+          <td>${Number(s.secondTrimmingSmv || 0) > 0 ? Number(s.secondTrimmingSmv).toFixed(2) : "-"}</td>
+          <td>${escHtml(s.updatedAt || "-")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function resetSmvViewFilter() {
+      document.getElementById("smvViewBuyerFilter").value = "ALL";
+      document.getElementById("smvViewSearch").value = "";
+      renderSmvViewOnly();
+    }
+
     async function saveAdminSMV() {
       const buyer = document.getElementById("adminBuyer").value.trim();
       const style = document.getElementById("adminStyle").value.trim();
@@ -2080,6 +2394,7 @@
       syncDropdowns();
       onStyleChange();
       renderAdminView();
+      renderSmvViewOnly();
 
       try {
         const res = await callAppsScript({
@@ -2092,6 +2407,7 @@
           syncDropdowns();
           onStyleChange();
           renderAdminView();
+          renderSmvViewOnly();
           showToast(`Synced ${style} across all devices!`);
         } else {
           showToast("Warning: Check Apps Script New Version Deploy");
@@ -2122,6 +2438,7 @@
       syncDropdowns();
       onStyleChange();
       renderAdminView();
+      renderSmvViewOnly();
 
       try {
         const res = await callAppsScript({ action: "deleteSMV", buyer, style });
@@ -2130,6 +2447,7 @@
           saveCache();
           syncDropdowns();
           renderAdminView();
+          renderSmvViewOnly();
           showToast("Deleted from Google Sheet");
         }
       } catch (e) {}
@@ -2209,8 +2527,7 @@
       `).join("");
     }
 
-    // SAH & W.H of 2nd Linking / 2nd Trimming merge into main Linking / Trimming Line Performance
-    // Separate note shows ONLY how many 2nd Linking / 2nd Trimming pcs happened per line
+    // Line Wise Performance with Manpower column + 2nd Linking / 2nd Trimming SAH & W.H merged
     function renderOperationPerf(targetOp) {
       const isLink = targetOp === "Linking";
       const fromD = document.getElementById(isLink ? "linkFrom" : "trimFrom").value;
@@ -2230,25 +2547,26 @@
         if (fromD && e.date && e.date < fromD) return;
         if (toD && e.date && e.date > toD) return;
 
-        const pcs = Number(e.totalProduction) || 0;
-        const sah = Number(e.totalSAH) || 0;
-        const wh  = Number(e.totalWH) || 0;
+        const pcs   = Number(e.totalProduction) || 0;
+        const sah   = Number(e.totalSAH) || 0;
+        const wh    = Number(e.totalWH) || 0;
+        const mp    = Number(e.ttlMP) || 0;
         const rawWh = Number(e.wh) || 0;
 
         if (op === primaryOpName) {
-          if (!map[ln]) map[ln] = { prod: 0, sah: 0, wh: 0, whSum: 0, count: 0 };
-          map[ln].prod += pcs;
-          map[ln].sah  += sah;
-          map[ln].wh   += wh;
+          if (!map[ln]) map[ln] = { prod: 0, mp: 0, sah: 0, wh: 0, whSum: 0, count: 0 };
+          map[ln].prod  += pcs;
+          map[ln].mp    += mp;
+          map[ln].sah   += sah;
+          map[ln].wh    += wh;
           map[ln].whSum += rawWh;
           map[ln].count += 1;
         } else if (op === secondOpName) {
-          // Add SAH & W.H to main line performance (do not add pcs to main table)
-          if (!map[ln]) map[ln] = { prod: 0, sah: 0, wh: 0, whSum: 0, count: 0 };
+          if (!map[ln]) map[ln] = { prod: 0, mp: 0, sah: 0, wh: 0, whSum: 0, count: 0 };
+          map[ln].mp  += mp;
           map[ln].sah += sah;
           map[ln].wh  += wh;
 
-          // Track 2nd linking / 2nd trimming pcs per line for separate note
           secondLinePcsMap[ln] = (secondLinePcsMap[ln] || 0) + pcs;
         }
       });
@@ -2258,17 +2576,19 @@
 
       if (!keys.length) {
         document.getElementById(`${prefix}TotalProd`).textContent = "0";
-        document.getElementById(`${prefix}TotalSAH`).textContent = "0.00";
-        document.getElementById(`${prefix}TotalWH`).textContent = "0.00";
-        document.getElementById(`${prefix}TotalEff`).textContent = "0.00%";
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No ${targetOp} performance data</td></tr>`;
+        document.getElementById(`${prefix}TotalMP`).textContent   = "0";
+        document.getElementById(`${prefix}TotalSAH`).textContent  = "0.00";
+        document.getElementById(`${prefix}TotalWH`).textContent   = "0.00";
+        document.getElementById(`${prefix}TotalEff`).textContent  = "0.00%";
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No ${targetOp} performance data</td></tr>`;
       } else {
-        let sumProd = 0, sumSAH = 0, sumWH = 0, sumAvg = 0, avgCount = 0;
+        let sumProd = 0, sumMP = 0, sumSAH = 0, sumWH = 0, sumAvg = 0, avgCount = 0;
         const html = keys.map(ln => {
           const d = map[ln];
           const avgWH = d.count > 0 ? d.whSum / d.count : 0;
           const eff = d.wh > 0 ? (d.sah / d.wh) * 100 : 0;
           sumProd += d.prod;
+          sumMP   += d.mp;
           sumSAH  += d.sah;
           sumWH   += d.wh;
           if (d.count > 0) {
@@ -2280,6 +2600,7 @@
             <tr>
               <td><strong>${escHtml(ln)}</strong></td>
               <td>${d.prod.toLocaleString()}</td>
+              <td><strong>${d.mp.toLocaleString()}</strong></td>
               <td>${d.sah.toFixed(2)}</td>
               <td>${d.wh.toFixed(2)}</td>
               <td>${avgWH.toFixed(2)}</td>
@@ -2292,14 +2613,16 @@
         const totalAvg = avgCount > 0 ? sumAvg / avgCount : 0;
 
         document.getElementById(`${prefix}TotalProd`).textContent = sumProd.toLocaleString();
-        document.getElementById(`${prefix}TotalSAH`).textContent = sumSAH.toFixed(2);
-        document.getElementById(`${prefix}TotalWH`).textContent = sumWH.toFixed(2);
-        document.getElementById(`${prefix}TotalEff`).textContent = totalEff.toFixed(2) + "%";
+        document.getElementById(`${prefix}TotalMP`).textContent   = sumMP.toLocaleString();
+        document.getElementById(`${prefix}TotalSAH`).textContent  = sumSAH.toFixed(2);
+        document.getElementById(`${prefix}TotalWH`).textContent   = sumWH.toFixed(2);
+        document.getElementById(`${prefix}TotalEff`).textContent  = totalEff.toFixed(2) + "%";
 
         tbody.innerHTML = html + `
           <tr class="total-row">
             <td>Total / Avg</td>
             <td>${sumProd.toLocaleString()}</td>
+            <td>${sumMP.toLocaleString()}</td>
             <td>${sumSAH.toFixed(2)}</td>
             <td>${sumWH.toFixed(2)}</td>
             <td>${totalAvg.toFixed(2)}</td>
@@ -2480,9 +2803,6 @@
       renderStyleSummary();
     }
 
-    // Date Wise Line Production Details:
-    // Linking Details: Date | Line | Linking Pcs | 2nd Linking Pcs
-    // Trimming Details: Date | Line | Trimming Pcs | 2nd Trimming Pcs
     function renderOperationDetails(targetOp) {
       const isLink = targetOp === "Linking";
       const selLine = document.getElementById(isLink ? "linkDetailLine" : "trimDetailLine").value;
@@ -2493,7 +2813,6 @@
       const firstOp  = isLink ? "linking" : "trimming";
       const secondOp = isLink ? "2nd linking" : "2nd trimming";
 
-      // Structure: byDate[date][line] = { firstPcs: 0, secondPcs: 0 }
       const byDate = {};
 
       state.entries.forEach(e => {
@@ -2593,7 +2912,9 @@
     }
 
     initLineDropdowns();
-    document.getElementById("entryDate").valueAsDate = new Date();
+    const todayStr = getTodayISO();
+    document.getElementById("entryDate").value = todayStr;
+    document.getElementById("rawDate").value = todayStr;
     loadCache();
     fetchSheetData(false);
     setInterval(() => fetchSheetData(false), 6000);
