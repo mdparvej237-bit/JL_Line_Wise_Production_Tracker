@@ -49,8 +49,108 @@
       user-select: text;
     }
 
+    /* Keyframe Animations for All Sheets & Cards */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 3 Flying Birds Animation (Login Screen Only) */
+    .birds-sky {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .bird-wrap {
+      position: absolute;
+      left: -90px;
+      will-change: transform;
+      animation: flyAcross linear infinite;
+    }
+
+    .bird-1 {
+      top: 14%;
+      animation-duration: 13s;
+      animation-delay: 0s;
+    }
+
+    .bird-2 {
+      top: 24%;
+      animation-duration: 16s;
+      animation-delay: 3.5s;
+      transform: scale(0.82);
+    }
+
+    .bird-3 {
+      top: 19%;
+      animation-duration: 14.5s;
+      animation-delay: 7s;
+      transform: scale(0.7);
+    }
+
+    @keyframes flyAcross {
+      0% {
+        transform: translateX(-90px) translateY(0px);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.92;
+      }
+      25% {
+        transform: translateX(28vw) translateY(-18px);
+      }
+      50% {
+        transform: translateX(56vw) translateY(10px);
+      }
+      75% {
+        transform: translateX(84vw) translateY(-14px);
+      }
+      92% {
+        opacity: 0.92;
+      }
+      100% {
+        transform: translateX(calc(100vw + 120px)) translateY(-6px);
+        opacity: 0;
+      }
+    }
+
+    .wing-left {
+      transform-origin: 24px 20px;
+      animation: flapLeft 0.42s ease-in-out infinite alternate;
+    }
+
+    .wing-right {
+      transform-origin: 24px 20px;
+      animation: flapRight 0.42s ease-in-out infinite alternate;
+    }
+
+    @keyframes flapLeft {
+      0% { transform: rotate(-22deg) scaleY(1); }
+      100% { transform: rotate(28deg) scaleY(0.75); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotate(22deg) scaleY(1); }
+      100% { transform: rotate(-28deg) scaleY(0.75); }
+    }
+
     /* Standalone App Login Page */
     .login-shell {
+      position: relative;
       min-height: 100dvh;
       width: 100%;
       display: flex;
@@ -62,9 +162,12 @@
         radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
         radial-gradient(circle at 50% 88%, rgba(249, 115, 22, 0.14) 0%, transparent 48%),
         var(--bg-grad);
+      overflow: hidden;
     }
 
     .login-card {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 410px;
       background: rgba(255, 255, 255, 0.96);
@@ -74,8 +177,8 @@
       padding: 32px 26px;
       box-shadow: 0 24px 54px rgba(15, 23, 42, 0.12);
       text-align: center;
-      position: relative;
       overflow: hidden;
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .login-top-accent {
@@ -85,6 +188,8 @@
       right: 0;
       height: 6px;
       background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981, #f59e0b);
+      background-size: 200% 200%;
+      animation: shimmerSweep 4s ease infinite;
     }
 
     .login-emblem {
@@ -101,6 +206,7 @@
       font-weight: 900;
       letter-spacing: 0.5px;
       box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
+      animation: floatSlow 3.2s ease-in-out infinite;
     }
 
     .login-brand {
@@ -150,10 +256,13 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 22px rgba(14, 165, 164, 0.28);
-      transition: transform 0.15s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .login-submit-btn:hover { transform: translateY(-1px); }
+    .login-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(14, 165, 164, 0.35);
+    }
 
     /* Workspace Layout with Left Vertical Sidebar */
     .workspace-layout {
@@ -241,7 +350,7 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -251,7 +360,7 @@
       background: #eff6ff;
       border-color: #bfdbfe;
       color: #1d4ed8;
-      transform: translateX(2px);
+      transform: translateX(4px);
     }
 
     .nav-btn[data-tab="entry"].active { background: var(--blue-grad); color: #ffffff; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25); }
@@ -308,7 +417,10 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease;
     }
+
+    .sync-btn:hover { transform: scale(1.05); }
 
     .logout-btn {
       width: 100%;
@@ -320,6 +432,12 @@
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .logout-btn:hover {
+      background: #ffe4e6;
+      transform: translateY(-1px);
     }
 
     .mobile-bar {
@@ -359,6 +477,11 @@
       flex: 1;
       min-width: 0;
       padding: 18px 20px 44px;
+    }
+
+    /* Animated Sheet Entrance */
+    .tab-page {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .page-top {
@@ -438,6 +561,12 @@
       box-shadow: var(--shadow-card);
       margin-bottom: 14px;
       width: 100%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .surface-card:hover {
+      box-shadow: 0 14px 32px rgba(30, 64, 175, 0.1);
     }
 
     .note-card {
@@ -446,6 +575,7 @@
       border-radius: 18px;
       padding: 16px;
       margin-top: 14px;
+      animation: fadeSlideUp 0.45s ease both;
     }
 
     .note-card-mint {
@@ -454,6 +584,7 @@
       border-radius: 18px;
       padding: 16px;
       margin-top: 14px;
+      animation: fadeSlideUp 0.45s ease both;
     }
 
     .sec-ribbon {
@@ -555,6 +686,7 @@
     .input-box select:focus {
       border-color: #0284c7;
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      transform: translateY(-1px);
     }
 
     .smv-pill-box {
@@ -568,6 +700,7 @@
       font-size: 13px;
       font-weight: 800;
       color: #065f46;
+      transition: transform 0.2s ease;
     }
 
     .subwh-card {
@@ -607,10 +740,10 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-      transition: transform 0.15s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .btn-primary-grad:hover { transform: translateY(-1px); }
+    .btn-primary-grad:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.32); }
     .btn-primary-grad:disabled { opacity: 0.65; cursor: wait; }
 
     .btn-mint-grad {
@@ -623,10 +756,10 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
-      transition: transform 0.15s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .btn-mint-grad:hover { transform: translateY(-1px); }
+    .btn-mint-grad:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.32); }
     .btn-mint-grad:disabled { opacity: 0.65; cursor: wait; }
 
     .btn-excel {
@@ -642,9 +775,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.18s ease;
     }
 
-    .btn-excel:hover { transform: translateY(-1px); }
+    .btn-excel:hover { transform: translateY(-2px); }
 
     .btn-ghost {
       background: #f8fafc;
@@ -655,6 +789,12 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
     }
 
     .btn-edit {
@@ -666,7 +806,10 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease;
     }
+
+    .btn-edit:hover { transform: scale(1.05); }
 
     .btn-del {
       background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
@@ -677,7 +820,10 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease;
     }
+
+    .btn-del:hover { transform: scale(1.05); }
 
     .kpi-col {
       display: flex;
@@ -690,6 +836,13 @@
       padding: 14px 16px;
       color: #ffffff;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      animation: fadeSlideUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .kpi-grad-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
     }
 
     .kpi-grad-blue   { background: var(--blue-grad); }
@@ -714,7 +867,7 @@
       padding: 11px;
       cursor: pointer;
       border: 2px solid transparent;
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .folder-tile:nth-child(5n+1) { background: #eff6ff; border-color: #bfdbfe; }
@@ -723,10 +876,14 @@
     .folder-tile:nth-child(5n+4) { background: #fff1f2; border-color: #fecdd3; }
     .folder-tile:nth-child(5n+5) { background: #fffbeb; border-color: #fde68a; }
 
+    .folder-tile:hover {
+      transform: translateY(-2px);
+    }
+
     .folder-tile.active {
       border-color: #2563eb;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .folder-name { font-size: 13.5px; font-weight: 800; color: #0f172a; }
@@ -763,6 +920,11 @@
       border-bottom: 1px solid #f1f5f9;
       color: #1e293b;
       white-space: nowrap;
+      transition: background 0.16s ease;
+    }
+
+    tbody tr:hover td {
+      background: #f8fafc;
     }
 
     tr.sub-row td {
@@ -840,13 +1002,43 @@
 </head>
 <body>
 
-  <!-- STANDALONE APP LOGIN PAGE -->
+  <!-- STANDALONE APP LOGIN PAGE WITH 3 FLYING BIRDS ANIMATION -->
   <div class="login-shell" id="loginPage">
+    <div class="birds-sky" id="birdsSky">
+      <!-- Bird 1 -->
+      <div class="bird-wrap bird-1">
+        <svg width="54" height="36" viewBox="0 0 54 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="wing-left" d="M24 20 C16 7, 6 7, 2 14 C10 14, 17 17, 24 20 Z" fill="#2563eb"/>
+          <path class="wing-right" d="M24 20 C32 6, 44 6, 50 13 C41 13, 33 17, 24 20 Z" fill="#0ea5a4"/>
+          <ellipse cx="25" cy="21" rx="7" ry="3.2" fill="#1e3a8a"/>
+          <polygon points="32,20 37,21.5 32,22.8" fill="#f59e0b"/>
+        </svg>
+      </div>
+      <!-- Bird 2 -->
+      <div class="bird-wrap bird-2">
+        <svg width="54" height="36" viewBox="0 0 54 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="wing-left" d="M24 20 C16 7, 6 7, 2 14 C10 14, 17 17, 24 20 Z" fill="#059669"/>
+          <path class="wing-right" d="M24 20 C32 6, 44 6, 50 13 C41 13, 33 17, 24 20 Z" fill="#10b981"/>
+          <ellipse cx="25" cy="21" rx="7" ry="3.2" fill="#065f46"/>
+          <polygon points="32,20 37,21.5 32,22.8" fill="#f97316"/>
+        </svg>
+      </div>
+      <!-- Bird 3 -->
+      <div class="bird-wrap bird-3">
+        <svg width="54" height="36" viewBox="0 0 54 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="wing-left" d="M24 20 C16 7, 6 7, 2 14 C10 14, 17 17, 24 20 Z" fill="#6366f1"/>
+          <path class="wing-right" d="M24 20 C32 6, 44 6, 50 13 C41 13, 33 17, 24 20 Z" fill="#06b6d4"/>
+          <ellipse cx="25" cy="21" rx="7" ry="3.2" fill="#312e81"/>
+          <polygon points="32,20 37,21.5 32,22.8" fill="#f59e0b"/>
+        </svg>
+      </div>
+    </div>
+
     <div class="login-card">
       <div class="login-top-accent"></div>
       <div class="login-emblem">JL</div>
       <div class="login-brand">JL_Line_Wise_Production_Tracker</div>
-      <div class="login-tagline">Enter your access PIN to continue</div>
+      <div class="login-tagline">Enter your password PIN to continue</div>
 
       <input
         type="password"
@@ -1566,10 +1758,14 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqkA1SACKLmEZT4wGUAKQ9rB9RCXtYP7DmMZjD4ZI_oa98IUHXU8O0oeVZQwTZ-LFYyA/exec";
 
-    const _entryPin = ["1", "2", "3", "4"].join("");
-    const _fullPin  = ["2", "0", "2", "6"].join("");
+    // Hidden Passwords:
+    // Operator PIN unlocks: Floor Entry, Linking Line Performance, Trimming Line Performance, Style Wise Summary
+    // Admin PIN unlocks: All 8 pages
+    const _operatorPin = ["1", "2", "3", "4"].join("");
+    const _adminPin    = ["2", "0", "2", "6"].join("");
 
-    let accessLevel = null;
+    const OPERATOR_ALLOWED_TABS = ["entry", "linkingPerf", "trimmingPerf", "styleSummary"];
+    let accessLevel = null; // "operator" or "admin"
 
     const LINES_01_TO_16 = [
       "Line-01", "Line-02", "Line-03", "Line-04",
@@ -1591,12 +1787,12 @@
 
     function handleLogin() {
       const pin = document.getElementById("loginPinInput").value.trim();
-      if (pin === _fullPin) {
-        accessLevel = "full";
-      } else if (pin === _entryPin) {
-        accessLevel = "entry";
+      if (pin === _adminPin) {
+        accessLevel = "admin";
+      } else if (pin === _operatorPin) {
+        accessLevel = "operator";
       } else {
-        showToast("Invalid PIN");
+        showToast("Invalid Password PIN");
         document.getElementById("loginPinInput").value = "";
         return;
       }
@@ -1606,16 +1802,16 @@
       document.getElementById("appShell").classList.remove("hidden");
       applyRoleVisibility();
       activateTabDirectly("entry");
-      showToast("Welcome");
+      showToast(accessLevel === "admin" ? "Admin Access Granted" : "Entry & Performance Access");
     }
 
     function applyRoleVisibility() {
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const t = btn.dataset.tab;
-        if (accessLevel === "full") {
+        if (accessLevel === "admin") {
           btn.classList.remove("hidden");
         } else {
-          btn.classList.toggle("hidden", t !== "entry");
+          btn.classList.toggle("hidden", !OPERATOR_ALLOWED_TABS.includes(t));
         }
       });
     }
@@ -1650,8 +1846,8 @@
     }
 
     function switchTab(tab) {
-      if (tab !== "entry" && accessLevel !== "full") {
-        showToast("Restricted access");
+      if (accessLevel !== "admin" && !OPERATOR_ALLOWED_TABS.includes(tab)) {
+        showToast("Admin Password Required");
         return;
       }
       activateTabDirectly(tab);
