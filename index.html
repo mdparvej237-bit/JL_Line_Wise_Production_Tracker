@@ -49,7 +49,6 @@
       user-select: text;
     }
 
-    /* Keyframe Animations for All Sheets & Cards */
     @keyframes fadeSlideUp {
       0% { opacity: 0; transform: translateY(16px) scale(0.985); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -103,29 +102,13 @@
     }
 
     @keyframes flyAcross {
-      0% {
-        transform: translateX(-90px) translateY(0px);
-        opacity: 0;
-      }
-      8% {
-        opacity: 0.92;
-      }
-      25% {
-        transform: translateX(28vw) translateY(-18px);
-      }
-      50% {
-        transform: translateX(56vw) translateY(10px);
-      }
-      75% {
-        transform: translateX(84vw) translateY(-14px);
-      }
-      92% {
-        opacity: 0.92;
-      }
-      100% {
-        transform: translateX(calc(100vw + 120px)) translateY(-6px);
-        opacity: 0;
-      }
+      0% { transform: translateX(-90px) translateY(0px); opacity: 0; }
+      8% { opacity: 0.92; }
+      25% { transform: translateX(28vw) translateY(-18px); }
+      50% { transform: translateX(56vw) translateY(10px); }
+      75% { transform: translateX(84vw) translateY(-14px); }
+      92% { opacity: 0.92; }
+      100% { transform: translateX(calc(100vw + 120px)) translateY(-6px); opacity: 0; }
     }
 
     .wing-left {
@@ -148,7 +131,6 @@
       100% { transform: rotate(-28deg) scaleY(0.75); }
     }
 
-    /* Standalone App Login Page */
     .login-shell {
       position: relative;
       min-height: 100dvh;
@@ -264,7 +246,6 @@
       box-shadow: 0 14px 26px rgba(14, 165, 164, 0.35);
     }
 
-    /* Workspace Layout with Left Vertical Sidebar */
     .workspace-layout {
       display: flex;
       min-height: 100dvh;
@@ -417,10 +398,7 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
-
-    .sync-btn:hover { transform: scale(1.05); }
 
     .logout-btn {
       width: 100%;
@@ -432,12 +410,6 @@
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .logout-btn:hover {
-      background: #ffe4e6;
-      transform: translateY(-1px);
     }
 
     .mobile-bar {
@@ -479,7 +451,6 @@
       padding: 18px 20px 44px;
     }
 
-    /* Animated Sheet Entrance */
     .tab-page {
       animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -565,26 +536,40 @@
       animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .surface-card:hover {
-      box-shadow: 0 14px 32px rgba(30, 64, 175, 0.1);
-    }
-
-    .note-card {
+    .note-box-amber {
       background: #fffbeb;
       border: 1.5px solid #fcd34d;
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 15px;
       margin-top: 14px;
       animation: fadeSlideUp 0.45s ease both;
     }
 
-    .note-card-mint {
+    .note-box-mint {
       background: #f0fdf4;
       border: 1.5px solid #86efac;
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 15px;
       margin-top: 14px;
       animation: fadeSlideUp 0.45s ease both;
+    }
+
+    .note-line-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .note-line-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .sec-ribbon {
@@ -686,7 +671,6 @@
     .input-box select:focus {
       border-color: #0284c7;
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
-      transform: translateY(-1px);
     }
 
     .smv-pill-box {
@@ -700,7 +684,6 @@
       font-size: 13px;
       font-weight: 800;
       color: #065f46;
-      transition: transform 0.2s ease;
     }
 
     .subwh-card {
@@ -740,10 +723,10 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease;
     }
 
-    .btn-primary-grad:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.32); }
+    .btn-primary-grad:hover { transform: translateY(-2px); }
     .btn-primary-grad:disabled { opacity: 0.65; cursor: wait; }
 
     .btn-mint-grad {
@@ -756,10 +739,10 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease;
     }
 
-    .btn-mint-grad:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.32); }
+    .btn-mint-grad:hover { transform: translateY(-2px); }
     .btn-mint-grad:disabled { opacity: 0.65; cursor: wait; }
 
     .btn-excel {
@@ -789,12 +772,6 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .btn-ghost:hover {
-      background: #eff6ff;
-      border-color: #93c5fd;
     }
 
     .btn-edit {
@@ -806,10 +783,7 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
-
-    .btn-edit:hover { transform: scale(1.05); }
 
     .btn-del {
       background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
@@ -820,10 +794,7 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
-
-    .btn-del:hover { transform: scale(1.05); }
 
     .kpi-col {
       display: flex;
@@ -836,14 +807,11 @@
       padding: 14px 16px;
       color: #ffffff;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease;
       animation: fadeSlideUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .kpi-grad-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
-    }
+    .kpi-grad-card:hover { transform: translateY(-3px); }
 
     .kpi-grad-blue   { background: var(--blue-grad); }
     .kpi-grad-mint   { background: var(--mint-grad); }
@@ -875,10 +843,6 @@
     .folder-tile:nth-child(5n+3) { background: #ecfdf5; border-color: #a7f3d0; }
     .folder-tile:nth-child(5n+4) { background: #fff1f2; border-color: #fecdd3; }
     .folder-tile:nth-child(5n+5) { background: #fffbeb; border-color: #fde68a; }
-
-    .folder-tile:hover {
-      transform: translateY(-2px);
-    }
 
     .folder-tile.active {
       border-color: #2563eb;
@@ -923,9 +887,7 @@
       transition: background 0.16s ease;
     }
 
-    tbody tr:hover td {
-      background: #f8fafc;
-    }
+    tbody tr:hover td { background: #f8fafc; }
 
     tr.sub-row td {
       background: #ecfdf5;
@@ -1005,7 +967,6 @@
   <!-- STANDALONE APP LOGIN PAGE WITH 3 FLYING BIRDS ANIMATION -->
   <div class="login-shell" id="loginPage">
     <div class="birds-sky" id="birdsSky">
-      <!-- Bird 1 -->
       <div class="bird-wrap bird-1">
         <svg width="54" height="36" viewBox="0 0 54 36" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path class="wing-left" d="M24 20 C16 7, 6 7, 2 14 C10 14, 17 17, 24 20 Z" fill="#2563eb"/>
@@ -1014,7 +975,6 @@
           <polygon points="32,20 37,21.5 32,22.8" fill="#f59e0b"/>
         </svg>
       </div>
-      <!-- Bird 2 -->
       <div class="bird-wrap bird-2">
         <svg width="54" height="36" viewBox="0 0 54 36" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path class="wing-left" d="M24 20 C16 7, 6 7, 2 14 C10 14, 17 17, 24 20 Z" fill="#059669"/>
@@ -1023,7 +983,6 @@
           <polygon points="32,20 37,21.5 32,22.8" fill="#f97316"/>
         </svg>
       </div>
-      <!-- Bird 3 -->
       <div class="bird-wrap bird-3">
         <svg width="54" height="36" viewBox="0 0 54 36" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path class="wing-left" d="M24 20 C16 7, 6 7, 2 14 C10 14, 17 17, 24 20 Z" fill="#6366f1"/>
@@ -1309,15 +1268,15 @@
           </div>
         </section>
 
-        <!-- PAGE 3: LINKING LINE PERFORMANCE (+ SEPARATE 2ND LINKING NOTE) -->
+        <!-- PAGE 3: LINKING LINE PERFORMANCE (SAH & W.H INCLUDES 2ND LINKING; NOTE SHOWS LINE-WISE 2ND LINKING PCS ONLY) -->
         <section id="tab-linkingPerf" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Linking Line Performance (Lines 01–16)</h1>
-              <p class="page-sub">Linking Production, SAH, W.H, Avg W.H & Efficiency (2nd Linking shown in separate note below)</p>
+              <p class="page-sub">Linking Production + SAH & W.H (including 2nd Linking SAH & W.H)</p>
             </div>
             <div class="chip-row">
-              <span class="chip-mint">Operation: Linking Only</span>
+              <span class="chip-mint">2nd Linking SAH & W.H Included</span>
               <button class="btn-excel" onclick="downloadExcel('linkingPerfBody', 'JL_Linking_Line_Performance')">Download Excel</button>
             </div>
           </div>
@@ -1342,22 +1301,22 @@
             <div class="kpi-grad-card kpi-grad-blue">
               <div class="kpi-lbl">Linking Production</div>
               <div class="kpi-val" id="linkTotalProd">0</div>
-              <div class="kpi-note">Total Pcs</div>
+              <div class="kpi-note">Total Linking Pcs</div>
             </div>
             <div class="kpi-grad-card kpi-grad-mint">
-              <div class="kpi-lbl">Linking SAH</div>
+              <div class="kpi-lbl">Total SAH</div>
               <div class="kpi-val" id="linkTotalSAH">0.00</div>
-              <div class="kpi-note">Standard Allowed Hours</div>
+              <div class="kpi-note">Linking + 2nd Linking SAH</div>
             </div>
             <div class="kpi-grad-card kpi-grad-purple">
-              <div class="kpi-lbl">Linking W.H</div>
+              <div class="kpi-lbl">Total W.H</div>
               <div class="kpi-val" id="linkTotalWH">0.00</div>
-              <div class="kpi-note">Working Hours</div>
+              <div class="kpi-note">Linking + 2nd Linking W.H</div>
             </div>
             <div class="kpi-grad-card kpi-grad-coral">
-              <div class="kpi-lbl">Linking Efficiency</div>
+              <div class="kpi-lbl">Efficiency (%)</div>
               <div class="kpi-val" id="linkTotalEff">0.00%</div>
-              <div class="kpi-note">SAH ÷ W.H</div>
+              <div class="kpi-note">Total SAH ÷ Total W.H</div>
             </div>
           </div>
 
@@ -1382,41 +1341,23 @@
               </table>
             </div>
 
-            <div class="note-card-mint">
-              <div class="sec-head-flex">
-                <span class="sec-ribbon ribbon-teal">Note: 2nd Linking Production (Excluded from Main Linking Total)</span>
-                <span class="chip-mint" id="secondLinkNoteTotal">Total 2nd Linking: 0 Pcs</span>
-              </div>
-              <div class="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Date</th>
-                      <th>Line</th>
-                      <th>Buyer</th>
-                      <th>Style</th>
-                      <th>2nd Linking Pcs</th>
-                      <th>Total SAH</th>
-                      <th>Total W.H</th>
-                      <th>Efficiency (%)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="secondLinkingNoteBody"></tbody>
-                </table>
-              </div>
+            <!-- Separate Note: Only Line-wise 2nd Linking Production Pcs -->
+            <div class="note-box-mint">
+              <div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note: 2nd Linking Production (Line-Wise Pcs)</div>
+              <div class="note-line-chips" id="secondLinkingNoteChips"></div>
             </div>
           </div>
         </section>
 
-        <!-- PAGE 4: TRIMMING LINE PERFORMANCE (+ SEPARATE 2ND TRIMMING NOTE) -->
+        <!-- PAGE 4: TRIMMING LINE PERFORMANCE (SAH & W.H INCLUDES 2ND TRIMMING; NOTE SHOWS LINE-WISE 2ND TRIMMING PCS ONLY) -->
         <section id="tab-trimmingPerf" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Trimming Line Performance (Lines 01–16)</h1>
-              <p class="page-sub">Trimming Production, SAH, W.H, Avg W.H & Efficiency (2nd Trimming shown in separate note below)</p>
+              <p class="page-sub">Trimming Production + SAH & W.H (including 2nd Trimming SAH & W.H)</p>
             </div>
             <div class="chip-row">
-              <span class="chip-amber">Operation: Trimming Only</span>
+              <span class="chip-amber">2nd Trimming SAH & W.H Included</span>
               <button class="btn-excel" onclick="downloadExcel('trimmingPerfBody', 'JL_Trimming_Line_Performance')">Download Excel</button>
             </div>
           </div>
@@ -1441,22 +1382,22 @@
             <div class="kpi-grad-card kpi-grad-blue">
               <div class="kpi-lbl">Trimming Production</div>
               <div class="kpi-val" id="trimTotalProd">0</div>
-              <div class="kpi-note">Total Pcs</div>
+              <div class="kpi-note">Total Trimming Pcs</div>
             </div>
             <div class="kpi-grad-card kpi-grad-mint">
-              <div class="kpi-lbl">Trimming SAH</div>
+              <div class="kpi-lbl">Total SAH</div>
               <div class="kpi-val" id="trimTotalSAH">0.00</div>
-              <div class="kpi-note">Standard Allowed Hours</div>
+              <div class="kpi-note">Trimming + 2nd Trimming SAH</div>
             </div>
             <div class="kpi-grad-card kpi-grad-purple">
-              <div class="kpi-lbl">Trimming W.H</div>
+              <div class="kpi-lbl">Total W.H</div>
               <div class="kpi-val" id="trimTotalWH">0.00</div>
-              <div class="kpi-note">Working Hours</div>
+              <div class="kpi-note">Trimming + 2nd Trimming W.H</div>
             </div>
             <div class="kpi-grad-card kpi-grad-coral">
-              <div class="kpi-lbl">Trimming Efficiency</div>
+              <div class="kpi-lbl">Efficiency (%)</div>
               <div class="kpi-val" id="trimTotalEff">0.00%</div>
-              <div class="kpi-note">SAH ÷ W.H</div>
+              <div class="kpi-note">Total SAH ÷ Total W.H</div>
             </div>
           </div>
 
@@ -1481,28 +1422,10 @@
               </table>
             </div>
 
-            <div class="note-card">
-              <div class="sec-head-flex">
-                <span class="sec-ribbon ribbon-coral">Note: 2nd Trimming Production (Excluded from Main Trimming Total)</span>
-                <span class="chip-amber" id="secondTrimNoteTotal">Total 2nd Trimming: 0 Pcs</span>
-              </div>
-              <div class="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Date</th>
-                      <th>Line</th>
-                      <th>Buyer</th>
-                      <th>Style</th>
-                      <th>2nd Trimming Pcs</th>
-                      <th>Total SAH</th>
-                      <th>Total W.H</th>
-                      <th>Efficiency (%)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="secondTrimmingNoteBody"></tbody>
-                </table>
-              </div>
+            <!-- Separate Note: Only Line-wise 2nd Trimming Production Pcs -->
+            <div class="note-box-amber">
+              <div class="sec-ribbon ribbon-coral" style="margin-bottom:6px;">Note: 2nd Trimming Production (Line-Wise Pcs)</div>
+              <div class="note-line-chips" id="secondTrimmingNoteChips"></div>
             </div>
           </div>
         </section>
@@ -1641,15 +1564,15 @@
           </div>
         </section>
 
-        <!-- PAGE 7: LINKING PRODUCTION DETAILS -->
+        <!-- PAGE 7: LINKING PRODUCTION DETAILS (DATE WISE: LINE, LINKING PCS, 2ND LINKING PCS) -->
         <section id="tab-linkingDetails" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Linking Production Details</h1>
-              <p class="page-sub">Line Wise → Style Wise → Date Wise Linking Production (Pcs Only)</p>
+              <p class="page-sub">Date Wise Line Production: Linking Pcs & 2nd Linking Pcs</p>
             </div>
             <div class="chip-row">
-              <span class="chip-mint">Linking Only (Trimming Excluded)</span>
+              <span class="chip-mint">Date Wise • Linking & 2nd Linking</span>
               <button class="btn-excel" onclick="downloadExcel('linkingDetailsBody', 'JL_Linking_Production_Details')">Download Excel</button>
             </div>
           </div>
@@ -1676,17 +1599,17 @@
 
           <div class="surface-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-mint">Linking Production Details (Line → Style → Date)</span>
+              <span class="sec-ribbon ribbon-mint">Date Wise Linking & 2nd Linking Production</span>
               <button class="btn-excel" onclick="downloadExcel('linkingDetailsBody', 'JL_Linking_Production_Details')">Export .XLS</button>
             </div>
             <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>Line</th>
-                    <th>Style</th>
                     <th>Date</th>
+                    <th>Line</th>
                     <th>Linking Production (Pcs)</th>
+                    <th>2nd Linking Production (Pcs)</th>
                   </tr>
                 </thead>
                 <tbody id="linkingDetailsBody"></tbody>
@@ -1695,15 +1618,15 @@
           </div>
         </section>
 
-        <!-- PAGE 8: TRIMMING PRODUCTION DETAILS -->
+        <!-- PAGE 8: TRIMMING PRODUCTION DETAILS (DATE WISE: LINE, TRIMMING PCS, 2ND TRIMMING PCS) -->
         <section id="tab-trimmingDetails" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Trimming Production Details</h1>
-              <p class="page-sub">Line Wise → Style Wise → Date Wise Trimming Production (Pcs Only)</p>
+              <p class="page-sub">Date Wise Line Production: Trimming Pcs & 2nd Trimming Pcs</p>
             </div>
             <div class="chip-row">
-              <span class="chip-amber">Trimming Only (Linking & 2nd Trimming Excluded)</span>
+              <span class="chip-amber">Date Wise • Trimming & 2nd Trimming</span>
               <button class="btn-excel" onclick="downloadExcel('trimmingDetailsBody', 'JL_Trimming_Production_Details')">Download Excel</button>
             </div>
           </div>
@@ -1730,17 +1653,17 @@
 
           <div class="surface-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-coral">Trimming Production Details (Line → Style → Date)</span>
+              <span class="sec-ribbon ribbon-coral">Date Wise Trimming & 2nd Trimming Production</span>
               <button class="btn-excel" onclick="downloadExcel('trimmingDetailsBody', 'JL_Trimming_Production_Details')">Export .XLS</button>
             </div>
             <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>Line</th>
-                    <th>Style</th>
                     <th>Date</th>
+                    <th>Line</th>
                     <th>Trimming Production (Pcs)</th>
+                    <th>2nd Trimming Production (Pcs)</th>
                   </tr>
                 </thead>
                 <tbody id="trimmingDetailsBody"></tbody>
@@ -1758,14 +1681,11 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqkA1SACKLmEZT4wGUAKQ9rB9RCXtYP7DmMZjD4ZI_oa98IUHXU8O0oeVZQwTZ-LFYyA/exec";
 
-    // Hidden Passwords:
-    // Operator PIN unlocks: Floor Entry, Linking Line Performance, Trimming Line Performance, Style Wise Summary
-    // Admin PIN unlocks: All 8 pages
     const _operatorPin = ["1", "2", "3", "4"].join("");
     const _adminPin    = ["2", "0", "2", "6"].join("");
 
     const OPERATOR_ALLOWED_TABS = ["entry", "linkingPerf", "trimmingPerf", "styleSummary"];
-    let accessLevel = null; // "operator" or "admin"
+    let accessLevel = null;
 
     const LINES_01_TO_16 = [
       "Line-01", "Line-02", "Line-03", "Line-04",
@@ -1909,7 +1829,7 @@
 
     function loadCache() {
       try {
-        const raw = localStorage.getItem("jl_tracker_v6_cache");
+        const raw = localStorage.getItem("jl_tracker_v7_cache");
         if (raw) {
           const parsed = JSON.parse(raw);
           state.styles = parsed.styles || [];
@@ -1922,7 +1842,7 @@
 
     function saveCache() {
       try {
-        localStorage.setItem("jl_tracker_v6_cache", JSON.stringify({
+        localStorage.setItem("jl_tracker_v7_cache", JSON.stringify({
           styles: state.styles,
           entries: state.entries
         }));
@@ -2289,18 +2209,19 @@
       `).join("");
     }
 
+    // SAH & W.H of 2nd Linking / 2nd Trimming merge into main Linking / Trimming Line Performance
+    // Separate note shows ONLY how many 2nd Linking / 2nd Trimming pcs happened per line
     function renderOperationPerf(targetOp) {
       const isLink = targetOp === "Linking";
       const fromD = document.getElementById(isLink ? "linkFrom" : "trimFrom").value;
       const toD = document.getElementById(isLink ? "linkTo" : "trimTo").value;
       const tbody = document.getElementById(isLink ? "linkingPerfBody" : "trimmingPerfBody");
-      const secondOpName = isLink ? "2nd linking" : "2nd trimming";
-      const noteTbody = document.getElementById(isLink ? "secondLinkingNoteBody" : "secondTrimmingNoteBody");
-      const noteBadge = document.getElementById(isLink ? "secondLinkNoteTotal" : "secondTrimNoteTotal");
+      const primaryOpName = isLink ? "linking" : "trimming";
+      const secondOpName  = isLink ? "2nd linking" : "2nd trimming";
+      const noteChipsEl   = document.getElementById(isLink ? "secondLinkingNoteChips" : "secondTrimmingNoteChips");
 
       const map = {};
-      const secondRows = [];
-      let secondTotalPcs = 0;
+      const secondLinePcsMap = {};
 
       state.entries.forEach(e => {
         const op = String(e.operation || "").trim().toLowerCase();
@@ -2309,21 +2230,27 @@
         if (fromD && e.date && e.date < fromD) return;
         if (toD && e.date && e.date > toD) return;
 
-        if (op === secondOpName) {
-          const pcs = Number(e.totalProduction) || 0;
-          secondTotalPcs += pcs;
-          secondRows.push(e);
-          return;
+        const pcs = Number(e.totalProduction) || 0;
+        const sah = Number(e.totalSAH) || 0;
+        const wh  = Number(e.totalWH) || 0;
+        const rawWh = Number(e.wh) || 0;
+
+        if (op === primaryOpName) {
+          if (!map[ln]) map[ln] = { prod: 0, sah: 0, wh: 0, whSum: 0, count: 0 };
+          map[ln].prod += pcs;
+          map[ln].sah  += sah;
+          map[ln].wh   += wh;
+          map[ln].whSum += rawWh;
+          map[ln].count += 1;
+        } else if (op === secondOpName) {
+          // Add SAH & W.H to main line performance (do not add pcs to main table)
+          if (!map[ln]) map[ln] = { prod: 0, sah: 0, wh: 0, whSum: 0, count: 0 };
+          map[ln].sah += sah;
+          map[ln].wh  += wh;
+
+          // Track 2nd linking / 2nd trimming pcs per line for separate note
+          secondLinePcsMap[ln] = (secondLinePcsMap[ln] || 0) + pcs;
         }
-
-        if (op !== targetOp.toLowerCase()) return;
-
-        if (!map[ln]) map[ln] = { prod: 0, sah: 0, wh: 0, whSum: 0, count: 0 };
-        map[ln].prod += Number(e.totalProduction) || 0;
-        map[ln].sah += Number(e.totalSAH) || 0;
-        map[ln].wh += Number(e.totalWH) || 0;
-        map[ln].whSum += Number(e.wh) || 0;
-        map[ln].count += 1;
       });
 
       const keys = Object.keys(map).sort();
@@ -2336,15 +2263,18 @@
         document.getElementById(`${prefix}TotalEff`).textContent = "0.00%";
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No ${targetOp} performance data</td></tr>`;
       } else {
-        let sumProd = 0, sumSAH = 0, sumWH = 0, sumAvg = 0;
+        let sumProd = 0, sumSAH = 0, sumWH = 0, sumAvg = 0, avgCount = 0;
         const html = keys.map(ln => {
           const d = map[ln];
           const avgWH = d.count > 0 ? d.whSum / d.count : 0;
           const eff = d.wh > 0 ? (d.sah / d.wh) * 100 : 0;
           sumProd += d.prod;
-          sumSAH += d.sah;
-          sumWH += d.wh;
-          sumAvg += avgWH;
+          sumSAH  += d.sah;
+          sumWH   += d.wh;
+          if (d.count > 0) {
+            sumAvg += avgWH;
+            avgCount += 1;
+          }
 
           return `
             <tr>
@@ -2359,7 +2289,7 @@
         }).join("");
 
         const totalEff = sumWH > 0 ? (sumSAH / sumWH) * 100 : 0;
-        const totalAvg = keys.length > 0 ? sumAvg / keys.length : 0;
+        const totalAvg = avgCount > 0 ? sumAvg / avgCount : 0;
 
         document.getElementById(`${prefix}TotalProd`).textContent = sumProd.toLocaleString();
         document.getElementById(`${prefix}TotalSAH`).textContent = sumSAH.toFixed(2);
@@ -2378,23 +2308,14 @@
         `;
       }
 
-      const labelOp = isLink ? "2nd Linking" : "2nd Trimming";
-      noteBadge.textContent = `Total ${labelOp}: ${secondTotalPcs.toLocaleString()} Pcs`;
-      if (!secondRows.length) {
-        noteTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;">No ${labelOp} note entries</td></tr>`;
+      const secondLines = Object.keys(secondLinePcsMap).sort();
+      const opTitle = isLink ? "2nd Linking" : "2nd Trimming";
+      if (!secondLines.length) {
+        noteChipsEl.innerHTML = `<span class="note-line-chip">No ${opTitle} production recorded</span>`;
       } else {
-        noteTbody.innerHTML = secondRows.map(r => `
-          <tr>
-            <td>${escHtml(r.date || "-")}</td>
-            <td><strong>${escHtml(r.line)}</strong></td>
-            <td>${escHtml(r.buyer)}</td>
-            <td>${escHtml(r.style)}</td>
-            <td><strong>${(Number(r.totalProduction) || 0).toLocaleString()} Pcs</strong></td>
-            <td>${(Number(r.totalSAH) || 0).toFixed(2)}</td>
-            <td>${(Number(r.totalWH) || 0).toFixed(2)}</td>
-            <td>${(Number(r.efficiency) || 0).toFixed(2)}%</td>
-          </tr>
-        `).join("");
+        noteChipsEl.innerHTML = secondLines.map(ln =>
+          `<span class="note-line-chip">${escHtml(ln)}: <strong>${secondLinePcsMap[ln].toLocaleString()} Pcs</strong> (${opTitle})</span>`
+        ).join("");
       }
     }
 
@@ -2417,7 +2338,6 @@
 
       state.entries.forEach(e => {
         const op = String(e.operation || "").trim().toLowerCase();
-        if (op !== "linking" && op !== "trimming") return;
         const ln = (e.line || "").trim();
         if (!ln) return;
         if (fromD && e.date && e.date < fromD) return;
@@ -2427,10 +2347,16 @@
           map[ln] = { linkProd: 0, trimProd: 0, totalSAH: 0, totalWH: 0 };
         }
         const pcs = Number(e.totalProduction) || 0;
+        const sah = Number(e.totalSAH) || 0;
+        const wh  = Number(e.totalWH) || 0;
+
         if (op === "linking") map[ln].linkProd += pcs;
         if (op === "trimming") map[ln].trimProd += pcs;
-        map[ln].totalSAH += Number(e.totalSAH) || 0;
-        map[ln].totalWH += Number(e.totalWH) || 0;
+
+        if (op === "linking" || op === "2nd linking" || op === "trimming" || op === "2nd trimming") {
+          map[ln].totalSAH += sah;
+          map[ln].totalWH  += wh;
+        }
       });
 
       const keys = Object.keys(map).sort();
@@ -2450,8 +2376,8 @@
         const eff = d.totalWH > 0 ? (d.totalSAH / d.totalWH) * 100 : 0;
         grandLink += d.linkProd;
         grandTrim += d.trimProd;
-        grandSAH += d.totalSAH;
-        grandWH += d.totalWH;
+        grandSAH  += d.totalSAH;
+        grandWH   += d.totalWH;
 
         return `
           <tr>
@@ -2554,6 +2480,9 @@
       renderStyleSummary();
     }
 
+    // Date Wise Line Production Details:
+    // Linking Details: Date | Line | Linking Pcs | 2nd Linking Pcs
+    // Trimming Details: Date | Line | Trimming Pcs | 2nd Trimming Pcs
     function renderOperationDetails(targetOp) {
       const isLink = targetOp === "Linking";
       const selLine = document.getElementById(isLink ? "linkDetailLine" : "trimDetailLine").value;
@@ -2561,77 +2490,78 @@
       const toD = document.getElementById(isLink ? "linkDetailTo" : "trimDetailTo").value;
       const tbody = document.getElementById(isLink ? "linkingDetailsBody" : "trimmingDetailsBody");
 
-      const filtered = state.entries.filter(e => {
+      const firstOp  = isLink ? "linking" : "trimming";
+      const secondOp = isLink ? "2nd linking" : "2nd trimming";
+
+      // Structure: byDate[date][line] = { firstPcs: 0, secondPcs: 0 }
+      const byDate = {};
+
+      state.entries.forEach(e => {
         const op = String(e.operation || "").trim().toLowerCase();
-        if (op !== targetOp.toLowerCase()) return false;
-        if (selLine !== "ALL" && e.line !== selLine) return false;
-        if (fromD && e.date && e.date < fromD) return false;
-        if (toD && e.date && e.date > toD) return false;
-        return true;
+        if (op !== firstOp && op !== secondOp) return;
+        const ln = (e.line || "Unknown Line").trim();
+        if (selLine !== "ALL" && ln !== selLine) return;
+        if (fromD && e.date && e.date < fromD) return;
+        if (toD && e.date && e.date > toD) return;
+
+        const dt  = e.date || "-";
+        const pcs = Number(e.totalProduction) || 0;
+
+        if (!byDate[dt]) byDate[dt] = {};
+        if (!byDate[dt][ln]) byDate[dt][ln] = { firstPcs: 0, secondPcs: 0 };
+
+        if (op === firstOp) byDate[dt][ln].firstPcs += pcs;
+        if (op === secondOp) byDate[dt][ln].secondPcs += pcs;
       });
 
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">No ${targetOp} production records found</td></tr>`;
+      const dates = Object.keys(byDate).sort();
+      if (!dates.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">No ${targetOp} records found</td></tr>`;
         return;
       }
 
-      const tree = {};
-      filtered.forEach(item => {
-        const ln = (item.line || "Unknown Line").trim();
-        const st = `${item.style || "Unknown Style"}${item.buyer ? ` (${item.buyer})` : ""}`;
-        const dt = item.date || "-";
-        const pcs = Number(item.totalProduction) || 0;
-
-        if (!tree[ln]) tree[ln] = {};
-        if (!tree[ln][st]) tree[ln][st] = {};
-        tree[ln][st][dt] = (tree[ln][st][dt] || 0) + pcs;
-      });
-
-      const lines = Object.keys(tree).sort();
       let html = "";
-      let grandTotal = 0;
+      let grandFirst = 0;
+      let grandSecond = 0;
 
-      lines.forEach(ln => {
-        let lineTotal = 0;
-        const styles = Object.keys(tree[ln]).sort();
+      dates.forEach(dt => {
+        const lines = Object.keys(byDate[dt]).sort();
+        let dayFirst = 0;
+        let daySecond = 0;
 
-        styles.forEach(st => {
-          let styleSub = 0;
-          const dates = Object.keys(tree[ln][st]).sort();
-
-          dates.forEach(dt => {
-            const pcs = tree[ln][st][dt];
-            styleSub += pcs;
-            html += `
-              <tr>
-                <td>${escHtml(ln)}</td>
-                <td>${escHtml(st)}</td>
-                <td>${escHtml(dt)}</td>
-                <td><strong>${pcs.toLocaleString()} Pcs</strong></td>
-              </tr>
-            `;
-          });
-
-          lineTotal += styleSub;
+        lines.forEach(ln => {
+          const row = byDate[dt][ln];
+          dayFirst  += row.firstPcs;
+          daySecond += row.secondPcs;
           html += `
-            <tr class="sub-row">
-              <td>${escHtml(ln)}</td>
-              <td>Subtotal — ${escHtml(st)}</td>
-              <td>-</td>
-              <td>${styleSub.toLocaleString()} Pcs</td>
+            <tr>
+              <td>${escHtml(dt)}</td>
+              <td><strong>${escHtml(ln)}</strong></td>
+              <td>${row.firstPcs.toLocaleString()} Pcs</td>
+              <td>${row.secondPcs.toLocaleString()} Pcs</td>
             </tr>
           `;
         });
 
-        grandTotal += lineTotal;
+        grandFirst  += dayFirst;
+        grandSecond += daySecond;
+
+        html += `
+          <tr class="sub-row">
+            <td>Subtotal (${escHtml(dt)})</td>
+            <td>-</td>
+            <td>${dayFirst.toLocaleString()} Pcs</td>
+            <td>${daySecond.toLocaleString()} Pcs</td>
+          </tr>
+        `;
       });
 
       html += `
         <tr class="total-row">
-          <td>Grand Total (${targetOp})</td>
+          <td>Grand Total</td>
           <td>-</td>
-          <td>-</td>
-          <td>${grandTotal.toLocaleString()} Pcs</td>
+          <td>${grandFirst.toLocaleString()} Pcs</td>
+          <td>${grandSecond.toLocaleString()} Pcs</td>
         </tr>
       `;
       tbody.innerHTML = html;
