@@ -71,7 +71,6 @@
       50% { transform: translateY(-5px); }
     }
 
-    /* 3 Flying Birds Animation (Login Screen Only) */
     .birds-sky {
       position: absolute;
       inset: 0;
@@ -114,7 +113,6 @@
       100% { transform: rotate(-28deg) scaleY(0.75); }
     }
 
-    /* Design 03 Card Frame (Emerald + Lemon Yellow + Turquoise Gradient Border) */
     .d03-card {
       position: relative;
       background: var(--card-glass);
@@ -144,7 +142,6 @@
       pointer-events: none;
     }
 
-    /* Login Screen */
     .login-shell {
       position: relative;
       min-height: 100dvh;
@@ -234,14 +231,12 @@
 
     .login-submit-btn:hover { transform: translateY(-2px); }
 
-    /* Responsive Desktop + Mobile Layout */
     .workspace-layout {
       display: flex;
       min-height: 100dvh;
       width: 100%;
     }
 
-    /* Desktop Left Sidebar */
     .sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
@@ -399,7 +394,6 @@
       cursor: pointer;
     }
 
-    /* Mobile Header & Bottom Quick Bar */
     .mobile-bar {
       display: none;
       position: sticky;
@@ -471,7 +465,6 @@
       z-index: 128;
     }
 
-    /* Main Content Canvas */
     .main-area {
       flex: 1;
       min-width: 0;
@@ -517,7 +510,6 @@
     .chip-yellow { background: #fefce8; color: #854d0e; border: 1px solid #fde047; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .chip-cyan { background: #ecfeff; color: #0e7490; border: 1px solid #67e8f9; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
 
-    /* Design 03 KPI Cards: Emerald Green, Lemon Yellow & Turquoise */
     .kpi-3-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -553,7 +545,6 @@
     .gk-val { font-size: 25px; font-weight: 900; margin: 3px 0; letter-spacing: -0.4px; }
     .gk-sub { font-size: 11px; font-weight: 600; opacity: 0.9; }
 
-    /* Grids */
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
@@ -589,7 +580,6 @@
 
     .sec-head-flex .sec-ribbon { margin-bottom: 0; }
 
-    /* Design 03 Color-Coded Form Pills */
     .input-box {
       display: flex;
       flex-direction: column;
@@ -631,7 +621,6 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
-    /* Full Mint-Green SMV Banner (Design 03 Signature) */
     .smv-banner {
       background: linear-gradient(90deg, #6ee7b7 0%, #34d399 50%, #5eead4 100%);
       border: 1.5px solid #10b981;
@@ -748,9 +737,12 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease;
     }
 
-    /* Buyer Folders */
+    .btn-del:hover { transform: scale(1.05); }
+    .btn-del:disabled { opacity: 0.6; cursor: wait; }
+
     .folder-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -780,7 +772,6 @@
     .folder-name { font-size: 13.5px; font-weight: 800; color: #0f172a; }
     .folder-info { font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; }
 
-    /* Note Boxes */
     .note-box-mint {
       background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%);
       border: 1.5px solid #34d399;
@@ -814,7 +805,6 @@
       color: #064e3b;
     }
 
-    /* Design 03 Turquoise-to-Emerald Table Header */
     .table-scroll {
       width: 100%;
       overflow-x: auto;
@@ -873,6 +863,9 @@
     .op-link { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
     .op-trim { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
     .op-2nd  { background: #cffafe; color: #155e75; border: 1px solid #67e8f9; }
+
+    .wip-pos { color: #047857; font-weight: 900; }
+    .wip-neg { color: #b45309; font-weight: 900; }
 
     .hidden { display: none !important; }
 
@@ -1007,7 +1000,7 @@
     </div>
   </div>
 
-  <!-- RESPONSIVE WORKSPACE (DESIGN 03 THEME FOR ALL 10 PAGES) -->
+  <!-- RESPONSIVE WORKSPACE -->
   <div id="appShell" class="hidden">
     <div class="mobile-bar">
       <button class="menu-toggle-btn" onclick="toggleMobileSidebar(true)">☰ Pages</button>
@@ -1070,7 +1063,6 @@
             </div>
           </div>
 
-          <!-- Top 3 KPI Cards: Emerald Green, Lemon Yellow, Turquoise -->
           <div class="kpi-3-strip">
             <div class="glossy-kpi gk-emerald">
               <div class="gk-lbl">Total SAH</div>
@@ -1171,12 +1163,12 @@
           </div>
         </section>
 
-        <!-- PAGE 2: DAILY RAW ENTRY LOG -->
+        <!-- PAGE 2: DAILY RAW ENTRY LOG (WITH DELETE SYSTEM FOR SHEET & APP) -->
         <section id="tab-rawLog" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Daily Raw Entry Log</h1>
-              <p class="page-sub">Row-by-row floor entries showing Line, Buyer, Style, Production, SAH, Manpower & Efficiency</p>
+              <p class="page-sub">Row-by-row floor entries • Delete any wrong entry from App & Google Sheet</p>
             </div>
             <div class="chip-row">
               <span class="chip-cyan" id="rawCountBadge">0 Rows</span>
@@ -1238,6 +1230,7 @@
                     <th>Efficiency (%)</th>
                     <th>Sub MP</th>
                     <th>Sub W.H</th>
+                    <th>Delete</th>
                   </tr>
                 </thead>
                 <tbody id="rawLogBody"></tbody>
@@ -1474,15 +1467,15 @@
           </div>
         </section>
 
-        <!-- PAGE 6: STYLE WISE SUMMARY -->
+        <!-- PAGE 6: STYLE WISE SUMMARY (WITH BALANCE / WIP COLUMN) -->
         <section id="tab-styleSummary" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Style Wise Summary</h1>
-              <p class="page-sub">Buyer & Style wise total Linking Pcs and Trimming Pcs</p>
+              <p class="page-sub">Buyer & Style wise Linking Pcs, Trimming Pcs & Balance (WIP = Linking - Trimming)</p>
             </div>
             <div class="chip-row">
-              <span class="chip-cyan">Buyer • Style • Linking & Trimming Pcs</span>
+              <span class="chip-mint" id="styleWipBadge">Total WIP Balance: 0 Pcs</span>
               <button class="btn-excel" onclick="downloadExcel('styleSummaryBody', 'JL_Style_Wise_Summary')">Download Excel</button>
             </div>
           </div>
@@ -1509,7 +1502,7 @@
 
           <div class="d03-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-emerald">Buyer & Style Production Summary</span>
+              <span class="sec-ribbon ribbon-emerald">Buyer & Style Production + Balance (WIP)</span>
               <button class="btn-excel" onclick="downloadExcel('styleSummaryBody', 'JL_Style_Wise_Summary')">Export .XLS</button>
             </div>
             <div class="table-scroll">
@@ -1520,6 +1513,7 @@
                     <th>Style</th>
                     <th>Linking Pcs</th>
                     <th>Trimming Pcs</th>
+                    <th>Balance (WIP)</th>
                   </tr>
                 </thead>
                 <tbody id="styleSummaryBody"></tbody>
@@ -1803,7 +1797,6 @@
       </main>
     </div>
 
-    <!-- Mobile Bottom Quick Navigation Bar -->
     <nav class="mobile-bottom-nav">
       <button class="m-nav-item active" data-mtab="entry" onclick="switchTab('entry')">
         <span>Floor Entry</span>
@@ -1990,7 +1983,7 @@
 
     function loadCache() {
       try {
-        const raw = localStorage.getItem("jl_tracker_d03_cache");
+        const raw = localStorage.getItem("jl_tracker_d03_v2_cache");
         if (raw) {
           const parsed = JSON.parse(raw);
           state.styles = parsed.styles || [];
@@ -2003,7 +1996,7 @@
 
     function saveCache() {
       try {
-        localStorage.setItem("jl_tracker_d03_cache", JSON.stringify({
+        localStorage.setItem("jl_tracker_d03_v2_cache", JSON.stringify({
           styles: state.styles,
           entries: state.entries
         }));
@@ -2220,6 +2213,42 @@
       }
     }
 
+    // Delete wrong entry from both App state & Google Sheet
+    async function deleteRawRow(idx) {
+      const target = state.entries[idx];
+      if (!target) return;
+
+      const desc = `${target.date || "-"} | ${target.line} | ${target.operation} | ${target.style} (${target.totalProduction} Pcs)`;
+      if (!confirm(`Delete this entry from App & Google Sheet?\n${desc}`)) return;
+
+      state.entries.splice(idx, 1);
+      saveCache();
+      renderAllReports();
+      showToast("Deleting from Google Sheet...");
+
+      try {
+        const res = await callAppsScript({
+          action: "deleteProduction",
+          rowIndex: target.rowIndex || "",
+          date: target.date || "",
+          operation: target.operation || "",
+          line: target.line || "",
+          buyer: target.buyer || "",
+          style: target.style || "",
+          totalProduction: target.totalProduction || 0
+        });
+        if (res && res.status === "success") {
+          state.styles = res.styles || state.styles;
+          state.entries = res.entries || state.entries;
+          saveCache();
+          renderAllReports();
+          showToast("Deleted from Google Sheet!");
+        }
+      } catch (e) {
+        showToast("Removed locally (will sync with Sheet)");
+      }
+    }
+
     function renderRawLog() {
       const filterDate = document.getElementById("rawDate").value;
       const filterLine = document.getElementById("rawLine").value;
@@ -2227,26 +2256,27 @@
       const q          = (document.getElementById("rawSearch").value || "").trim().toLowerCase();
       const tbody      = document.getElementById("rawLogBody");
 
-      const rows = state.entries.filter(e => {
-        if (filterDate && e.date !== filterDate) return false;
-        if (filterLine !== "ALL" && e.line !== filterLine) return false;
-        if (filterOp !== "ALL" && String(e.operation || "").toLowerCase() !== filterOp.toLowerCase()) return false;
+      const matched = [];
+      state.entries.forEach((e, originalIdx) => {
+        if (filterDate && e.date !== filterDate) return;
+        if (filterLine !== "ALL" && e.line !== filterLine) return;
+        if (filterOp !== "ALL" && String(e.operation || "").toLowerCase() !== filterOp.toLowerCase()) return;
         if (q) {
           const hay = `${e.buyer} ${e.style} ${e.line} ${e.operation}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          if (!hay.includes(q)) return;
         }
-        return true;
+        matched.push({ r: e, idx: originalIdx });
       });
 
-      document.getElementById("rawCountBadge").textContent = `${rows.length} Rows`;
+      document.getElementById("rawCountBadge").textContent = `${matched.length} Rows`;
 
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;color:#64748b;">No raw entry rows found for selected filter</td></tr>`;
+      if (!matched.length) {
+        tbody.innerHTML = `<tr><td colspan="16" style="text-align:center;color:#64748b;">No raw entry rows found for selected filter</td></tr>`;
         return;
       }
 
       let totProd = 0, totSAH = 0, totWH = 0, totMP = 0, totSubMP = 0;
-      const html = rows.map((r, idx) => {
+      const html = matched.map(({ r, idx }, displayNo) => {
         const prod  = Number(r.totalProduction) || 0;
         const sah   = Number(r.totalSAH) || 0;
         const twh   = Number(r.totalWH) || 0;
@@ -2267,7 +2297,7 @@
 
         return `
           <tr>
-            <td>${idx + 1}</td>
+            <td>${displayNo + 1}</td>
             <td>${escHtml(r.date || "-")}</td>
             <td><span class="op-badge ${badgeCls}">${escHtml(r.operation || "-")}</span></td>
             <td><strong>${escHtml(r.line)}</strong></td>
@@ -2282,6 +2312,7 @@
             <td><strong>${eff.toFixed(2)}%</strong></td>
             <td>${smp}</td>
             <td>${swh.toFixed(1)}</td>
+            <td><button class="btn-del" onclick="deleteRawRow(${idx})">Delete</button></td>
           </tr>
         `;
       }).join("");
@@ -2303,6 +2334,7 @@
           <td>-</td>
           <td>${overallEff.toFixed(2)}%</td>
           <td>${totSubMP}</td>
+          <td>-</td>
           <td>-</td>
         </tr>
       `;
@@ -2727,6 +2759,7 @@
       renderOverallKpi();
     }
 
+    // Style Wise Summary with Balance (WIP = Linking Pcs - Trimming Pcs)
     function renderStyleSummary() {
       const q = (document.getElementById("sumSearch").value || "").trim().toLowerCase();
       const fromD = document.getElementById("sumFrom").value;
@@ -2756,23 +2789,30 @@
       );
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">No style summary records</td></tr>`;
+        document.getElementById("styleWipBadge").textContent = "Total WIP Balance: 0 Pcs";
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">No style summary records</td></tr>`;
         return;
       }
 
-      let totLink = 0, totTrim = 0;
+      let totLink = 0, totTrim = 0, totWip = 0;
       const html = list.map(item => {
+        const wip = item.linkPcs - item.trimPcs;
         totLink += item.linkPcs;
         totTrim += item.trimPcs;
+        totWip  += wip;
+        const wipCls = wip >= 0 ? "wip-pos" : "wip-neg";
         return `
           <tr>
             <td><strong>${escHtml(item.buyer)}</strong></td>
             <td>${escHtml(item.style)}</td>
             <td>${item.linkPcs.toLocaleString()} Pcs</td>
             <td>${item.trimPcs.toLocaleString()} Pcs</td>
+            <td class="${wipCls}">${wip.toLocaleString()} Pcs</td>
           </tr>
         `;
       }).join("");
+
+      document.getElementById("styleWipBadge").textContent = `Total WIP Balance: ${totWip.toLocaleString()} Pcs`;
 
       tbody.innerHTML = html + `
         <tr class="total-row">
@@ -2780,6 +2820,7 @@
           <td>-</td>
           <td>${totLink.toLocaleString()} Pcs</td>
           <td>${totTrim.toLocaleString()} Pcs</td>
+          <td>${totWip.toLocaleString()} Pcs</td>
         </tr>
       `;
     }
