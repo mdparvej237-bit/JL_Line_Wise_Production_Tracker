@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="JL Tracker" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="./manifest.json" />
   <title>JL_Line_Wise_Production_Tracker</title>
   <style>
     :root {
@@ -35,11 +41,17 @@
       min-height: 100vh;
       width: 100%;
       overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Unique Aurora Glass Login Page */
+    input, select, textarea, .selectable {
+      user-select: text;
+    }
+
+    /* Standalone App Login Page */
     .login-shell {
-      min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
       display: flex;
       align-items: center;
@@ -55,9 +67,9 @@
     .login-card {
       width: 100%;
       max-width: 410px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(18px);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
       border-radius: 28px;
       padding: 32px 26px;
       box-shadow: 0 24px 54px rgba(15, 23, 42, 0.12);
@@ -76,16 +88,16 @@
     }
 
     .login-emblem {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       margin: 0 auto 14px;
-      border-radius: 20px;
+      border-radius: 22px;
       background: var(--blue-grad);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 900;
       letter-spacing: 0.5px;
       box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
@@ -146,14 +158,14 @@
     /* Workspace Layout with Left Vertical Sidebar */
     .workspace-layout {
       display: flex;
-      min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
     }
 
     .sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(16px);
       border-right: 1px solid var(--border);
       padding: 16px 12px;
@@ -162,7 +174,7 @@
       justify-content: space-between;
       position: sticky;
       top: 0;
-      height: 100vh;
+      height: 100dvh;
       overflow-y: auto;
       z-index: 130;
     }
@@ -211,7 +223,6 @@
       padding: 0 8px 6px;
     }
 
-    /* Vertical Stacked Page Buttons */
     .nav-stack {
       display: flex;
       flex-direction: column;
@@ -311,7 +322,6 @@
       cursor: pointer;
     }
 
-    /* Mobile Top Strip */
     .mobile-bar {
       display: none;
       position: sticky;
@@ -345,7 +355,6 @@
       z-index: 128;
     }
 
-    /* Main Content Area */
     .main-area {
       flex: 1;
       min-width: 0;
@@ -421,7 +430,6 @@
       font-weight: 700;
     }
 
-    /* Main Cards */
     .surface-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -671,7 +679,6 @@
       cursor: pointer;
     }
 
-    /* Vibrant KPI Cards */
     .kpi-col {
       display: flex;
       flex-direction: column;
@@ -695,7 +702,6 @@
     .kpi-val { font-size: 24px; font-weight: 800; margin: 3px 0; letter-spacing: -0.4px; }
     .kpi-note { font-size: 11px; opacity: 0.9; }
 
-    /* Buyer Folders */
     .folder-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
@@ -726,7 +732,6 @@
     .folder-name { font-size: 13.5px; font-weight: 800; color: #0f172a; }
     .folder-info { font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; }
 
-    /* Tables */
     .table-scroll {
       width: 100%;
       overflow-x: auto;
@@ -835,7 +840,7 @@
 </head>
 <body>
 
-  <!-- UNIQUE LOGIN PAGE -->
+  <!-- STANDALONE APP LOGIN PAGE -->
   <div class="login-shell" id="loginPage">
     <div class="login-card">
       <div class="login-top-accent"></div>
@@ -859,7 +864,6 @@
 
   <!-- MAIN WORKSPACE WITH LEFT VERTICAL SIDEBAR -->
   <div id="appShell" class="hidden">
-    <!-- Mobile Top Header -->
     <div class="mobile-bar">
       <button class="menu-toggle-btn" onclick="toggleMobileSidebar(true)">☰ Pages</button>
       <strong style="font-size:13px;color:#0f172a;">JL_Line_Wise_Production_Tracker</strong>
@@ -869,7 +873,6 @@
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
 
     <div class="workspace-layout">
-      <!-- LEFT SIDEBAR: PAGES STACKED ONE BELOW ANOTHER -->
       <aside class="sidebar" id="leftSidebar">
         <div>
           <div class="sidebar-brand">
@@ -905,7 +908,6 @@
         </div>
       </aside>
 
-      <!-- MAIN CONTENT -->
       <main class="main-area">
 
         <!-- PAGE 1: FLOOR PRODUCTION ENTRY -->
@@ -1188,7 +1190,6 @@
               </table>
             </div>
 
-            <!-- Separate Note for 2nd Linking -->
             <div class="note-card-mint">
               <div class="sec-head-flex">
                 <span class="sec-ribbon ribbon-teal">Note: 2nd Linking Production (Excluded from Main Linking Total)</span>
@@ -1288,7 +1289,6 @@
               </table>
             </div>
 
-            <!-- Separate Note for 2nd Trimming -->
             <div class="note-card">
               <div class="sec-head-flex">
                 <span class="sec-ribbon ribbon-coral">Note: 2nd Trimming Production (Excluded from Main Trimming Total)</span>
@@ -1449,7 +1449,7 @@
           </div>
         </section>
 
-        <!-- PAGE 7: LINKING PRODUCTION DETAILS (STRICTLY LINKING ONLY) -->
+        <!-- PAGE 7: LINKING PRODUCTION DETAILS -->
         <section id="tab-linkingDetails" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -1503,7 +1503,7 @@
           </div>
         </section>
 
-        <!-- PAGE 8: TRIMMING PRODUCTION DETAILS (STRICTLY TRIMMING ONLY) -->
+        <!-- PAGE 8: TRIMMING PRODUCTION DETAILS -->
         <section id="tab-trimmingDetails" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -1996,7 +1996,7 @@
       document.getElementById("adminLinkingSMV").value = found.linkingSmv || "";
       document.getElementById("adminTrimmingSMV").value = found.trimmingSmv || "";
       document.getElementById("admin2ndLinkingSMV").value = found.secondLinkingSmv || "";
-      document.getElementById("admin2ndTrimmingSMV").value = found.secondTrimmingSMV || "";
+      document.getElementById("admin2ndTrimmingSMV").value = found.secondTrimmingSmv || "";
     }
 
     async function deleteStyle(buyer, style) {
@@ -2093,8 +2093,6 @@
       `).join("");
     }
 
-    // Linking Line Performance (strictly Linking only) + Separate Note for 2nd Linking
-    // Trimming Line Performance (strictly Trimming only) + Separate Note for 2nd Trimming
     function renderOperationPerf(targetOp) {
       const isLink = targetOp === "Linking";
       const fromD = document.getElementById(isLink ? "linkFrom" : "trimFrom").value;
@@ -2115,7 +2113,6 @@
         if (fromD && e.date && e.date < fromD) return;
         if (toD && e.date && e.date > toD) return;
 
-        // Separate Note items (2nd Linking / 2nd Trimming never merged with main table)
         if (op === secondOpName) {
           const pcs = Number(e.totalProduction) || 0;
           secondTotalPcs += pcs;
@@ -2185,7 +2182,6 @@
         `;
       }
 
-      // Render Separate 2nd Linking / 2nd Trimming Note Table
       const labelOp = isLink ? "2nd Linking" : "2nd Trimming";
       noteBadge.textContent = `Total ${labelOp}: ${secondTotalPcs.toLocaleString()} Pcs`;
       if (!secondRows.length) {
