@@ -18,7 +18,7 @@
         radial-gradient(circle at 82% 84%, rgba(6, 182, 212, 0.22) 0%, transparent 42%),
         radial-gradient(circle at 18% 86%, rgba(52, 211, 153, 0.18) 0%, transparent 40%),
         linear-gradient(135deg, #ecfdf5 0%, #fefce8 42%, #ecfeff 75%, #f0fdf4 100%);
-      --card-glass: rgba(255, 255, 255, 0.94);
+      --card-glass: rgba(255, 255, 255, 0.96);
       --text-main: #0f172a;
       --text-sub: #475569;
       --border-soft: rgba(167, 243, 208, 0.85);
@@ -113,6 +113,7 @@
       100% { transform: rotate(-28deg) scaleY(0.75); }
     }
 
+    /* Mobile-safe Card Frame (prevents right-edge clipping) */
     .d03-card {
       position: relative;
       background: var(--card-glass);
@@ -120,26 +121,12 @@
       border-radius: 20px;
       padding: 18px;
       box-shadow: var(--shadow-soft);
-      border: 1.5px solid transparent;
-      background-clip: padding-box;
+      border: 1.5px solid #6ee7b7;
       margin-bottom: 14px;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .d03-card::before {
-      content: "";
-      position: absolute;
-      inset: -1.5px;
-      border-radius: 21px;
-      padding: 1.5px;
-      background: var(--design03-border);
-      background-size: 220% 220%;
-      animation: flowGradient 7s ease infinite;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
     }
 
     .login-shell {
@@ -157,59 +144,101 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       text-align: center;
-      padding: 32px 24px;
-      border-radius: 28px;
+      padding: 28px 22px;
+      border-radius: 26px;
     }
 
     .login-emblem {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 14px;
-      border-radius: 22px;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
       background: linear-gradient(135deg, #059669 0%, #eab308 55%, #06b6d4 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
       box-shadow: 0 12px 26px rgba(5, 150, 105, 0.28);
       animation: floatBob 3s ease-in-out infinite;
     }
 
     .login-brand {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: -0.3px;
     }
 
     .login-tagline {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-sub);
       margin-top: 4px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #ecfdf5;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      color: #047857;
+      padding: 8px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--grad-emerald);
+      color: #ffffff;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #a7f3d0;
+      background: rgba(240, 253, 244, 0.9);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
     }
 
     .login-pin-field {
       width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
+      padding: 13px 16px;
+      border-radius: 14px;
       border: 2px solid #a7f3d0;
       background: rgba(240, 253, 244, 0.9);
       color: var(--text-main);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 8px;
+      letter-spacing: 7px;
       text-align: center;
       outline: none;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       transition: all 0.2s ease;
     }
 
-    .login-pin-field:focus {
+    .login-input:focus, .login-pin-field:focus {
       border-color: #059669;
       background: #ffffff;
       box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
@@ -217,12 +246,12 @@
 
     .login-submit-btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #059669 0%, #0d9488 50%, #06b6d4 100%);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 22px rgba(6, 182, 212, 0.28);
@@ -237,10 +266,11 @@
       width: 100%;
     }
 
+    /* Left-Aligned Sidebar */
     .sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(18px);
       border-right: 1px solid var(--border-soft);
       padding: 16px 12px;
@@ -252,6 +282,7 @@
       height: 100dvh;
       overflow-y: auto;
       z-index: 130;
+      text-align: left;
     }
 
     .sidebar-brand {
@@ -260,7 +291,7 @@
       border-radius: 16px;
       padding: 12px;
       margin-bottom: 14px;
-      text-align: center;
+      text-align: left;
     }
 
     .brand-name {
@@ -269,12 +300,13 @@
       color: var(--text-main);
       line-height: 1.3;
       word-break: break-word;
+      text-align: left;
     }
 
     .brand-meta {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 6px;
       margin-top: 6px;
       font-size: 11px;
@@ -291,6 +323,16 @@
       font-size: 10px;
     }
 
+    .online-pill {
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #67e8f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 10px;
+    }
+
     .sidebar-label {
       font-size: 10.5px;
       font-weight: 800;
@@ -298,7 +340,7 @@
       letter-spacing: 0.7px;
       color: #047857;
       padding: 0 8px 6px;
-      text-align: center;
+      text-align: left;
     }
 
     .nav-stack {
@@ -310,11 +352,11 @@
 
     .nav-btn {
       width: 100%;
-      text-align: center;
+      text-align: left !important;
       border: 1px solid transparent;
       background: rgba(240, 253, 250, 0.85);
       color: #1e293b;
-      padding: 9px 11px;
+      padding: 9px 12px;
       border-radius: 12px;
       font-size: 12px;
       font-weight: 700;
@@ -322,7 +364,7 @@
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 8px;
     }
 
@@ -473,6 +515,7 @@
       flex: 1;
       min-width: 0;
       width: 100%;
+      max-width: 100%;
       padding: 18px 22px 50px;
       text-align: center;
     }
@@ -480,6 +523,7 @@
     .tab-page {
       animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
       width: 100%;
+      min-width: 0;
     }
 
     .page-top {
@@ -539,6 +583,7 @@
       overflow: hidden;
       transition: transform 0.2s ease;
       text-align: center;
+      min-width: 0;
     }
 
     .glossy-kpi:hover { transform: translateY(-2px); }
@@ -559,6 +604,11 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .split-grid { display: grid; grid-template-columns: 1.15fr 1.35fr; gap: 16px; align-items: start; }
+
+    .grid-6 > *, .grid-5 > *, .grid-4 > *, .grid-3 > *, .grid-2 > *, .split-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
 
     .sec-ribbon {
       display: inline-flex;
@@ -595,6 +645,7 @@
       flex-direction: column;
       align-items: center;
       gap: 5px;
+      min-width: 0;
     }
 
     .pill-lbl {
@@ -616,12 +667,14 @@
     .input-box input,
     .input-box select {
       width: 100%;
-      padding: 10px 12px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 10px 10px;
       border-radius: 12px;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
       color: var(--text-main);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       outline: none;
       text-align: center;
@@ -756,11 +809,125 @@
     }
 
     .btn-del:hover { transform: scale(1.05); }
-    .btn-del:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Chat UI Styles */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .chat-users-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .chat-user-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      margin-bottom: 7px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .chat-user-item.active {
+      background: #d1fae5;
+      border-color: #059669;
+    }
+
+    .status-dot-on {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .status-dot-off {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      display: inline-block;
+    }
+
+    .chat-box-panel {
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      height: 410px;
+    }
+
+    .chat-messages-area {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chat-bubble {
+      max-width: 78%;
+      padding: 8px 12px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .chat-bubble.mine {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+    }
+
+    .chat-bubble.other {
+      align-self: flex-start;
+      background: #ecfeff;
+      border: 1px solid #67e8f9;
+      color: #0f172a;
+    }
+
+    .chat-meta {
+      font-size: 10px;
+      opacity: 0.82;
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .chat-send-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-send-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+    }
 
     .folder-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -827,6 +994,7 @@
 
     .table-scroll {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       border-radius: 14px;
@@ -934,14 +1102,15 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 1200px) {
-      .split-grid { grid-template-columns: 1fr; }
+      .split-grid, .chat-layout { grid-template-columns: 1fr; }
       .grid-6, .grid-5, .kpi-5-strip { grid-template-columns: repeat(3, 1fr); }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
 
+    /* Mobile Fix: No right-edge clipping on SMV & All Cards */
     @media (max-width: 820px) {
-      .workspace-layout { flex-direction: column; }
-      .mobile-bar { display: flex; }
+      .workspace-layout { flex-direction: column; width: 100%; max-width: 100vw; }
+      .mobile-bar { display: flex; width: 100%; }
       .mobile-bottom-nav { display: grid; }
       .sidebar {
         position: fixed;
@@ -956,32 +1125,36 @@
       .sidebar-backdrop.open { display: block; }
       .main-area {
         padding: 12px 10px 84px;
+        width: 100%;
+        max-width: 100vw;
       }
       .d03-card {
-        padding: 13px;
-        border-radius: 18px;
+        padding: 12px;
+        border-radius: 16px;
         margin-bottom: 11px;
+        width: 100%;
+        max-width: 100%;
       }
       .page-top { margin-bottom: 10px; justify-content: center; }
       .page-title { font-size: 17.5px; }
       .page-sub { font-size: 11.5px; }
       .kpi-3-strip {
         grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        gap: 7px;
         margin-bottom: 11px;
       }
-      .glossy-kpi { padding: 10px 11px; border-radius: 14px; }
-      .gk-lbl { font-size: 10.5px; }
-      .gk-val { font-size: 17px; }
+      .glossy-kpi { padding: 10px 8px; border-radius: 14px; }
+      .gk-lbl { font-size: 10px; }
+      .gk-val { font-size: 16.5px; }
       .gk-sub { display: none; }
       .grid-6, .grid-5, .grid-4, .grid-3, .kpi-5-strip {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
-      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .input-box input, .input-box select {
-        padding: 8px 9px;
-        font-size: 13px;
+        padding: 8px 8px;
+        font-size: 12.5px;
       }
       .btn-primary-grad, .btn-mint-grad, .btn-ghost, .btn-excel {
         width: 100%;
@@ -994,7 +1167,7 @@
 </head>
 <body>
 
-  <!-- LOGIN SCREEN WITH 3 FLYING BIRDS -->
+  <!-- LOGIN & SIGNUP SCREEN (NAME + PIN SIGNUP -> WEB APP PIN LOGIN) -->
   <div class="login-shell" id="loginPage">
     <div class="birds-sky" id="birdsSky">
       <div class="bird-wrap bird-1">
@@ -1026,19 +1199,62 @@
     <div class="d03-card login-card">
       <div class="login-emblem">JL</div>
       <div class="login-brand">JL_Line_Wise_Production_Tracker</div>
-      <div class="login-tagline">Enter your password PIN to continue</div>
+      <div class="login-tagline" id="loginSubLabel">Sign up with Name & PIN, then login with Web App PIN</div>
 
-      <input
-        type="password"
-        class="login-pin-field"
-        id="loginPinInput"
-        maxlength="12"
-        autocomplete="off"
-        placeholder="••••"
-        onkeydown="if(event.key==='Enter')handleLogin()"
-      />
+      <div class="auth-mode-tabs">
+        <button class="auth-tab-btn active" id="tabSignupBtn" onclick="setAuthMode('signup')">Sign Up (Name + PIN)</button>
+        <button class="auth-tab-btn" id="tabLoginBtn" onclick="setAuthMode('login')">Web App PIN Login</button>
+      </div>
 
-      <button class="login-submit-btn" onclick="handleLogin()">Enter Workspace</button>
+      <!-- SIGN UP VIEW: Name + PIN -> Then Web App PIN -->
+      <div id="signupStepBox">
+        <input
+          type="text"
+          class="login-input"
+          id="signupNameInput"
+          placeholder="Your Name (e.g. Parvej)"
+          onkeydown="if(event.key==='Enter')handleSignupThenLogin()"
+        />
+        <input
+          type="password"
+          class="login-pin-field"
+          id="signupUserPinInput"
+          maxlength="12"
+          autocomplete="off"
+          placeholder="Create Personal PIN"
+          onkeydown="if(event.key==='Enter')handleSignupThenLogin()"
+        />
+        <input
+          type="password"
+          class="login-pin-field"
+          id="signupAppPinInput"
+          maxlength="12"
+          autocomplete="off"
+          placeholder="Web App PIN (Entry / Admin)"
+          onkeydown="if(event.key==='Enter')handleSignupThenLogin()"
+        />
+        <button class="login-submit-btn" onclick="handleSignupThenLogin()">Sign Up & Enter Workspace</button>
+      </div>
+
+      <!-- DIRECT WEB APP PIN LOGIN VIEW -->
+      <div id="directLoginBox" class="hidden">
+        <input
+          type="text"
+          class="login-input"
+          id="loginDisplayNameInput"
+          placeholder="Your Name (Optional)"
+        />
+        <input
+          type="password"
+          class="login-pin-field"
+          id="loginPinInput"
+          maxlength="12"
+          autocomplete="off"
+          placeholder="Web App PIN"
+          onkeydown="if(event.key==='Enter')handleLogin()"
+        />
+        <button class="login-submit-btn" onclick="handleLogin()">Enter Workspace</button>
+      </div>
     </div>
   </div>
 
@@ -1046,20 +1262,21 @@
   <div id="appShell" class="hidden">
     <div class="mobile-bar">
       <button class="menu-toggle-btn" onclick="toggleMobileSidebar(true)">☰ Pages</button>
-      <strong style="font-size:12.5px;color:#0f172a;">JL_Line_Wise_Production_Tracker</strong>
+      <strong style="font-size:12px;color:#0f172a;">JL_Line_Wise_Production_Tracker</strong>
       <button class="logout-btn" style="width:auto;padding:5px 10px;font-size:11px;" onclick="logoutSession()">Logout</button>
     </div>
 
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
 
     <div class="workspace-layout">
+      <!-- LEFT-ALIGNED SIDEBAR WITH ONLINE COUNT & CHAT MENU -->
       <aside class="sidebar" id="leftSidebar">
         <div>
           <div class="sidebar-brand">
             <div class="brand-name">JL_Line_Wise_Production_Tracker</div>
             <div class="brand-meta">
-              <span class="pill-grad-tag">Quantum Sync v4.0</span>
-              <span>Lines 01–16</span>
+              <span class="pill-grad-tag" id="activeUserTag">Quantum Sync v4.0</span>
+              <span class="online-pill" id="onlineCountBadge">Online: 1</span>
             </div>
           </div>
 
@@ -1075,6 +1292,7 @@
             <button class="nav-btn" data-tab="overallKpi" onclick="switchTab('overallKpi')">8. Overall KPI Report</button>
             <button class="nav-btn" data-tab="linkingDetails" onclick="switchTab('linkingDetails')">9. Linking Production Details</button>
             <button class="nav-btn" data-tab="trimmingDetails" onclick="switchTab('trimmingDetails')">10. Trimming Production Details</button>
+            <button class="nav-btn" data-tab="chat" onclick="switchTab('chat')">11. Chat (<span id="menuOnlineNum">1</span> Online)</button>
           </nav>
         </div>
 
@@ -1101,7 +1319,7 @@
             </div>
             <div class="chip-row">
               <span class="chip-mint" id="smvSpeedBadge">SMV Sync: &lt; 1s</span>
-              <span class="chip-yellow">Quantum Sync Live</span>
+              <span class="chip-cyan" id="topOnlineChip">Online: 1</span>
             </div>
           </div>
 
@@ -1571,7 +1789,7 @@
           </div>
         </section>
 
-        <!-- PAGE 7: ADMIN SMV & BUYER FOLDERS -->
+        <!-- PAGE 7: ADMIN SMV & BUYER FOLDERS (MOBILE FRIENDLY) -->
         <section id="tab-admin" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -1622,15 +1840,15 @@
             <div class="d03-card">
               <div class="sec-head-flex">
                 <span class="sec-ribbon ribbon-turquoise">Buyer Folders & Directory</span>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                  <input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search style or buyer..." style="padding:7px 11px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:12.5px;max-width:210px;" />
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;width:100%;">
+                  <input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search style or buyer..." style="padding:8px 11px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:12.5px;width:100%;max-width:240px;text-align:center;" />
                   <button class="btn-excel" onclick="downloadExcel('adminStyleBody', 'JL_SMV_Database')">Download Excel</button>
                 </div>
               </div>
 
               <div class="folder-grid" id="adminFoldersGrid"></div>
 
-              <div class="sec-head-flex" style="margin-bottom:10px;">
+              <div class="sec-head-flex" style="margin-bottom:10px;justify-content:center;">
                 <strong id="adminFolderHeading" style="font-size:14px;color:#0f172a;">All Buyer Styles</strong>
               </div>
 
@@ -1843,6 +2061,46 @@
           </div>
         </section>
 
+        <!-- PAGE 11: TEAM CHAT & ONLINE USERS -->
+        <section id="tab-chat" class="tab-page hidden">
+          <div class="page-top">
+            <div>
+              <h1 class="page-title">Team Chat</h1>
+              <p class="page-sub">Chat with online teammates and coordinate floor entries</p>
+            </div>
+            <div class="chip-row">
+              <span class="chip-cyan" id="chatOnlineBadge">Online Users: 1</span>
+              <span class="chip-mint" id="chatTargetBadge">Chatting with: Everyone (ALL)</span>
+            </div>
+          </div>
+
+          <div class="d03-card">
+            <div class="chat-layout">
+              <div class="chat-users-panel">
+                <strong style="display:block;font-size:13px;color:#064e3b;margin-bottom:8px;">Users & Online Status</strong>
+                <div class="chat-user-item active" data-target="ALL" onclick="selectChatTarget('ALL')">
+                  <span>Everyone (Group)</span>
+                  <span class="status-dot-on"></span>
+                </div>
+                <div id="chatUsersList"></div>
+              </div>
+
+              <div class="chat-box-panel">
+                <div class="chat-messages-area" id="chatMessagesArea"></div>
+                <div class="chat-send-row">
+                  <input
+                    type="text"
+                    id="chatMsgInput"
+                    placeholder="Write a message..."
+                    onkeydown="if(event.key==='Enter')sendChatMessage()"
+                  />
+                  <button class="btn-primary-grad" style="padding:10px 18px;" onclick="sendChatMessage()">Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
 
@@ -1856,11 +2114,11 @@
       <button class="m-nav-item" data-mtab="styleSummary" onclick="switchTab('styleSummary')">
         <span>Style WIP</span>
       </button>
+      <button class="m-nav-item" data-mtab="chat" onclick="switchTab('chat')">
+        <span>Chat (<span class="m-online-num">1</span>)</span>
+      </button>
       <button class="m-nav-item" data-mtab="linkingPerf" onclick="switchTab('linkingPerf')">
         <span>Linking</span>
-      </button>
-      <button class="m-nav-item" data-mtab="trimmingPerf" onclick="switchTab('trimmingPerf')">
-        <span>Trimming</span>
       </button>
     </nav>
   </div>
@@ -1873,8 +2131,10 @@
     const _operatorPin = ["1", "2", "3", "4"].join("");
     const _adminPin    = ["2", "0", "2", "6"].join("");
 
-    const OPERATOR_ALLOWED_TABS = ["entry", "rawLog", "smvView", "linkingPerf", "trimmingPerf", "styleSummary"];
+    const OPERATOR_ALLOWED_TABS = ["entry", "rawLog", "smvView", "linkingPerf", "trimmingPerf", "styleSummary", "chat"];
     let accessLevel = null;
+    let currentUserName = "";
+    let chatTargetUser = "ALL";
 
     const LINES_01_TO_16 = [
       "Line-01", "Line-02", "Line-03", "Line-04",
@@ -1886,6 +2146,9 @@
     let state = {
       styles: [],
       entries: [],
+      users: [],
+      onlineCount: 1,
+      messages: [],
       selectedFolder: "ALL"
     };
 
@@ -1895,29 +2158,198 @@
       return new Date(now.getTime() - offset).toISOString().slice(0, 10);
     }
 
-    function toggleMobileSidebar(open) {
-      document.getElementById("leftSidebar").classList.toggle("open", open);
-      document.getElementById("sidebarBackdrop").classList.toggle("open", open);
+    function setAuthMode(mode) {
+      const isSignup = mode === "signup";
+      document.getElementById("tabSignupBtn").classList.toggle("active", isSignup);
+      document.getElementById("tabLoginBtn").classList.toggle("active", !isSignup);
+      document.getElementById("signupStepBox").classList.toggle("hidden", !isSignup);
+      document.getElementById("directLoginBox").classList.toggle("hidden", isSignup);
+      document.getElementById("loginSubLabel").textContent = isSignup
+        ? "Sign up with Name & PIN, then enter with Web App PIN"
+        : "Enter your Web App PIN to continue";
     }
 
-    function handleLogin() {
-      const pin = document.getElementById("loginPinInput").value.trim();
+    function verifyAndEnter(nameVal, appPinVal) {
+      const cleanName = String(nameVal || "").trim() || "Floor User";
+      const pin = String(appPinVal || "").trim();
+
       if (pin === _adminPin) {
         accessLevel = "admin";
       } else if (pin === _operatorPin) {
         accessLevel = "operator";
       } else {
-        showToast("Invalid Password PIN");
-        document.getElementById("loginPinInput").value = "";
-        return;
+        showToast("Invalid Web App PIN");
+        return false;
       }
 
-      document.getElementById("loginPinInput").value = "";
+      currentUserName = cleanName;
+      document.getElementById("activeUserTag").textContent = `${currentUserName} • v4.0`;
       document.getElementById("loginPage").classList.add("hidden");
       document.getElementById("appShell").classList.remove("hidden");
       applyRoleVisibility();
       activateTabDirectly("entry");
-      showToast(accessLevel === "admin" ? "Admin Access Granted" : "Floor & Performance Access");
+      sendHeartbeat();
+      showToast(`Welcome ${currentUserName}`);
+      return true;
+    }
+
+    async function handleSignupThenLogin() {
+      const nameVal = document.getElementById("signupNameInput").value.trim();
+      const personalPin = document.getElementById("signupUserPinInput").value.trim();
+      const appPin = document.getElementById("signupAppPinInput").value.trim();
+
+      if (!nameVal || !personalPin) {
+        showToast("Enter your Name and Personal PIN to Sign Up");
+        return;
+      }
+
+      if (!verifyAndEnter(nameVal, appPin)) {
+        document.getElementById("signupAppPinInput").value = "";
+        return;
+      }
+
+      document.getElementById("signupNameInput").value = "";
+      document.getElementById("signupUserPinInput").value = "";
+      document.getElementById("signupAppPinInput").value = "";
+
+      try {
+        const res = await callAppsScript({
+          action: "signupUser",
+          name: nameVal,
+          userPin: personalPin
+        });
+        if (res && res.status === "success") {
+          applyChatPayload(res);
+          saveCache();
+        }
+      } catch (e) {}
+    }
+
+    function handleLogin() {
+      const nameVal = document.getElementById("loginDisplayNameInput").value.trim();
+      const pin = document.getElementById("loginPinInput").value.trim();
+      if (!verifyAndEnter(nameVal, pin)) {
+        document.getElementById("loginPinInput").value = "";
+        return;
+      }
+      document.getElementById("loginDisplayNameInput").value = "";
+      document.getElementById("loginPinInput").value = "";
+    }
+
+    async function sendHeartbeat() {
+      if (!currentUserName) return;
+      try {
+        const res = await callAppsScript({ action: "heartbeat", name: currentUserName });
+        if (res && res.status === "success") {
+          applyChatPayload(res);
+        }
+      } catch (e) {}
+    }
+
+    function applyChatPayload(data) {
+      state.users = data.users || [];
+      state.onlineCount = Math.max(1, Number(data.onlineCount) || 1);
+      state.messages = data.messages || [];
+
+      document.getElementById("onlineCountBadge").textContent = `Online: ${state.onlineCount}`;
+      document.getElementById("menuOnlineNum").textContent = state.onlineCount;
+      document.getElementById("topOnlineChip").textContent = `Online: ${state.onlineCount}`;
+      document.getElementById("chatOnlineBadge").textContent = `Online Users: ${state.onlineCount}`;
+      document.querySelectorAll(".m-online-num").forEach(el => {
+        el.textContent = state.onlineCount;
+      });
+
+      renderChatView();
+    }
+
+    function selectChatTarget(target) {
+      chatTargetUser = target || "ALL";
+      document.getElementById("chatTargetBadge").textContent =
+        chatTargetUser === "ALL" ? "Chatting with: Everyone (ALL)" : `Chatting with: ${chatTargetUser}`;
+      renderChatView();
+    }
+
+    function renderChatView() {
+      const usersWrap = document.getElementById("chatUsersList");
+      const msgArea = document.getElementById("chatMessagesArea");
+      if (!usersWrap || !msgArea) return;
+
+      document.querySelectorAll(".chat-user-item[data-target='ALL']").forEach(el => {
+        el.classList.toggle("active", chatTargetUser === "ALL");
+      });
+
+      const otherUsers = state.users.filter(u => u.name && u.name.toLowerCase() !== currentUserName.toLowerCase());
+      usersWrap.innerHTML = otherUsers.map(u => {
+        const activeCls = chatTargetUser.toLowerCase() === u.name.toLowerCase() ? "active" : "";
+        const dotCls = u.online ? "status-dot-on" : "status-dot-off";
+        return `
+          <div class="chat-user-item ${activeCls}" onclick="selectChatTarget('${escJs(u.name)}')">
+            <span>${escHtml(u.name)} <small style="color:#64748b;">(${u.online ? "Online" : "Offline"})</small></span>
+            <span class="${dotCls}"></span>
+          </div>
+        `;
+      }).join("") || `<div style="font-size:11.5px;color:#64748b;padding:6px;">No other users signed up yet</div>`;
+
+      const visibleMsgs = state.messages.filter(m => {
+        if (chatTargetUser === "ALL") return true;
+        const me = currentUserName.toLowerCase();
+        const them = chatTargetUser.toLowerCase();
+        const s = String(m.sender || "").toLowerCase();
+        const r = String(m.receiver || "").toLowerCase();
+        return (s === me && r === them) || (s === them && (r === me || r === "all"));
+      });
+
+      if (!visibleMsgs.length) {
+        msgArea.innerHTML = `<div style="text-align:center;color:#64748b;font-size:12px;margin:auto;">No messages yet. Say hello!</div>`;
+        return;
+      }
+
+      msgArea.innerHTML = visibleMsgs.map(m => {
+        const isMine = String(m.sender || "").toLowerCase() === currentUserName.toLowerCase();
+        const toLbl = m.receiver && m.receiver !== "ALL" ? ` → ${m.receiver}` : "";
+        return `
+          <div class="chat-bubble ${isMine ? "mine" : "other"}">
+            <div class="chat-meta">${escHtml(m.sender)}${escHtml(toLbl)}</div>
+            <div>${escHtml(m.text)}</div>
+          </div>
+        `;
+      }).join("");
+      msgArea.scrollTop = msgArea.scrollHeight;
+    }
+
+    async function sendChatMessage() {
+      const inp = document.getElementById("chatMsgInput");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      const sender = currentUserName || "User";
+      inp.value = "";
+
+      state.messages.push({
+        sender: sender,
+        receiver: chatTargetUser,
+        text: text,
+        time: new Date().toISOString()
+      });
+      renderChatView();
+
+      try {
+        const res = await callAppsScript({
+          action: "sendChat",
+          sender: sender,
+          receiver: chatTargetUser,
+          message: text
+        });
+        if (res && res.status === "success") {
+          applyChatPayload(res);
+          saveCache();
+        }
+      } catch (e) {}
+    }
+
+    function toggleMobileSidebar(open) {
+      document.getElementById("leftSidebar").classList.toggle("open", open);
+      document.getElementById("sidebarBackdrop").classList.toggle("open", open);
     }
 
     function applyRoleVisibility() {
@@ -1933,6 +2365,7 @@
 
     function logoutSession() {
       accessLevel = null;
+      currentUserName = "";
       toggleMobileSidebar(false);
       resetEntryForm(true);
       clearAdminForm();
@@ -1965,6 +2398,7 @@
       if (tab === "styleSummary") renderStyleSummary();
       if (tab === "linkingDetails") renderOperationDetails("Linking");
       if (tab === "trimmingDetails") renderOperationDetails("Trimming");
+      if (tab === "chat") renderChatView();
     }
 
     function switchTab(tab) {
@@ -2032,22 +2466,29 @@
 
     function loadCache() {
       try {
-        const raw = localStorage.getItem("jl_tracker_d03_fixed_v3");
+        const raw = localStorage.getItem("jl_tracker_d03_chat_v4");
         if (raw) {
           const parsed = JSON.parse(raw);
           state.styles = parsed.styles || [];
           state.entries = parsed.entries || [];
+          state.users = parsed.users || [];
+          state.onlineCount = parsed.onlineCount || 1;
+          state.messages = parsed.messages || [];
           syncDropdowns();
           renderAllReports();
+          applyChatPayload(state);
         }
       } catch (e) {}
     }
 
     function saveCache() {
       try {
-        localStorage.setItem("jl_tracker_d03_fixed_v3", JSON.stringify({
+        localStorage.setItem("jl_tracker_d03_chat_v4", JSON.stringify({
           styles: state.styles,
-          entries: state.entries
+          entries: state.entries,
+          users: state.users,
+          onlineCount: state.onlineCount,
+          messages: state.messages
         }));
       } catch (e) {}
     }
@@ -2063,6 +2504,7 @@
       renderStyleSummary();
       renderOperationDetails("Linking");
       renderOperationDetails("Trimming");
+      renderChatView();
     }
 
     function syncColorDatalist() {
@@ -2090,6 +2532,7 @@
         if (data && data.status === "success") {
           state.styles = data.styles || [];
           state.entries = data.entries || [];
+          applyChatPayload(data);
           saveCache();
           syncDropdowns();
           renderAllReports();
@@ -2271,6 +2714,7 @@
         if (res && res.status === "success") {
           state.styles = res.styles || state.styles;
           state.entries = res.entries || state.entries;
+          applyChatPayload(res);
           saveCache();
           renderAllReports();
           showToast("Saved to Google Sheet!");
@@ -2310,6 +2754,7 @@
         if (res && res.status === "success") {
           state.styles = res.styles || state.styles;
           state.entries = res.entries || state.entries;
+          applyChatPayload(res);
           saveCache();
           renderAllReports();
           showToast("Deleted from Google Sheet!");
@@ -3042,7 +3487,10 @@
     document.getElementById("rawDate").value = todayStr;
     loadCache();
     fetchSheetData(false);
-    setInterval(() => fetchSheetData(false), 6000);
+    setInterval(() => {
+      fetchSheetData(false);
+      if (currentUserName) sendHeartbeat();
+    }, 6000);
   </script>
 </body>
 </html>
