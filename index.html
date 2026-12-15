@@ -27,6 +27,7 @@
       --grad-turquoise: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
       --grad-teal: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
       --grad-amber: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+      --grad-indigo: linear-gradient(135deg, #3730a3 0%, #6366f1 100%);
       --shadow-soft: 0 12px 30px rgba(5, 150, 105, 0.09);
       --sidebar-w: 256px;
     }
@@ -119,6 +120,23 @@
       max-width: 100%;
       min-width: 0;
       animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .floor-divider-banner {
+      background: linear-gradient(90deg, #065f46 0%, #0d9488 50%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 11px 16px;
+      margin: 18px 0 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.18);
+      text-align: center;
+    }
+
+    .floor-divider-2nd {
+      background: linear-gradient(90deg, #3730a3 0%, #0891b2 50%, #059669 100%);
     }
 
     .login-shell {
@@ -592,6 +610,7 @@
     .ribbon-turquoise { background: var(--grad-turquoise); }
     .ribbon-teal      { background: var(--grad-teal); }
     .ribbon-amber     { background: var(--grad-amber); }
+    .ribbon-indigo    { background: var(--grad-indigo); }
 
     .sec-head-flex {
       display: flex;
@@ -1138,7 +1157,7 @@
     tbody tr:nth-child(even) td { background: #f8fafc; }
     tbody tr:hover td { background: #ecfdf5; }
 
-    /* Light Deep Green Color for Style Total Row */
+    /* Light Deep Green Color for Style Total / Subtotal Row */
     tr.sub-row td {
       background: linear-gradient(90deg, #15803d 0%, #16a34a 100%) !important;
       font-weight: 800;
@@ -1166,6 +1185,26 @@
     .op-link { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
     .op-trim { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
     .op-2nd  { background: #cffafe; color: #155e75; border: 1px solid #67e8f9; }
+
+    .floor-badge-3 {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .floor-badge-2 {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #a5b4fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
 
     .wip-neg-cell {
       background: #fee2e2 !important;
@@ -1406,12 +1445,12 @@
 
       <main class="main-area">
 
-        <!-- PAGE 1: FLOOR PRODUCTION ENTRY -->
+        <!-- PAGE 1: FLOOR PRODUCTION ENTRY (LINES 01-16: 3RD FLOOR | LINES 17-33: 2ND FLOOR) -->
         <section id="tab-entry" class="tab-page">
           <div class="page-top">
             <div>
               <h1 class="page-title">Floor Production Entry</h1>
-              <p class="page-sub">Lines 01–16 Active • Shows only selected Style's Colors</p>
+              <p class="page-sub">Lines 01–16 (3rd Floor) • Lines 17–33 (2nd Floor)</p>
             </div>
             <div class="chip-row">
               <span class="chip-mint" id="smvSpeedBadge">SMV Sync: &lt; 1s</span>
@@ -1438,7 +1477,7 @@
           </div>
 
           <div class="d03-card">
-            <div class="sec-ribbon ribbon-emerald">1. Date, Operation, Line, Buyer, Style & Color</div>
+            <div class="sec-ribbon ribbon-emerald">1. Date, Operation, Line (3rd & 2nd Floor), Buyer, Style & Color</div>
             <div class="grid-6">
               <div class="input-box">
                 <span class="pill-lbl lbl-emerald">Date</span>
@@ -1454,7 +1493,7 @@
                 </select>
               </div>
               <div class="input-box">
-                <span class="pill-lbl lbl-indigo">Line (01–16)</span>
+                <span class="pill-lbl lbl-indigo">Line (01–33)</span>
                 <select id="entryLine"></select>
               </div>
               <div class="input-box">
@@ -1530,7 +1569,7 @@
           <div class="page-top">
             <div>
               <h1 class="page-title">Daily Raw Entry Log</h1>
-              <p class="page-sub">Row-by-row floor entries • Delete any wrong entry from App & Google Sheet</p>
+              <p class="page-sub">Row-by-row floor entries • Filter by Floor (3rd / 2nd) or Line (01–33)</p>
             </div>
             <div class="chip-row">
               <span class="chip-cyan" id="rawCountBadge">0 Rows</span>
@@ -1539,10 +1578,18 @@
           </div>
 
           <div class="d03-card">
-            <div class="grid-5">
+            <div class="grid-6">
               <div class="input-box">
                 <span class="pill-lbl lbl-emerald">Date (Default: Today)</span>
                 <input type="date" id="rawDate" onchange="renderRawLog()" />
+              </div>
+              <div class="input-box">
+                <span class="pill-lbl lbl-teal">Filter Floor</span>
+                <select id="rawFloor" onchange="renderRawLog()">
+                  <option value="ALL">All Floors</option>
+                  <option value="3RD">3rd Floor (01–16)</option>
+                  <option value="2ND">2nd Floor (17–33)</option>
+                </select>
               </div>
               <div class="input-box">
                 <span class="pill-lbl lbl-indigo">Filter Line</span>
@@ -1560,10 +1607,10 @@
               </div>
               <div class="input-box">
                 <span class="pill-lbl lbl-yellow">Search Buyer / Style / Color</span>
-                <input type="text" id="rawSearch" oninput="renderRawLog()" placeholder="Search buyer, style or color..." />
+                <input type="text" id="rawSearch" oninput="renderRawLog()" placeholder="Search..." />
               </div>
               <div class="input-box" style="justify-content:end;">
-                <button class="btn-ghost" onclick="resetRawLogFilter()">Show All / Reset</button>
+                <button class="btn-ghost" onclick="resetRawLogFilter()">Reset</button>
               </div>
             </div>
           </div>
@@ -1579,6 +1626,7 @@
                   <tr>
                     <th>#</th>
                     <th>Date</th>
+                    <th>Floor</th>
                     <th>Operation</th>
                     <th>Line</th>
                     <th>Buyer</th>
@@ -1659,16 +1707,15 @@
           </div>
         </section>
 
-        <!-- PAGE 4: LINKING LINE PERFORMANCE -->
+        <!-- PAGE 4: LINKING LINE PERFORMANCE (SEPARATE 3RD FLOOR 01-16 & 2ND FLOOR 17-33) -->
         <section id="tab-linkingPerf" class="tab-page hidden">
           <div class="page-top">
             <div>
-              <h1 class="page-title">Linking Line Performance (Lines 01–16)</h1>
-              <p class="page-sub">Linking Production, Manpower, SAH & W.H (including 2nd Linking SAH & W.H)</p>
+              <h1 class="page-title">Linking Line Performance (Floor Wise)</h1>
+              <p class="page-sub">Separate Summaries for 3rd Floor (Lines 01–16) & 2nd Floor (Lines 17–33)</p>
             </div>
             <div class="chip-row">
               <span class="chip-mint">2nd Linking SAH & W.H Included</span>
-              <button class="btn-excel" onclick="downloadExcel('linkingPerfBody', 'JL_Linking_Line_Performance')">Download Excel</button>
             </div>
           </div>
 
@@ -1688,38 +1735,41 @@
             </div>
           </div>
 
+          <!-- 3RD FLOOR LINKING (LINES 01–16) -->
+          <div class="floor-divider-banner">Linking 3rd Floor Summary (Lines 01 – 16)</div>
+
           <div class="kpi-5-strip">
             <div class="glossy-kpi gk-emerald">
-              <div class="gk-lbl">Linking Production</div>
-              <div class="gk-val" id="linkTotalProd">0</div>
-              <div class="gk-sub">Total Linking Pcs</div>
+              <div class="gk-lbl">3rd Floor Linking Prod</div>
+              <div class="gk-val" id="link3TotalProd">0</div>
+              <div class="gk-sub">Lines 01–16</div>
             </div>
             <div class="glossy-kpi gk-yellow">
-              <div class="gk-lbl">Total Manpower</div>
-              <div class="gk-val" id="linkTotalMP">0</div>
-              <div class="gk-sub">Date-wise Summed MP</div>
+              <div class="gk-lbl">3rd Floor Manpower</div>
+              <div class="gk-val" id="link3TotalMP">0</div>
+              <div class="gk-sub">Summed MP</div>
             </div>
             <div class="glossy-kpi gk-turquoise">
-              <div class="gk-lbl">Total SAH</div>
-              <div class="gk-val" id="linkTotalSAH">0.00</div>
-              <div class="gk-sub">Linking + 2nd Linking SAH</div>
+              <div class="gk-lbl">3rd Floor Total SAH</div>
+              <div class="gk-val" id="link3TotalSAH">0.00</div>
+              <div class="gk-sub">Linking + 2nd Linking</div>
             </div>
             <div class="glossy-kpi gk-teal">
-              <div class="gk-lbl">Total W.H</div>
-              <div class="gk-val" id="linkTotalWH">0.00</div>
-              <div class="gk-sub">Linking + 2nd Linking W.H</div>
+              <div class="gk-lbl">3rd Floor Total W.H</div>
+              <div class="gk-val" id="link3TotalWH">0.00</div>
+              <div class="gk-sub">Linking + 2nd Linking</div>
             </div>
             <div class="glossy-kpi gk-amber">
-              <div class="gk-lbl">Efficiency (%)</div>
-              <div class="gk-val" id="linkTotalEff">0.00%</div>
-              <div class="gk-sub">Total SAH ÷ Total W.H</div>
+              <div class="gk-lbl">3rd Floor Efficiency</div>
+              <div class="gk-val" id="link3TotalEff">0.00%</div>
+              <div class="gk-sub">SAH ÷ W.H</div>
             </div>
           </div>
 
           <div class="d03-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-emerald">Linking Line Performance Summary</span>
-              <button class="btn-excel" onclick="downloadExcel('linkingPerfBody', 'JL_Linking_Line_Performance')">Export .XLS</button>
+              <span class="sec-ribbon ribbon-emerald">Linking 3rd Floor (Lines 01–16)</span>
+              <button class="btn-excel" onclick="downloadExcel('linking3PerfBody', 'JL_Linking_3rd_Floor_01_16')">Export 3rd Floor .XLS</button>
             </div>
             <div class="table-scroll">
               <table>
@@ -1734,27 +1784,85 @@
                     <th>Efficiency (%)</th>
                   </tr>
                 </thead>
-                <tbody id="linkingPerfBody"></tbody>
+                <tbody id="linking3PerfBody"></tbody>
               </table>
             </div>
 
             <div class="note-box-mint">
-              <div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note: 2nd Linking Production (Line-Wise Pcs)</div>
-              <div class="note-line-chips" id="secondLinkingNoteChips"></div>
+              <div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note (3rd Floor): 2nd Linking Production (Lines 01–16)</div>
+              <div class="note-line-chips" id="secondLinking3NoteChips"></div>
+            </div>
+          </div>
+
+          <!-- 2ND FLOOR LINKING (LINES 17–33) -->
+          <div class="floor-divider-banner floor-divider-2nd">Linking 2nd Floor Summary (Lines 17 – 33)</div>
+
+          <div class="kpi-5-strip">
+            <div class="glossy-kpi gk-emerald">
+              <div class="gk-lbl">2nd Floor Linking Prod</div>
+              <div class="gk-val" id="link2TotalProd">0</div>
+              <div class="gk-sub">Lines 17–33</div>
+            </div>
+            <div class="glossy-kpi gk-yellow">
+              <div class="gk-lbl">2nd Floor Manpower</div>
+              <div class="gk-val" id="link2TotalMP">0</div>
+              <div class="gk-sub">Summed MP</div>
+            </div>
+            <div class="glossy-kpi gk-turquoise">
+              <div class="gk-lbl">2nd Floor Total SAH</div>
+              <div class="gk-val" id="link2TotalSAH">0.00</div>
+              <div class="gk-sub">Linking + 2nd Linking</div>
+            </div>
+            <div class="glossy-kpi gk-teal">
+              <div class="gk-lbl">2nd Floor Total W.H</div>
+              <div class="gk-val" id="link2TotalWH">0.00</div>
+              <div class="gk-sub">Linking + 2nd Linking</div>
+            </div>
+            <div class="glossy-kpi gk-amber">
+              <div class="gk-lbl">2nd Floor Efficiency</div>
+              <div class="gk-val" id="link2TotalEff">0.00%</div>
+              <div class="gk-sub">SAH ÷ W.H</div>
+            </div>
+          </div>
+
+          <div class="d03-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-indigo">Linking 2nd Floor (Lines 17–33)</span>
+              <button class="btn-excel" onclick="downloadExcel('linking2PerfBody', 'JL_Linking_2nd_Floor_17_33')">Export 2nd Floor .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Line</th>
+                    <th>Total Production</th>
+                    <th>Manpower</th>
+                    <th>Total SAH</th>
+                    <th>Total W.H</th>
+                    <th>Avg W.H</th>
+                    <th>Efficiency (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="linking2PerfBody"></tbody>
+              </table>
+            </div>
+
+            <div class="note-box-mint">
+              <div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note (2nd Floor): 2nd Linking Production (Lines 17–33)</div>
+              <div class="note-line-chips" id="secondLinking2NoteChips"></div>
             </div>
           </div>
         </section>
 
-        <!-- PAGE 5: TRIMMING LINE PERFORMANCE -->
+        <!-- PAGE 5: TRIMMING LINE PERFORMANCE (SEPARATE 3RD FLOOR 01-16 & 2ND FLOOR 17-33) -->
         <section id="tab-trimmingPerf" class="tab-page hidden">
           <div class="page-top">
             <div>
-              <h1 class="page-title">Trimming Line Performance (Lines 01–16)</h1>
-              <p class="page-sub">Trimming Production, Manpower, SAH & W.H (including 2nd Trimming SAH & W.H)</p>
+              <h1 class="page-title">Trimming Line Performance (Floor Wise)</h1>
+              <p class="page-sub">Separate Summaries for Trimming 3rd Floor (01–16) & Trimming 2nd Floor (17–33)</p>
             </div>
             <div class="chip-row">
               <span class="chip-yellow">2nd Trimming SAH & W.H Included</span>
-              <button class="btn-excel" onclick="downloadExcel('trimmingPerfBody', 'JL_Trimming_Line_Performance')">Download Excel</button>
             </div>
           </div>
 
@@ -1774,38 +1882,41 @@
             </div>
           </div>
 
+          <!-- 3RD FLOOR TRIMMING (LINES 01–16) -->
+          <div class="floor-divider-banner">Trimming 3rd Floor Summary (Lines 01 – 16)</div>
+
           <div class="kpi-5-strip">
             <div class="glossy-kpi gk-emerald">
-              <div class="gk-lbl">Trimming Production</div>
-              <div class="gk-val" id="trimTotalProd">0</div>
-              <div class="gk-sub">Total Trimming Pcs</div>
+              <div class="gk-lbl">3rd Floor Trimming Prod</div>
+              <div class="gk-val" id="trim3TotalProd">0</div>
+              <div class="gk-sub">Lines 01–16</div>
             </div>
             <div class="glossy-kpi gk-yellow">
-              <div class="gk-lbl">Total Manpower</div>
-              <div class="gk-val" id="trimTotalMP">0</div>
-              <div class="gk-sub">Date-wise Summed MP</div>
+              <div class="gk-lbl">3rd Floor Manpower</div>
+              <div class="gk-val" id="trim3TotalMP">0</div>
+              <div class="gk-sub">Summed MP</div>
             </div>
             <div class="glossy-kpi gk-turquoise">
-              <div class="gk-lbl">Total SAH</div>
-              <div class="gk-val" id="trimTotalSAH">0.00</div>
-              <div class="gk-sub">Trimming + 2nd Trimming SAH</div>
+              <div class="gk-lbl">3rd Floor Total SAH</div>
+              <div class="gk-val" id="trim3TotalSAH">0.00</div>
+              <div class="gk-sub">Trimming + 2nd Trimming</div>
             </div>
             <div class="glossy-kpi gk-teal">
-              <div class="gk-lbl">Total W.H</div>
-              <div class="gk-val" id="trimTotalWH">0.00</div>
-              <div class="gk-sub">Trimming + 2nd Trimming W.H</div>
+              <div class="gk-lbl">3rd Floor Total W.H</div>
+              <div class="gk-val" id="trim3TotalWH">0.00</div>
+              <div class="gk-sub">Trimming + 2nd Trimming</div>
             </div>
             <div class="glossy-kpi gk-amber">
-              <div class="gk-lbl">Efficiency (%)</div>
-              <div class="gk-val" id="trimTotalEff">0.00%</div>
-              <div class="gk-sub">Total SAH ÷ Total W.H</div>
+              <div class="gk-lbl">3rd Floor Efficiency</div>
+              <div class="gk-val" id="trim3TotalEff">0.00%</div>
+              <div class="gk-sub">SAH ÷ W.H</div>
             </div>
           </div>
 
           <div class="d03-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-turquoise">Trimming Line Performance Summary</span>
-              <button class="btn-excel" onclick="downloadExcel('trimmingPerfBody', 'JL_Trimming_Line_Performance')">Export .XLS</button>
+              <span class="sec-ribbon ribbon-turquoise">Trimming 3rd Floor (Lines 01–16)</span>
+              <button class="btn-excel" onclick="downloadExcel('trimming3PerfBody', 'JL_Trimming_3rd_Floor_01_16')">Export 3rd Floor .XLS</button>
             </div>
             <div class="table-scroll">
               <table>
@@ -1820,13 +1931,72 @@
                     <th>Efficiency (%)</th>
                   </tr>
                 </thead>
-                <tbody id="trimmingPerfBody"></tbody>
+                <tbody id="trimming3PerfBody"></tbody>
               </table>
             </div>
 
             <div class="note-box-amber">
-              <div class="sec-ribbon ribbon-amber" style="margin-bottom:6px;">Note: 2nd Trimming Production (Line-Wise Pcs)</div>
-              <div class="note-line-chips" id="secondTrimmingNoteChips"></div>
+              <div class="sec-ribbon ribbon-amber" style="margin-bottom:6px;">Note (3rd Floor): 2nd Trimming Production (Lines 01–16)</div>
+              <div class="note-line-chips" id="secondTrimming3NoteChips"></div>
+            </div>
+          </div>
+
+          <!-- 2ND FLOOR TRIMMING (LINES 17–33) -->
+          <div class="floor-divider-banner floor-divider-2nd">Trimming 2nd Floor Summary (Lines 17 – 33)</div>
+
+          <div class="kpi-5-strip">
+            <div class="glossy-kpi gk-emerald">
+              <div class="gk-lbl">2nd Floor Trimming Prod</div>
+              <div class="gk-val" id="trim2TotalProd">0</div>
+              <div class="gk-sub">Lines 17–33</div>
+            </div>
+            <div class="glossy-kpi gk-yellow">
+              <div class="gk-lbl">2nd Floor Manpower</div>
+              <div class="gk-val" id="trim2TotalMP">0</div>
+              <div class="gk-sub">Summed MP</div>
+            </div>
+            <div class="glossy-kpi gk-turquoise">
+              <div class="gk-lbl">2nd Floor Total SAH</div>
+              <div class="gk-val" id="trim2TotalSAH">0.00</div>
+              <div class="gk-sub">Trimming + 2nd Trimming</div>
+            </div>
+            <div class="glossy-kpi gk-teal">
+              <div class="gk-lbl">2nd Floor Total W.H</div>
+              <div class="gk-val" id="trim2TotalWH">0.00</div>
+              <div class="gk-sub">Trimming + 2nd Trimming</div>
+            </div>
+            <div class="glossy-kpi gk-amber">
+              <div class="gk-lbl">2nd Floor Efficiency</div>
+              <div class="gk-val" id="trim2TotalEff">0.00%</div>
+              <div class="gk-sub">SAH ÷ W.H</div>
+            </div>
+          </div>
+
+          <div class="d03-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-indigo">Trimming 2nd Floor (Lines 17–33)</span>
+              <button class="btn-excel" onclick="downloadExcel('trimming2PerfBody', 'JL_Trimming_2nd_Floor_17_33')">Export 2nd Floor .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Line</th>
+                    <th>Total Production</th>
+                    <th>Manpower</th>
+                    <th>Total SAH</th>
+                    <th>Total W.H</th>
+                    <th>Avg W.H</th>
+                    <th>Efficiency (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="trimming2PerfBody"></tbody>
+              </table>
+            </div>
+
+            <div class="note-box-amber">
+              <div class="sec-ribbon ribbon-amber" style="margin-bottom:6px;">Note (2nd Floor): 2nd Trimming Production (Lines 17–33)</div>
+              <div class="note-line-chips" id="secondTrimming2NoteChips"></div>
             </div>
           </div>
         </section>
@@ -1845,7 +2015,15 @@
           </div>
 
           <div class="d03-card">
-            <div class="grid-4">
+            <div class="grid-5">
+              <div class="input-box">
+                <span class="pill-lbl lbl-teal">Filter Floor</span>
+                <select id="sumFloor" onchange="renderStyleSummary()">
+                  <option value="ALL">All Floors (01–33)</option>
+                  <option value="3RD">3rd Floor (01–16)</option>
+                  <option value="2ND">2nd Floor (17–33)</option>
+                </select>
+              </div>
               <div class="input-box">
                 <span class="pill-lbl lbl-emerald">Search Buyer / Style / Color</span>
                 <input type="text" id="sumSearch" oninput="renderStyleSummary()" placeholder="Filter buyer, style or color..." />
@@ -1997,16 +2175,15 @@
           </div>
         </section>
 
-        <!-- PAGE 8: OVERALL KPI REPORT -->
+        <!-- PAGE 8: OVERALL KPI REPORT (SEPARATE 3RD FLOOR & 2ND FLOOR) -->
         <section id="tab-overallKpi" class="tab-page hidden">
           <div class="page-top">
             <div>
-              <h1 class="page-title">Overall KPI Report</h1>
-              <p class="page-sub">Combined Linking & Trimming Production, SAH, W.H & Overall Efficiency</p>
+              <h1 class="page-title">Overall KPI Report (Floor Wise)</h1>
+              <p class="page-sub">Combined Linking & Trimming KPI separately for 3rd Floor (01–16) & 2nd Floor (17–33)</p>
             </div>
             <div class="chip-row">
-              <span class="chip-mint">Linking + Trimming Combined</span>
-              <button class="btn-excel" onclick="downloadExcel('overallKpiBody', 'JL_Overall_KPI_Report')">Download Excel</button>
+              <span class="chip-mint">3rd Floor & 2nd Floor Separate</span>
             </div>
           </div>
 
@@ -2026,38 +2203,41 @@
             </div>
           </div>
 
+          <!-- 3RD FLOOR OVERALL KPI -->
+          <div class="floor-divider-banner">Overall KPI — 3rd Floor (Lines 01 – 16)</div>
+
           <div class="kpi-5-strip">
             <div class="glossy-kpi gk-emerald">
-              <div class="gk-lbl">Total Linking Pcs</div>
-              <div class="gk-val" id="kpiSumLink">0</div>
-              <div class="gk-sub">All Lines</div>
+              <div class="gk-lbl">3rd Floor Linking</div>
+              <div class="gk-val" id="kpi3SumLink">0</div>
+              <div class="gk-sub">Lines 01–16</div>
             </div>
             <div class="glossy-kpi gk-yellow">
-              <div class="gk-lbl">Total Trimming Pcs</div>
-              <div class="gk-val" id="kpiSumTrim">0</div>
-              <div class="gk-sub">All Lines</div>
+              <div class="gk-lbl">3rd Floor Trimming</div>
+              <div class="gk-val" id="kpi3SumTrim">0</div>
+              <div class="gk-sub">Lines 01–16</div>
             </div>
             <div class="glossy-kpi gk-turquoise">
-              <div class="gk-lbl">Total SAH</div>
-              <div class="gk-val" id="kpiSumSAH">0.00</div>
-              <div class="gk-sub">Linking + Trimming SAH</div>
+              <div class="gk-lbl">3rd Floor SAH</div>
+              <div class="gk-val" id="kpi3SumSAH">0.00</div>
+              <div class="gk-sub">Linking + Trimming</div>
             </div>
             <div class="glossy-kpi gk-teal">
-              <div class="gk-lbl">Total W.H</div>
-              <div class="gk-val" id="kpiSumWH">0.00</div>
-              <div class="gk-sub">Linking + Trimming W.H</div>
+              <div class="gk-lbl">3rd Floor W.H</div>
+              <div class="gk-val" id="kpi3SumWH">0.00</div>
+              <div class="gk-sub">Linking + Trimming</div>
             </div>
             <div class="glossy-kpi gk-amber">
-              <div class="gk-lbl">Overall Efficiency</div>
-              <div class="gk-val" id="kpiSumEff">0.00%</div>
-              <div class="gk-sub">Total SAH ÷ Total W.H</div>
+              <div class="gk-lbl">3rd Floor Efficiency</div>
+              <div class="gk-val" id="kpi3SumEff">0.00%</div>
+              <div class="gk-sub">SAH ÷ W.H</div>
             </div>
           </div>
 
           <div class="d03-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-teal">Line-Wise Overall KPI Table</span>
-              <button class="btn-excel" onclick="downloadExcel('overallKpiBody', 'JL_Overall_KPI_Report')">Export .XLS</button>
+              <span class="sec-ribbon ribbon-teal">3rd Floor Line-Wise Overall KPI (Lines 01–16)</span>
+              <button class="btn-excel" onclick="downloadExcel('overallKpi3Body', 'JL_Overall_KPI_3rd_Floor')">Export 3rd Floor .XLS</button>
             </div>
             <div class="table-scroll">
               <table>
@@ -2071,7 +2251,60 @@
                     <th>Overall Efficiency (%)</th>
                   </tr>
                 </thead>
-                <tbody id="overallKpiBody"></tbody>
+                <tbody id="overallKpi3Body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2ND FLOOR OVERALL KPI -->
+          <div class="floor-divider-banner floor-divider-2nd">Overall KPI — 2nd Floor (Lines 17 – 33)</div>
+
+          <div class="kpi-5-strip">
+            <div class="glossy-kpi gk-emerald">
+              <div class="gk-lbl">2nd Floor Linking</div>
+              <div class="gk-val" id="kpi2SumLink">0</div>
+              <div class="gk-sub">Lines 17–33</div>
+            </div>
+            <div class="glossy-kpi gk-yellow">
+              <div class="gk-lbl">2nd Floor Trimming</div>
+              <div class="gk-val" id="kpi2SumTrim">0</div>
+              <div class="gk-sub">Lines 17–33</div>
+            </div>
+            <div class="glossy-kpi gk-turquoise">
+              <div class="gk-lbl">2nd Floor SAH</div>
+              <div class="gk-val" id="kpi2SumSAH">0.00</div>
+              <div class="gk-sub">Linking + Trimming</div>
+            </div>
+            <div class="glossy-kpi gk-teal">
+              <div class="gk-lbl">2nd Floor W.H</div>
+              <div class="gk-val" id="kpi2SumWH">0.00</div>
+              <div class="gk-sub">Linking + Trimming</div>
+            </div>
+            <div class="glossy-kpi gk-amber">
+              <div class="gk-lbl">2nd Floor Efficiency</div>
+              <div class="gk-val" id="kpi2SumEff">0.00%</div>
+              <div class="gk-sub">SAH ÷ W.H</div>
+            </div>
+          </div>
+
+          <div class="d03-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-indigo">2nd Floor Line-Wise Overall KPI (Lines 17–33)</span>
+              <button class="btn-excel" onclick="downloadExcel('overallKpi2Body', 'JL_Overall_KPI_2nd_Floor')">Export 2nd Floor .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Line</th>
+                    <th>Total Linking Production</th>
+                    <th>Total Trimming Production</th>
+                    <th>Total SAH</th>
+                    <th>Total W.H</th>
+                    <th>Overall Efficiency (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="overallKpi2Body"></tbody>
               </table>
             </div>
           </div>
@@ -2082,7 +2315,7 @@
           <div class="page-top">
             <div>
               <h1 class="page-title">Linking Production Details</h1>
-              <p class="page-sub">Date Wise Line Production: Linking Pcs & 2nd Linking Pcs</p>
+              <p class="page-sub">Date Wise Line Production: Linking Pcs & 2nd Linking Pcs (3rd & 2nd Floor)</p>
             </div>
             <div class="chip-row">
               <span class="chip-mint">Date Wise • Linking & 2nd Linking</span>
@@ -2091,9 +2324,17 @@
           </div>
 
           <div class="d03-card">
-            <div class="grid-4">
+            <div class="grid-5">
               <div class="input-box">
-                <span class="pill-lbl lbl-indigo">Select Line (01–16)</span>
+                <span class="pill-lbl lbl-teal">Select Floor</span>
+                <select id="linkDetailFloor" onchange="renderOperationDetails('Linking')">
+                  <option value="ALL">All Floors (01–33)</option>
+                  <option value="3RD">3rd Floor (01–16)</option>
+                  <option value="2ND">2nd Floor (17–33)</option>
+                </select>
+              </div>
+              <div class="input-box">
+                <span class="pill-lbl lbl-indigo">Select Line (01–33)</span>
                 <select id="linkDetailLine" onchange="renderOperationDetails('Linking')"></select>
               </div>
               <div class="input-box">
@@ -2120,6 +2361,7 @@
                 <thead>
                   <tr>
                     <th>Date</th>
+                    <th>Floor</th>
                     <th>Line</th>
                     <th>Linking Production (Pcs)</th>
                     <th>2nd Linking Production (Pcs)</th>
@@ -2136,7 +2378,7 @@
           <div class="page-top">
             <div>
               <h1 class="page-title">Trimming Production Details</h1>
-              <p class="page-sub">Date Wise Line Production: Trimming Pcs & 2nd Trimming Pcs</p>
+              <p class="page-sub">Date Wise Line Production: Trimming Pcs & 2nd Trimming Pcs (3rd & 2nd Floor)</p>
             </div>
             <div class="chip-row">
               <span class="chip-yellow">Date Wise • Trimming & 2nd Trimming</span>
@@ -2145,9 +2387,17 @@
           </div>
 
           <div class="d03-card">
-            <div class="grid-4">
+            <div class="grid-5">
               <div class="input-box">
-                <span class="pill-lbl lbl-indigo">Select Line (01–16)</span>
+                <span class="pill-lbl lbl-teal">Select Floor</span>
+                <select id="trimDetailFloor" onchange="renderOperationDetails('Trimming')">
+                  <option value="ALL">All Floors (01–33)</option>
+                  <option value="3RD">3rd Floor (01–16)</option>
+                  <option value="2ND">2nd Floor (17–33)</option>
+                </select>
+              </div>
+              <div class="input-box">
+                <span class="pill-lbl lbl-indigo">Select Line (01–33)</span>
                 <select id="trimDetailLine" onchange="renderOperationDetails('Trimming')"></select>
               </div>
               <div class="input-box">
@@ -2174,6 +2424,7 @@
                 <thead>
                   <tr>
                     <th>Date</th>
+                    <th>Floor</th>
                     <th>Line</th>
                     <th>Trimming Production (Pcs)</th>
                     <th>2nd Trimming Production (Pcs)</th>
@@ -2273,12 +2524,26 @@
     let adminDraftColors = [];
     let hiddenStyleKeys = [];
 
-    const LINES_01_TO_16 = [
-      "Line-01", "Line-02", "Line-03", "Line-04",
-      "Line-05", "Line-06", "Line-07", "Line-08",
-      "Line-09", "Line-10", "Line-11", "Line-12",
-      "Line-13", "Line-14", "Line-15", "Line-16"
-    ];
+    // Lines 01–16 = 3rd Floor | Lines 17–33 = 2nd Floor
+    const LINES_01_TO_16 = Array.from({ length: 16 }, (_, i) => `Line-${String(i + 1).padStart(2, "0")}`);
+    const LINES_17_TO_33 = Array.from({ length: 17 }, (_, i) => `Line-${String(i + 17).padStart(2, "0")}`);
+    const ALL_LINES_01_TO_33 = [...LINES_01_TO_16, ...LINES_17_TO_33];
+
+    function getLineNumber(lineStr) {
+      const m = String(lineStr || "").match(/(\d+)/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function getFloorByLine(lineStr) {
+      const num = getLineNumber(lineStr);
+      if (num >= 1 && num <= 16) return "3RD";
+      if (num >= 17 && num <= 33) return "2ND";
+      return "3RD";
+    }
+
+    function getFloorLabel(lineStr) {
+      return getFloorByLine(lineStr) === "2ND" ? "2nd Floor" : "3rd Floor";
+    }
 
     let state = {
       styles: [],
@@ -2635,12 +2900,22 @@
 
     function initLineDropdowns() {
       const entryLineSel = document.getElementById("entryLine");
-      entryLineSel.innerHTML = LINES_01_TO_16
-        .map(ln => `<option value="${ln}">${ln}</option>`)
-        .join("");
+      entryLineSel.innerHTML =
+        `<optgroup label="3rd Floor (Lines 01–16)">` +
+        LINES_01_TO_16.map(ln => `<option value="${ln}">${ln} (3rd Floor)</option>`).join("") +
+        `</optgroup>` +
+        `<optgroup label="2nd Floor (Lines 17–33)">` +
+        LINES_17_TO_33.map(ln => `<option value="${ln}">${ln} (2nd Floor)</option>`).join("") +
+        `</optgroup>`;
 
-      const lineOpts = `<option value="ALL">All Lines (01–16)</option>` +
-        LINES_01_TO_16.map(ln => `<option value="${ln}">${ln}</option>`).join("");
+      const lineOpts =
+        `<option value="ALL">All Lines (01–33)</option>` +
+        `<optgroup label="3rd Floor (Lines 01–16)">` +
+        LINES_01_TO_16.map(ln => `<option value="${ln}">${ln} (3rd Floor)</option>`).join("") +
+        `</optgroup>` +
+        `<optgroup label="2nd Floor (Lines 17–33)">` +
+        LINES_17_TO_33.map(ln => `<option value="${ln}">${ln} (2nd Floor)</option>`).join("") +
+        `</optgroup>`;
 
       document.getElementById("rawLine").innerHTML = lineOpts;
       document.getElementById("linkDetailLine").innerHTML = lineOpts;
@@ -2690,7 +2965,7 @@
 
     function loadCache() {
       try {
-        const raw = localStorage.getItem("jl_tracker_d03_stylecolor_v5");
+        const raw = localStorage.getItem("jl_tracker_d03_floors_v6");
         if (raw) {
           const parsed = JSON.parse(raw);
           state.styles = parsed.styles || [];
@@ -2707,7 +2982,7 @@
 
     function saveCache() {
       try {
-        localStorage.setItem("jl_tracker_d03_stylecolor_v5", JSON.stringify({
+        localStorage.setItem("jl_tracker_d03_floors_v6", JSON.stringify({
           styles: state.styles,
           entries: state.entries,
           users: state.users,
@@ -2938,7 +3213,7 @@
       saveCache();
       renderAllReports();
       resetEntryForm(true);
-      showToast("Saved!");
+      showToast(`Saved (${getFloorLabel(line)})!`);
 
       callAppsScript({
         action: "addProduction",
@@ -3003,15 +3278,17 @@
     }
 
     function renderRawLog() {
-      const filterDate = document.getElementById("rawDate").value;
-      const filterLine = document.getElementById("rawLine").value;
-      const filterOp   = document.getElementById("rawOp").value;
-      const q          = (document.getElementById("rawSearch").value || "").trim().toLowerCase();
-      const tbody      = document.getElementById("rawLogBody");
+      const filterDate  = document.getElementById("rawDate").value;
+      const filterFloor = document.getElementById("rawFloor").value;
+      const filterLine  = document.getElementById("rawLine").value;
+      const filterOp    = document.getElementById("rawOp").value;
+      const q           = (document.getElementById("rawSearch").value || "").trim().toLowerCase();
+      const tbody       = document.getElementById("rawLogBody");
 
       const matched = [];
       state.entries.forEach((e, originalIdx) => {
         if (filterDate && e.date !== filterDate) return;
+        if (filterFloor !== "ALL" && getFloorByLine(e.line) !== filterFloor) return;
         if (filterLine !== "ALL" && e.line !== filterLine) return;
         if (filterOp !== "ALL" && String(e.operation || "").toLowerCase() !== filterOp.toLowerCase()) return;
         if (q) {
@@ -3024,7 +3301,7 @@
       document.getElementById("rawCountBadge").textContent = `${matched.length} Rows`;
 
       if (!matched.length) {
-        tbody.innerHTML = `<tr><td colspan="17" style="text-align:center;color:#64748b;">No raw entry rows found for selected filter</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="18" style="text-align:center;color:#64748b;">No raw entry rows found for selected filter</td></tr>`;
         return;
       }
 
@@ -3047,11 +3324,16 @@
 
         const opLow = String(r.operation || "").toLowerCase();
         const badgeCls = opLow === "linking" ? "op-link" : (opLow === "trimming" ? "op-trim" : "op-2nd");
+        const is2nd = getFloorByLine(r.line) === "2ND";
+        const floorBadge = is2nd
+          ? `<span class="floor-badge-2">2nd Floor</span>`
+          : `<span class="floor-badge-3">3rd Floor</span>`;
 
         return `
           <tr>
             <td>${displayNo + 1}</td>
             <td>${escHtml(r.date || "-")}</td>
+            <td>${floorBadge}</td>
             <td><span class="op-badge ${badgeCls}">${escHtml(r.operation || "-")}</span></td>
             <td><strong>${escHtml(r.line)}</strong></td>
             <td>${escHtml(r.buyer)}</td>
@@ -3082,6 +3364,7 @@
           <td>-</td>
           <td>-</td>
           <td>-</td>
+          <td>-</td>
           <td>${totProd.toLocaleString()}</td>
           <td>${totSAH.toFixed(2)}</td>
           <td>${totWH.toFixed(2)}</td>
@@ -3097,6 +3380,7 @@
 
     function resetRawLogFilter() {
       document.getElementById("rawDate").value = "";
+      document.getElementById("rawFloor").value = "ALL";
       document.getElementById("rawLine").value = "ALL";
       document.getElementById("rawOp").value = "ALL";
       document.getElementById("rawSearch").value = "";
@@ -3368,14 +3652,13 @@
       `).join("");
     }
 
-    function renderOperationPerf(targetOp) {
+    // Helper to render a single floor's performance block (3RD: 01-16 | 2ND: 17-33)
+    function buildFloorPerfBlock(targetOp, floorCode, fromD, toD, ids) {
       const isLink = targetOp === "Linking";
-      const fromD = document.getElementById(isLink ? "linkFrom" : "trimFrom").value;
-      const toD = document.getElementById(isLink ? "linkTo" : "trimTo").value;
-      const tbody = document.getElementById(isLink ? "linkingPerfBody" : "trimmingPerfBody");
       const primaryOpName = isLink ? "linking" : "trimming";
       const secondOpName  = isLink ? "2nd linking" : "2nd trimming";
-      const noteChipsEl   = document.getElementById(isLink ? "secondLinkingNoteChips" : "secondTrimmingNoteChips");
+      const tbody = document.getElementById(ids.tbodyId);
+      const noteChipsEl = document.getElementById(ids.noteId);
 
       const map = {};
       const secondLinePcsMap = {};
@@ -3384,6 +3667,7 @@
         const op = String(e.operation || "").trim().toLowerCase();
         const ln = (e.line || "").trim();
         if (!ln) return;
+        if (getFloorByLine(ln) !== floorCode) return;
         if (fromD && e.date && e.date < fromD) return;
         if (toD && e.date && e.date > toD) return;
 
@@ -3411,16 +3695,16 @@
         }
       });
 
-      const keys = Object.keys(map).sort();
-      const prefix = isLink ? "link" : "trim";
+      const keys = Object.keys(map).sort((a, b) => getLineNumber(a) - getLineNumber(b));
+      const floorTitle = floorCode === "2ND" ? `${targetOp} 2nd Floor` : `${targetOp} 3rd Floor`;
 
       if (!keys.length) {
-        document.getElementById(`${prefix}TotalProd`).textContent = "0";
-        document.getElementById(`${prefix}TotalMP`).textContent   = "0";
-        document.getElementById(`${prefix}TotalSAH`).textContent  = "0.00";
-        document.getElementById(`${prefix}TotalWH`).textContent   = "0.00";
-        document.getElementById(`${prefix}TotalEff`).textContent  = "0.00%";
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No ${targetOp} performance data</td></tr>`;
+        document.getElementById(ids.prodId).textContent = "0";
+        document.getElementById(ids.mpId).textContent   = "0";
+        document.getElementById(ids.sahId).textContent  = "0.00";
+        document.getElementById(ids.whId).textContent   = "0.00";
+        document.getElementById(ids.effId).textContent  = "0.00%";
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No ${floorTitle} performance data</td></tr>`;
       } else {
         let sumProd = 0, sumMP = 0, sumSAH = 0, sumWH = 0, sumAvg = 0, avgCount = 0;
         const html = keys.map(ln => {
@@ -3452,15 +3736,15 @@
         const totalEff = sumWH > 0 ? (sumSAH / sumWH) * 100 : 0;
         const totalAvg = avgCount > 0 ? sumAvg / avgCount : 0;
 
-        document.getElementById(`${prefix}TotalProd`).textContent = sumProd.toLocaleString();
-        document.getElementById(`${prefix}TotalMP`).textContent   = sumMP.toLocaleString();
-        document.getElementById(`${prefix}TotalSAH`).textContent  = sumSAH.toFixed(2);
-        document.getElementById(`${prefix}TotalWH`).textContent   = sumWH.toFixed(2);
-        document.getElementById(`${prefix}TotalEff`).textContent  = totalEff.toFixed(2) + "%";
+        document.getElementById(ids.prodId).textContent = sumProd.toLocaleString();
+        document.getElementById(ids.mpId).textContent   = sumMP.toLocaleString();
+        document.getElementById(ids.sahId).textContent  = sumSAH.toFixed(2);
+        document.getElementById(ids.whId).textContent   = sumWH.toFixed(2);
+        document.getElementById(ids.effId).textContent  = totalEff.toFixed(2) + "%";
 
         tbody.innerHTML = html + `
           <tr class="total-row">
-            <td>Total / Avg</td>
+            <td>${floorTitle} Total / Avg</td>
             <td>${sumProd.toLocaleString()}</td>
             <td>${sumMP.toLocaleString()}</td>
             <td>${sumSAH.toFixed(2)}</td>
@@ -3471,15 +3755,44 @@
         `;
       }
 
-      const secondLines = Object.keys(secondLinePcsMap).sort();
+      const secondLines = Object.keys(secondLinePcsMap).sort((a, b) => getLineNumber(a) - getLineNumber(b));
       const opTitle = isLink ? "2nd Linking" : "2nd Trimming";
       if (!secondLines.length) {
-        noteChipsEl.innerHTML = `<span class="note-line-chip">No ${opTitle} production recorded</span>`;
+        noteChipsEl.innerHTML = `<span class="note-line-chip">No ${opTitle} production recorded on this floor</span>`;
       } else {
         noteChipsEl.innerHTML = secondLines.map(ln =>
           `<span class="note-line-chip">${escHtml(ln)}: <strong>${secondLinePcsMap[ln].toLocaleString()} Pcs</strong> (${opTitle})</span>`
         ).join("");
       }
+    }
+
+    function renderOperationPerf(targetOp) {
+      const isLink = targetOp === "Linking";
+      const fromD = document.getElementById(isLink ? "linkFrom" : "trimFrom").value;
+      const toD = document.getElementById(isLink ? "linkTo" : "trimTo").value;
+      const p = isLink ? "link" : "trim";
+
+      // 3rd Floor (Lines 01–16)
+      buildFloorPerfBlock(targetOp, "3RD", fromD, toD, {
+        prodId: `${p}3TotalProd`,
+        mpId: `${p}3TotalMP`,
+        sahId: `${p}3TotalSAH`,
+        whId: `${p}3TotalWH`,
+        effId: `${p}3TotalEff`,
+        tbodyId: isLink ? "linking3PerfBody" : "trimming3PerfBody",
+        noteId: isLink ? "secondLinking3NoteChips" : "secondTrimming3NoteChips"
+      });
+
+      // 2nd Floor (Lines 17–33)
+      buildFloorPerfBlock(targetOp, "2ND", fromD, toD, {
+        prodId: `${p}2TotalProd`,
+        mpId: `${p}2TotalMP`,
+        sahId: `${p}2TotalSAH`,
+        whId: `${p}2TotalWH`,
+        effId: `${p}2TotalEff`,
+        tbodyId: isLink ? "linking2PerfBody" : "trimming2PerfBody",
+        noteId: isLink ? "secondLinking2NoteChips" : "secondTrimming2NoteChips"
+      });
     }
 
     function resetOpFilter(targetOp) {
@@ -3493,16 +3806,15 @@
       renderOperationPerf(targetOp);
     }
 
-    function renderOverallKpi() {
-      const fromD = document.getElementById("kpiFrom").value;
-      const toD = document.getElementById("kpiTo").value;
-      const tbody = document.getElementById("overallKpiBody");
+    function buildFloorKpiBlock(floorCode, fromD, toD, ids) {
+      const tbody = document.getElementById(ids.tbodyId);
       const map = {};
 
       state.entries.forEach(e => {
         const op = String(e.operation || "").trim().toLowerCase();
         const ln = (e.line || "").trim();
         if (!ln) return;
+        if (getFloorByLine(ln) !== floorCode) return;
         if (fromD && e.date && e.date < fromD) return;
         if (toD && e.date && e.date > toD) return;
 
@@ -3522,14 +3834,16 @@
         }
       });
 
-      const keys = Object.keys(map).sort();
+      const keys = Object.keys(map).sort((a, b) => getLineNumber(a) - getLineNumber(b));
+      const floorLabel = floorCode === "2ND" ? "2nd Floor" : "3rd Floor";
+
       if (!keys.length) {
-        document.getElementById("kpiSumLink").textContent = "0";
-        document.getElementById("kpiSumTrim").textContent = "0";
-        document.getElementById("kpiSumSAH").textContent = "0.00";
-        document.getElementById("kpiSumWH").textContent = "0.00";
-        document.getElementById("kpiSumEff").textContent = "0.00%";
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No KPI records found</td></tr>`;
+        document.getElementById(ids.linkId).textContent = "0";
+        document.getElementById(ids.trimId).textContent = "0";
+        document.getElementById(ids.sahId).textContent  = "0.00";
+        document.getElementById(ids.whId).textContent   = "0.00";
+        document.getElementById(ids.effId).textContent  = "0.00%";
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No ${floorLabel} KPI records found</td></tr>`;
         return;
       }
 
@@ -3555,15 +3869,15 @@
       }).join("");
 
       const overallEff = grandWH > 0 ? (grandSAH / grandWH) * 100 : 0;
-      document.getElementById("kpiSumLink").textContent = grandLink.toLocaleString();
-      document.getElementById("kpiSumTrim").textContent = grandTrim.toLocaleString();
-      document.getElementById("kpiSumSAH").textContent = grandSAH.toFixed(2);
-      document.getElementById("kpiSumWH").textContent = grandWH.toFixed(2);
-      document.getElementById("kpiSumEff").textContent = overallEff.toFixed(2) + "%";
+      document.getElementById(ids.linkId).textContent = grandLink.toLocaleString();
+      document.getElementById(ids.trimId).textContent = grandTrim.toLocaleString();
+      document.getElementById(ids.sahId).textContent  = grandSAH.toFixed(2);
+      document.getElementById(ids.whId).textContent   = grandWH.toFixed(2);
+      document.getElementById(ids.effId).textContent  = overallEff.toFixed(2) + "%";
 
       tbody.innerHTML = html + `
         <tr class="total-row">
-          <td>Total / Overall</td>
+          <td>${floorLabel} Total / Overall</td>
           <td>${grandLink.toLocaleString()}</td>
           <td>${grandTrim.toLocaleString()}</td>
           <td>${grandSAH.toFixed(2)}</td>
@@ -3571,6 +3885,29 @@
           <td>${overallEff.toFixed(2)}%</td>
         </tr>
       `;
+    }
+
+    function renderOverallKpi() {
+      const fromD = document.getElementById("kpiFrom").value;
+      const toD = document.getElementById("kpiTo").value;
+
+      buildFloorKpiBlock("3RD", fromD, toD, {
+        linkId: "kpi3SumLink",
+        trimId: "kpi3SumTrim",
+        sahId: "kpi3SumSAH",
+        whId: "kpi3SumWH",
+        effId: "kpi3SumEff",
+        tbodyId: "overallKpi3Body"
+      });
+
+      buildFloorKpiBlock("2ND", fromD, toD, {
+        linkId: "kpi2SumLink",
+        trimId: "kpi2SumTrim",
+        sahId: "kpi2SumSAH",
+        whId: "kpi2SumWH",
+        effId: "kpi2SumEff",
+        tbodyId: "overallKpi2Body"
+      });
     }
 
     function resetKpiFilter() {
@@ -3596,6 +3933,7 @@
     }
 
     function renderStyleSummary() {
+      const floorSel = document.getElementById("sumFloor").value;
       const q = (document.getElementById("sumSearch").value || "").trim().toLowerCase();
       const fromD = document.getElementById("sumFrom").value;
       const toD = document.getElementById("sumTo").value;
@@ -3607,6 +3945,7 @@
       state.entries.forEach(e => {
         const op = String(e.operation || "").trim().toLowerCase();
         if (op !== "linking" && op !== "trimming") return;
+        if (floorSel !== "ALL" && getFloorByLine(e.line) !== floorSel) return;
         if (fromD && e.date && e.date < fromD) return;
         if (toD && e.date && e.date > toD) return;
 
@@ -3711,6 +4050,7 @@
     }
 
     function resetStyleSummaryFilter() {
+      document.getElementById("sumFloor").value = "ALL";
       document.getElementById("sumSearch").value = "";
       document.getElementById("sumFrom").value = "";
       document.getElementById("sumTo").value = "";
@@ -3719,10 +4059,11 @@
 
     function renderOperationDetails(targetOp) {
       const isLink = targetOp === "Linking";
-      const selLine = document.getElementById(isLink ? "linkDetailLine" : "trimDetailLine").value;
-      const fromD = document.getElementById(isLink ? "linkDetailFrom" : "trimDetailFrom").value;
-      const toD = document.getElementById(isLink ? "linkDetailTo" : "trimDetailTo").value;
-      const tbody = document.getElementById(isLink ? "linkingDetailsBody" : "trimmingDetailsBody");
+      const selFloor = document.getElementById(isLink ? "linkDetailFloor" : "trimDetailFloor").value;
+      const selLine  = document.getElementById(isLink ? "linkDetailLine" : "trimDetailLine").value;
+      const fromD    = document.getElementById(isLink ? "linkDetailFrom" : "trimDetailFrom").value;
+      const toD      = document.getElementById(isLink ? "linkDetailTo" : "trimDetailTo").value;
+      const tbody    = document.getElementById(isLink ? "linkingDetailsBody" : "trimmingDetailsBody");
 
       const firstOp  = isLink ? "linking" : "trimming";
       const secondOp = isLink ? "2nd linking" : "2nd trimming";
@@ -3733,6 +4074,7 @@
         const op = String(e.operation || "").trim().toLowerCase();
         if (op !== firstOp && op !== secondOp) return;
         const ln = (e.line || "Unknown Line").trim();
+        if (selFloor !== "ALL" && getFloorByLine(ln) !== selFloor) return;
         if (selLine !== "ALL" && ln !== selLine) return;
         if (fromD && e.date && e.date < fromD) return;
         if (toD && e.date && e.date > toD) return;
@@ -3749,7 +4091,7 @@
 
       const dates = Object.keys(byDate).sort();
       if (!dates.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">No ${targetOp} records found</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">No ${targetOp} records found</td></tr>`;
         return;
       }
 
@@ -3758,7 +4100,7 @@
       let grandSecond = 0;
 
       dates.forEach(dt => {
-        const lines = Object.keys(byDate[dt]).sort();
+        const lines = Object.keys(byDate[dt]).sort((a, b) => getLineNumber(a) - getLineNumber(b));
         let dayFirst = 0;
         let daySecond = 0;
 
@@ -3766,9 +4108,15 @@
           const row = byDate[dt][ln];
           dayFirst  += row.firstPcs;
           daySecond += row.secondPcs;
+          const is2nd = getFloorByLine(ln) === "2ND";
+          const floorBadge = is2nd
+            ? `<span class="floor-badge-2">2nd Floor</span>`
+            : `<span class="floor-badge-3">3rd Floor</span>`;
+
           html += `
             <tr>
               <td>${escHtml(dt)}</td>
+              <td>${floorBadge}</td>
               <td><strong>${escHtml(ln)}</strong></td>
               <td>${row.firstPcs.toLocaleString()} Pcs</td>
               <td>${row.secondPcs.toLocaleString()} Pcs</td>
@@ -3783,6 +4131,7 @@
           <tr class="sub-row">
             <td>Subtotal (${escHtml(dt)})</td>
             <td>-</td>
+            <td>-</td>
             <td>${dayFirst.toLocaleString()} Pcs</td>
             <td>${daySecond.toLocaleString()} Pcs</td>
           </tr>
@@ -3793,6 +4142,7 @@
         <tr class="total-row">
           <td>Grand Total</td>
           <td>-</td>
+          <td>-</td>
           <td>${grandFirst.toLocaleString()} Pcs</td>
           <td>${grandSecond.toLocaleString()} Pcs</td>
         </tr>
@@ -3802,10 +4152,12 @@
 
     function resetDetailFilter(targetOp) {
       if (targetOp === "Linking") {
+        document.getElementById("linkDetailFloor").value = "ALL";
         document.getElementById("linkDetailLine").value = "ALL";
         document.getElementById("linkDetailFrom").value = "";
         document.getElementById("linkDetailTo").value = "";
       } else {
+        document.getElementById("trimDetailFloor").value = "ALL";
         document.getElementById("trimDetailLine").value = "ALL";
         document.getElementById("trimDetailFrom").value = "";
         document.getElementById("trimDetailTo").value = "";
