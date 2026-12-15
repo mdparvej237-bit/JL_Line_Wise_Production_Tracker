@@ -651,7 +651,197 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
-    /* Admin SMV Color Tags Manager */
+    /* Style Summary Block Per Style */
+    .style-block-card {
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .style-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .style-block-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #064e3b;
+    }
+
+    .btn-remove-style {
+      background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+      color: #ffffff;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-restore-style {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #facc15;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Unique Live Chat UI */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .chat-users-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .chat-user-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      margin-bottom: 7px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .chat-user-item.active {
+      background: linear-gradient(135deg, #d1fae5 0%, #ecfeff 100%);
+      border-color: #059669;
+    }
+
+    .status-dot-on {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .status-dot-off {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      display: inline-block;
+    }
+
+    .chat-box-panel {
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      height: 430px;
+    }
+
+    .quick-chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      justify-content: flex-start;
+    }
+
+    .q-chip-btn {
+      border: 1px solid #6ee7b7;
+      background: #ecfdf5;
+      color: #065f46;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .q-chip-btn:hover {
+      transform: translateY(-1px);
+      background: #d1fae5;
+    }
+
+    .chat-messages-area {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chat-bubble {
+      max-width: 78%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      text-align: left;
+      word-break: break-word;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .chat-bubble.mine {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+    }
+
+    .chat-bubble.other {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1.5px solid #67e8f9;
+      color: #0f172a;
+    }
+
+    .chat-meta {
+      font-size: 10px;
+      opacity: 0.85;
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .chat-send-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-send-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+    }
+
     .smv-color-box {
       background: #f0fdf4;
       border: 1.5px solid #86efac;
@@ -847,121 +1037,6 @@
     }
 
     .btn-del:hover { transform: scale(1.05); }
-
-    /* Chat UI Styles */
-    .chat-layout {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-
-    .chat-users-panel {
-      background: #f0fdf4;
-      border: 1.5px solid #6ee7b7;
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .chat-user-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 11px;
-      background: #ffffff;
-      border: 1px solid #d1fae5;
-      margin-bottom: 7px;
-      cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .chat-user-item.active {
-      background: #d1fae5;
-      border-color: #059669;
-    }
-
-    .status-dot-on {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-    }
-
-    .status-dot-off {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      display: inline-block;
-    }
-
-    .chat-box-panel {
-      background: #ffffff;
-      border: 1.5px solid #a7f3d0;
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      height: 410px;
-    }
-
-    .chat-messages-area {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 8px;
-      background: #f8fafc;
-      border-radius: 12px;
-      margin-bottom: 10px;
-    }
-
-    .chat-bubble {
-      max-width: 78%;
-      padding: 8px 12px;
-      border-radius: 13px;
-      font-size: 12.5px;
-      text-align: left;
-      word-break: break-word;
-    }
-
-    .chat-bubble.mine {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-      color: #ffffff;
-    }
-
-    .chat-bubble.other {
-      align-self: flex-start;
-      background: #ecfeff;
-      border: 1px solid #67e8f9;
-      color: #0f172a;
-    }
-
-    .chat-meta {
-      font-size: 10px;
-      opacity: 0.82;
-      margin-bottom: 2px;
-      font-weight: 700;
-    }
-
-    .chat-send-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .chat-send-row input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #cbd5e1;
-      font-size: 13px;
-      outline: none;
-    }
 
     .folder-grid {
       display: grid;
@@ -1204,7 +1279,7 @@
 </head>
 <body>
 
-  <!-- AUTH SCREEN: FIRST-TIME REGISTRATION (ONLY IF NOT REGISTERED) -> AFTERWARDS ONLY PIN LOGIN -->
+  <!-- AUTH SCREEN -->
   <div class="login-shell" id="loginPage">
     <div class="birds-sky" id="birdsSky">
       <div class="bird-wrap bird-1">
@@ -1238,7 +1313,6 @@
       <div class="login-brand">JL_Line_Wise_Production_Tracker</div>
       <div class="login-tagline" id="loginSubLabel">Register once with Name & PIN</div>
 
-      <!-- SHOWN ONLY IF USER HAS NOT REGISTERED YET -->
       <div id="signupStepBox">
         <input
           type="text"
@@ -1268,7 +1342,6 @@
         <button class="login-submit-btn" onclick="handleFirstTimeRegistration()">Complete Registration & Enter</button>
       </div>
 
-      <!-- SHOWN ONCE REGISTERED: ONLY PIN LOGIN, NO REGISTRATION DETAILS -->
       <div id="directLoginBox" class="hidden">
         <input
           type="password"
@@ -1335,7 +1408,7 @@
 
       <main class="main-area">
 
-        <!-- PAGE 1: FLOOR PRODUCTION ENTRY (STYLE-WISE COLOR DROPDOWN) -->
+        <!-- PAGE 1: FLOOR PRODUCTION ENTRY -->
         <section id="tab-entry" class="tab-page">
           <div class="page-top">
             <div>
@@ -1760,16 +1833,17 @@
           </div>
         </section>
 
-        <!-- PAGE 6: STYLE WISE SUMMARY -->
+        <!-- PAGE 6: STYLE WISE SUMMARY (STYLE-BY-STYLE COLOR BREAKDOWN + STYLE TOTAL + DELETE COMPLETED STYLE) -->
         <section id="tab-styleSummary" class="tab-page hidden">
           <div class="page-top">
             <div>
-              <h1 class="page-title">Style & Color Wise Summary</h1>
-              <p class="page-sub">Buyer, Style & Color wise Linking Pcs, Trimming Pcs & WIP (Trimming - Linking)</p>
+              <h1 class="page-title">Style Wise Summary</h1>
+              <p class="page-sub">Each Style with all Color-wise productions, Style Total, and Overall Grand Total</p>
             </div>
             <div class="chip-row">
-              <span class="chip-mint" id="styleWipBadge">Total WIP: 0 Pcs</span>
-              <button class="btn-excel" onclick="downloadExcel('styleSummaryBody', 'JL_Style_Color_Wise_Summary')">Download Excel</button>
+              <span class="chip-mint" id="styleWipBadge">Grand WIP: 0 Pcs</span>
+              <button class="btn-restore-style hidden" id="btnRestoreHiddenStyles" onclick="restoreHiddenStyles()">Restore Deleted Styles</button>
+              <button class="btn-excel" onclick="downloadExcel('styleSummaryAllBody', 'JL_Style_Wise_Summary')">Download Excel</button>
             </div>
           </div>
 
@@ -1795,9 +1869,14 @@
 
           <div class="d03-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-emerald">Buyer, Style & Color Production + WIP (Trimming - Linking)</span>
-              <button class="btn-excel" onclick="downloadExcel('styleSummaryBody', 'JL_Style_Color_Wise_Summary')">Export .XLS</button>
+              <span class="sec-ribbon ribbon-emerald">Style-by-Style Color Production & Totals</span>
+              <button class="btn-excel" onclick="downloadExcel('styleSummaryAllBody', 'JL_Style_Wise_Summary')">Export .XLS</button>
             </div>
+
+            <!-- Visual Style Blocks (One after another, each with Delete button for completed style) -->
+            <div id="styleBlocksContainer"></div>
+
+            <!-- Combined Table for Excel Export & Overall Grand Total -->
             <div class="table-scroll">
               <table>
                 <thead>
@@ -1810,13 +1889,13 @@
                     <th>WIP (Trimming - Linking)</th>
                   </tr>
                 </thead>
-                <tbody id="styleSummaryBody"></tbody>
+                <tbody id="styleSummaryAllBody"></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- PAGE 7: ADMIN SMV & BUYER FOLDERS (WITH STYLE COLOR ADD/REMOVE) -->
+        <!-- PAGE 7: ADMIN SMV & BUYER FOLDERS -->
         <section id="tab-admin" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -1859,7 +1938,6 @@
                 </div>
               </div>
 
-              <!-- Style Colors Add / Remove Box -->
               <div class="smv-color-box">
                 <span class="pill-lbl lbl-teal">Style Colors (Add / Remove)</span>
                 <div class="color-add-row">
@@ -2105,12 +2183,12 @@
           </div>
         </section>
 
-        <!-- PAGE 11: TEAM CHAT & ONLINE USERS -->
+        <!-- PAGE 11: INSTANT TEAM CHAT -->
         <section id="tab-chat" class="tab-page hidden">
           <div class="page-top">
             <div>
-              <h1 class="page-title">Team Chat</h1>
-              <p class="page-sub">Chat with online teammates and coordinate floor entries</p>
+              <h1 class="page-title">Instant Team Chat</h1>
+              <p class="page-sub">Real-time messages delivered instantly to online teammates</p>
             </div>
             <div class="chip-row">
               <span class="chip-cyan" id="chatOnlineBadge">Online Users: 1</span>
@@ -2130,15 +2208,23 @@
               </div>
 
               <div class="chat-box-panel">
+                <div class="quick-chips-bar">
+                  <button type="button" class="q-chip-btn" onclick="sendQuickChat('Entry Done!')">Entry Done!</button>
+                  <button type="button" class="q-chip-btn" onclick="sendQuickChat('Check Line WIP')">Check Line WIP</button>
+                  <button type="button" class="q-chip-btn" onclick="sendQuickChat('SMV Updated')">SMV Updated</button>
+                  <button type="button" class="q-chip-btn" onclick="sendQuickChat('Need MP Update')">Need MP Update</button>
+                </div>
+
                 <div class="chat-messages-area" id="chatMessagesArea"></div>
+
                 <div class="chat-send-row">
                   <input
                     type="text"
                     id="chatMsgInput"
-                    placeholder="Write a message..."
+                    placeholder="Type message & press Enter..."
                     onkeydown="if(event.key==='Enter')sendChatMessage()"
                   />
-                  <button class="btn-primary-grad" style="padding:10px 18px;" onclick="sendChatMessage()">Send</button>
+                  <button class="btn-primary-grad" style="padding:10px 18px;" onclick="sendChatMessage()">Send Now</button>
                 </div>
               </div>
             </div>
@@ -2177,11 +2263,13 @@
 
     const OPERATOR_ALLOWED_TABS = ["entry", "rawLog", "smvView", "linkingPerf", "trimmingPerf", "styleSummary", "chat"];
     const REG_STORAGE_KEY = "jl_tracker_registered_profile_v1";
+    const HIDDEN_STYLES_KEY = "jl_tracker_completed_styles_v1";
 
     let accessLevel = null;
     let currentUserName = "";
     let chatTargetUser = "ALL";
     let adminDraftColors = [];
+    let hiddenStyleKeys = [];
 
     const LINES_01_TO_16 = [
       "Line-01", "Line-02", "Line-03", "Line-04",
@@ -2205,6 +2293,47 @@
       return new Date(now.getTime() - offset).toISOString().slice(0, 10);
     }
 
+    function loadHiddenStyles() {
+      try {
+        const raw = localStorage.getItem(HIDDEN_STYLES_KEY);
+        hiddenStyleKeys = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        hiddenStyleKeys = [];
+      }
+      updateRestoreButtonVisibility();
+    }
+
+    function saveHiddenStyles() {
+      try {
+        localStorage.setItem(HIDDEN_STYLES_KEY, JSON.stringify(hiddenStyleKeys));
+      } catch (e) {}
+      updateRestoreButtonVisibility();
+    }
+
+    function updateRestoreButtonVisibility() {
+      const btn = document.getElementById("btnRestoreHiddenStyles");
+      if (btn) {
+        btn.classList.toggle("hidden", !hiddenStyleKeys.length);
+      }
+    }
+
+    function deleteCompletedStyleFromSummary(styleKey, labelName) {
+      if (!confirm(`Remove completed style "${labelName}" from Style Wise Summary?`)) return;
+      if (!hiddenStyleKeys.includes(styleKey)) {
+        hiddenStyleKeys.push(styleKey);
+        saveHiddenStyles();
+      }
+      renderStyleSummary();
+      showToast(`Removed ${labelName} from summary`);
+    }
+
+    function restoreHiddenStyles() {
+      hiddenStyleKeys = [];
+      saveHiddenStyles();
+      renderStyleSummary();
+      showToast("Restored all styles");
+    }
+
     function getRegisteredProfile() {
       try {
         const raw = localStorage.getItem(REG_STORAGE_KEY);
@@ -2214,7 +2343,6 @@
       }
     }
 
-    // Show registration box ONLY if user has not registered yet; otherwise show ONLY PIN login
     function initAuthScreen() {
       const reg = getRegisteredProfile();
       if (reg && reg.name) {
@@ -2248,11 +2376,12 @@
       applyRoleVisibility();
       activateTabDirectly("entry");
       sendHeartbeat();
+      pollChatInstant();
       showToast(`Welcome ${currentUserName}`);
       return true;
     }
 
-    async function handleFirstTimeRegistration() {
+    function handleFirstTimeRegistration() {
       const nameVal = document.getElementById("signupNameInput").value.trim();
       const personalPin = document.getElementById("signupUserPinInput").value.trim();
       const appPin = document.getElementById("signupAppPinInput").value.trim();
@@ -2308,6 +2437,18 @@
         const res = await callAppsScript({ action: "heartbeat", name: currentUserName });
         if (res && res.status === "success") {
           applyChatPayload(res);
+        }
+      } catch (e) {}
+    }
+
+    // Instant Chat Poll so messages arrive quickly for teammates
+    async function pollChatInstant() {
+      if (!currentUserName) return;
+      try {
+        const res = await callAppsScript({ action: "getChat" });
+        if (res && res.status === "success") {
+          applyChatPayload(res);
+          saveCache();
         }
       } catch (e) {}
     }
@@ -2383,7 +2524,12 @@
       msgArea.scrollTop = msgArea.scrollHeight;
     }
 
-    async function sendChatMessage() {
+    function sendQuickChat(presetText) {
+      document.getElementById("chatMsgInput").value = presetText;
+      sendChatMessage();
+    }
+
+    function sendChatMessage() {
       const inp = document.getElementById("chatMsgInput");
       const text = inp.value.trim();
       if (!text) return;
@@ -2391,6 +2537,7 @@
       const sender = currentUserName || "User";
       inp.value = "";
 
+      // Instant display for sender
       state.messages.push({
         sender: sender,
         receiver: chatTargetUser,
@@ -2398,19 +2545,20 @@
         time: new Date().toISOString()
       });
       renderChatView();
+      saveCache();
 
-      try {
-        const res = await callAppsScript({
-          action: "sendChat",
-          sender: sender,
-          receiver: chatTargetUser,
-          message: text
-        });
+      // Immediate push to Google Sheet so other users receive it right away
+      callAppsScript({
+        action: "sendChat",
+        sender: sender,
+        receiver: chatTargetUser,
+        message: text
+      }).then(res => {
         if (res && res.status === "success") {
           applyChatPayload(res);
           saveCache();
         }
-      } catch (e) {}
+      }).catch(() => {});
     }
 
     function toggleMobileSidebar(open) {
@@ -2465,7 +2613,10 @@
       if (tab === "styleSummary") renderStyleSummary();
       if (tab === "linkingDetails") renderOperationDetails("Linking");
       if (tab === "trimmingDetails") renderOperationDetails("Trimming");
-      if (tab === "chat") renderChatView();
+      if (tab === "chat") {
+        renderChatView();
+        pollChatInstant();
+      }
     }
 
     function switchTab(tab) {
@@ -2494,7 +2645,7 @@
       const el = document.getElementById("toastEl");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
+      setTimeout(() => el.classList.remove("show"), 2000);
     }
 
     function downloadExcel(tbodyId, filePrefix) {
@@ -2748,7 +2899,6 @@
       calculateLive();
     }
 
-    // Ultra-Fast (<2s) Optimistic Save to State + Background Google Sheet Sync
     function submitProductionEntry() {
       const date = document.getElementById("entryDate").value;
       const operation = document.getElementById("entryOperation").value;
@@ -2778,14 +2928,12 @@
         ttlMP, wh, efficiency, subMP, subWH
       };
 
-      // Instant local commit (< 100ms)
       state.entries.push(record);
       saveCache();
       renderAllReports();
       resetEntryForm(true);
       showToast("Saved!");
 
-      // Fast non-blocking background write to Google Sheet
       callAppsScript({
         action: "addProduction",
         date: date,
@@ -2987,7 +3135,6 @@
       renderSmvViewOnly();
     }
 
-    // Admin Color Chips Add / Remove
     function renderAdminColorChips() {
       const wrap = document.getElementById("adminColorChipsWrap");
       if (!wrap) return;
@@ -3023,7 +3170,6 @@
     }
 
     async function saveAdminSMV() {
-      // Also capture any typed color left in input box before saving
       const pendingColor = document.getElementById("adminNewColorInput").value.trim();
       if (pendingColor) {
         addAdminColorTag();
@@ -3427,22 +3573,32 @@
       renderOverallKpi();
     }
 
+    function formatWipText(wip) {
+      if (wip > 0) return `+${wip.toLocaleString()} Pcs`;
+      if (wip < 0) return `-${Math.abs(wip).toLocaleString()} Pcs`;
+      return "0 Pcs";
+    }
+
     function formatWipCell(wip) {
       if (wip < 0) {
-        return `<td class="wip-neg-cell">-${Math.abs(wip).toLocaleString()} Pcs</td>`;
+        return `<td class="wip-neg-cell">${formatWipText(wip)}</td>`;
       }
       if (wip > 0) {
-        return `<td class="wip-pos-cell">+${wip.toLocaleString()} Pcs</td>`;
+        return `<td class="wip-pos-cell">${formatWipText(wip)}</td>`;
       }
       return `<td class="wip-zero-cell">0 Pcs</td>`;
     }
 
+    // Style-by-style summary: each style shows all its colors, style total (all colors combined), delete option, and overall grand total
     function renderStyleSummary() {
       const q = (document.getElementById("sumSearch").value || "").trim().toLowerCase();
       const fromD = document.getElementById("sumFrom").value;
       const toD = document.getElementById("sumTo").value;
-      const tbody = document.getElementById("styleSummaryBody");
-      const map = {};
+      const blocksWrap = document.getElementById("styleBlocksContainer");
+      const allBody = document.getElementById("styleSummaryAllBody");
+
+      // Group: byStyle[styleKey] = { buyer, style, colorsMap: { colorKey: { color, linkPcs, trimPcs } } }
+      const byStyle = {};
 
       state.entries.forEach(e => {
         const op = String(e.operation || "").trim().toLowerCase();
@@ -3453,66 +3609,141 @@
         const buyer = String(e.buyer || "Unknown").trim();
         const style = String(e.style || "Unknown").trim();
         const color = String(e.color || "-").trim() || "-";
+        const styleKey = `${buyer.toLowerCase()}|||${style.toLowerCase()}`;
+
+        if (hiddenStyleKeys.includes(styleKey)) return;
 
         if (q && !buyer.toLowerCase().includes(q) && !style.toLowerCase().includes(q) && !color.toLowerCase().includes(q)) {
           return;
         }
 
-        const key = `${buyer.toLowerCase()}|||${style.toLowerCase()}|||${color.toLowerCase()}`;
-        if (!map[key]) {
-          map[key] = { buyer, style, color, linkPcs: 0, trimPcs: 0 };
+        if (!byStyle[styleKey]) {
+          byStyle[styleKey] = { buyer: buyer, style: style, colorsMap: {} };
         }
+
+        const cKey = color.toLowerCase();
+        if (!byStyle[styleKey].colorsMap[cKey]) {
+          byStyle[styleKey].colorsMap[cKey] = { color: color, linkPcs: 0, trimPcs: 0 };
+        }
+
         const pcs = Number(e.totalProduction) || 0;
-        if (op === "linking") map[key].linkPcs += pcs;
-        if (op === "trimming") map[key].trimPcs += pcs;
+        if (op === "linking") byStyle[styleKey].colorsMap[cKey].linkPcs += pcs;
+        if (op === "trimming") byStyle[styleKey].colorsMap[cKey].trimPcs += pcs;
       });
 
-      const list = Object.values(map).sort((a, b) =>
-        a.buyer.localeCompare(b.buyer) ||
-        a.style.localeCompare(b.style) ||
-        a.color.localeCompare(b.color)
+      const styleKeys = Object.keys(byStyle).sort((a, b) =>
+        byStyle[a].buyer.localeCompare(byStyle[b].buyer) ||
+        byStyle[a].style.localeCompare(byStyle[b].style)
       );
 
-      if (!list.length) {
-        document.getElementById("styleWipBadge").textContent = "Total WIP: 0 Pcs";
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No style & color summary records</td></tr>`;
+      if (!styleKeys.length) {
+        document.getElementById("styleWipBadge").textContent = "Grand WIP: 0 Pcs";
+        blocksWrap.innerHTML = `<div style="padding:14px;color:#64748b;font-size:13px;">No active style summary records</div>`;
+        allBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No records</td></tr>`;
         return;
       }
 
-      let totLink = 0, totTrim = 0, totWip = 0;
-      const html = list.map(item => {
-        const wip = item.trimPcs - item.linkPcs;
-        totLink += item.linkPcs;
-        totTrim += item.trimPcs;
-        totWip  += wip;
+      let grandLink = 0, grandTrim = 0, grandWip = 0;
+      let blocksHtml = "";
+      let tableHtml = "";
 
-        return `
-          <tr>
-            <td><strong>${escHtml(item.buyer)}</strong></td>
-            <td>${escHtml(item.style)}</td>
-            <td><strong>${escHtml(item.color)}</strong></td>
-            <td>${item.linkPcs.toLocaleString()} Pcs</td>
-            <td>${item.trimPcs.toLocaleString()} Pcs</td>
-            ${formatWipCell(wip)}
+      styleKeys.forEach(sKey => {
+        const sObj = byStyle[sKey];
+        const colorEntries = Object.values(sObj.colorsMap).sort((a, b) => a.color.localeCompare(b.color));
+
+        let stLink = 0, stTrim = 0, stWip = 0;
+        let colorRowsHtml = "";
+
+        colorEntries.forEach(cItem => {
+          const cWip = cItem.trimPcs - cItem.linkPcs;
+          stLink += cItem.linkPcs;
+          stTrim += cItem.trimPcs;
+          stWip  += cWip;
+
+          const rowStr = `
+            <tr>
+              <td><strong>${escHtml(sObj.buyer)}</strong></td>
+              <td>${escHtml(sObj.style)}</td>
+              <td><strong>${escHtml(cItem.color)}</strong></td>
+              <td>${cItem.linkPcs.toLocaleString()} Pcs</td>
+              <td>${cItem.trimPcs.toLocaleString()} Pcs</td>
+              ${formatWipCell(cWip)}
+            </tr>
+          `;
+          colorRowsHtml += rowStr;
+          tableHtml += rowStr;
+        });
+
+        grandLink += stLink;
+        grandTrim += stTrim;
+        grandWip  += stWip;
+
+        const styleTotalRow = `
+          <tr class="sub-row">
+            <td>${escHtml(sObj.buyer)}</td>
+            <td>Style Total (${escHtml(sObj.style)})</td>
+            <td>All Colors (${colorEntries.length})</td>
+            <td>${stLink.toLocaleString()} Pcs</td>
+            <td>${stTrim.toLocaleString()} Pcs</td>
+            <td>${formatWipText(stWip)}</td>
           </tr>
         `;
-      }).join("");
+        tableHtml += styleTotalRow;
 
-      const badgeText = totWip > 0 ? `+${totWip.toLocaleString()} Pcs` : `${totWip.toLocaleString()} Pcs`;
-      document.getElementById("styleWipBadge").textContent = `Total WIP: ${badgeText}`;
+        blocksHtml += `
+          <div class="style-block-card">
+            <div class="style-block-header">
+              <div class="style-block-title">Buyer: ${escHtml(sObj.buyer)} • Style: ${escHtml(sObj.style)}</div>
+              <button type="button" class="btn-remove-style" onclick="deleteCompletedStyleFromSummary('${escJs(sKey)}', '${escJs(sObj.style)}')">
+                Delete Style
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Color</th>
+                    <th>Linking Pcs</th>
+                    <th>Trimming Pcs</th>
+                    <th>WIP (Trimming - Linking)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${colorEntries.map(cItem => {
+                    const cWip = cItem.trimPcs - cItem.linkPcs;
+                    return `
+                      <tr>
+                        <td><strong>${escHtml(cItem.color)}</strong></td>
+                        <td>${cItem.linkPcs.toLocaleString()} Pcs</td>
+                        <td>${cItem.trimPcs.toLocaleString()} Pcs</td>
+                        ${formatWipCell(cWip)}
+                      </tr>
+                    `;
+                  }).join("")}
+                  <tr class="sub-row">
+                    <td>Style Total (All Colors)</td>
+                    <td>${stLink.toLocaleString()} Pcs</td>
+                    <td>${stTrim.toLocaleString()} Pcs</td>
+                    <td>${formatWipText(stWip)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      });
 
-      const grandWipStr = totWip > 0
-        ? `+${totWip.toLocaleString()} Pcs`
-        : (totWip < 0 ? `-${Math.abs(totWip).toLocaleString()} Pcs` : "0 Pcs");
+      blocksWrap.innerHTML = blocksHtml;
+      document.getElementById("styleWipBadge").textContent = `Grand WIP: ${formatWipText(grandWip)}`;
 
-      tbody.innerHTML = html + `
+      allBody.innerHTML = tableHtml + `
         <tr class="total-row">
-          <td>Grand Total</td>
-          <td>-</td>
-          <td>-</td>
-          <td>${totLink.toLocaleString()} Pcs</td>
-          <td>${totTrim.toLocaleString()} Pcs</td>
-          <td>${grandWipStr}</td>
+          <td>Overall Grand Total</td>
+          <td>All Styles (${styleKeys.length})</td>
+          <td>All Colors</td>
+          <td>${grandLink.toLocaleString()} Pcs</td>
+          <td>${grandTrim.toLocaleString()} Pcs</td>
+          <td>${formatWipText(grandWip)}</td>
         </tr>
       `;
     }
@@ -3633,6 +3864,7 @@
     }
 
     initAuthScreen();
+    loadHiddenStyles();
     initLineDropdowns();
     renderAdminColorChips();
     const todayStr = getTodayISO();
@@ -3640,6 +3872,13 @@
     document.getElementById("rawDate").value = todayStr;
     loadCache();
     fetchSheetData(false);
+
+    // Fast chat polling every 1.5s for instant message delivery
+    setInterval(() => {
+      if (currentUserName) pollChatInstant();
+    }, 1500);
+
+    // Sheet sync & online heartbeat every 6s
     setInterval(() => {
       fetchSheetData(false);
       if (currentUserName) sendHeartbeat();
