@@ -1138,10 +1138,12 @@
     tbody tr:nth-child(even) td { background: #f8fafc; }
     tbody tr:hover td { background: #ecfdf5; }
 
+    /* Deep Indigo-Violet Cell Color for Style Total Row */
     tr.sub-row td {
-      background: #fefce8 !important;
+      background: linear-gradient(90deg, #4338ca 0%, #6d28d9 100%) !important;
       font-weight: 800;
-      color: #854d0e;
+      color: #ffffff !important;
+      border-bottom: 1px solid #5b21b6;
       text-align: center !important;
     }
 
@@ -1829,7 +1831,7 @@
           </div>
         </section>
 
-        <!-- PAGE 6: STYLE WISE SUMMARY (SINGLE CONTINUOUS TABLE LIKE 1ST PHOTO + STYLE TOTAL + GRAND TOTAL + DELETE COMPLETED STYLE) -->
+        <!-- PAGE 6: STYLE WISE SUMMARY -->
         <section id="tab-styleSummary" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -3593,7 +3595,6 @@
       return `<td class="wip-zero-cell">0 Pcs</td>`;
     }
 
-    // Single continuous table like 1st photo: Style colors -> Style Total -> Overall Grand Total
     function renderStyleSummary() {
       const q = (document.getElementById("sumSearch").value || "").trim().toLowerCase();
       const fromD = document.getElementById("sumFrom").value;
