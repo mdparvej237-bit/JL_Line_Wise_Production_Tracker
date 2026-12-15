@@ -651,38 +651,35 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
-    /* Style Summary Block Per Style */
-    .style-block-card {
-      background: #ffffff;
-      border: 1.5px solid #a7f3d0;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-    }
-
-    .style-block-header {
+    .style-cleanup-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
     }
 
-    .style-block-title {
-      font-size: 14px;
-      font-weight: 800;
+    .style-cleanup-bar select {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #10b981;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
       color: #064e3b;
+      outline: none;
     }
 
     .btn-remove-style {
       background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
       color: #ffffff;
       border: none;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 9px;
       font-size: 11.5px;
       font-weight: 800;
@@ -693,14 +690,13 @@
       background: #fef9c3;
       color: #854d0e;
       border: 1px solid #facc15;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 11px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Unique Live Chat UI */
     .chat-layout {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -1833,16 +1829,15 @@
           </div>
         </section>
 
-        <!-- PAGE 6: STYLE WISE SUMMARY (STYLE-BY-STYLE COLOR BREAKDOWN + STYLE TOTAL + DELETE COMPLETED STYLE) -->
+        <!-- PAGE 6: STYLE WISE SUMMARY (SINGLE CONTINUOUS TABLE LIKE 1ST PHOTO + STYLE TOTAL + GRAND TOTAL + DELETE COMPLETED STYLE) -->
         <section id="tab-styleSummary" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Style Wise Summary</h1>
-              <p class="page-sub">Each Style with all Color-wise productions, Style Total, and Overall Grand Total</p>
+              <p class="page-sub">All styles with color-wise productions, style totals & overall grand total</p>
             </div>
             <div class="chip-row">
               <span class="chip-mint" id="styleWipBadge">Grand WIP: 0 Pcs</span>
-              <button class="btn-restore-style hidden" id="btnRestoreHiddenStyles" onclick="restoreHiddenStyles()">Restore Deleted Styles</button>
               <button class="btn-excel" onclick="downloadExcel('styleSummaryAllBody', 'JL_Style_Wise_Summary')">Download Excel</button>
             </div>
           </div>
@@ -1869,14 +1864,19 @@
 
           <div class="d03-card">
             <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-emerald">Style-by-Style Color Production & Totals</span>
+              <span class="sec-ribbon ribbon-emerald">Style Wise Production Summary</span>
               <button class="btn-excel" onclick="downloadExcel('styleSummaryAllBody', 'JL_Style_Wise_Summary')">Export .XLS</button>
             </div>
 
-            <!-- Visual Style Blocks (One after another, each with Delete button for completed style) -->
-            <div id="styleBlocksContainer"></div>
+            <div class="style-cleanup-bar">
+              <span style="font-size:12px;font-weight:800;color:#064e3b;">Completed Style:</span>
+              <select id="completedStyleSelect">
+                <option value="">-- Select Completed Style --</option>
+              </select>
+              <button type="button" class="btn-remove-style" onclick="deleteSelectedCompletedStyle()">Delete Style</button>
+              <button type="button" class="btn-restore-style hidden" id="btnRestoreHiddenStyles" onclick="restoreHiddenStyles()">Restore Deleted</button>
+            </div>
 
-            <!-- Combined Table for Excel Export & Overall Grand Total -->
             <div class="table-scroll">
               <table>
                 <thead>
@@ -2317,14 +2317,21 @@
       }
     }
 
-    function deleteCompletedStyleFromSummary(styleKey, labelName) {
+    function deleteSelectedCompletedStyle() {
+      const sel = document.getElementById("completedStyleSelect");
+      const styleKey = sel.value;
+      if (!styleKey) {
+        showToast("Select a completed style first");
+        return;
+      }
+      const labelName = sel.options[sel.selectedIndex].text;
       if (!confirm(`Remove completed style "${labelName}" from Style Wise Summary?`)) return;
       if (!hiddenStyleKeys.includes(styleKey)) {
         hiddenStyleKeys.push(styleKey);
         saveHiddenStyles();
       }
       renderStyleSummary();
-      showToast(`Removed ${labelName} from summary`);
+      showToast(`Removed ${labelName}`);
     }
 
     function restoreHiddenStyles() {
@@ -2441,7 +2448,6 @@
       } catch (e) {}
     }
 
-    // Instant Chat Poll so messages arrive quickly for teammates
     async function pollChatInstant() {
       if (!currentUserName) return;
       try {
@@ -2537,7 +2543,6 @@
       const sender = currentUserName || "User";
       inp.value = "";
 
-      // Instant display for sender
       state.messages.push({
         sender: sender,
         receiver: chatTargetUser,
@@ -2547,7 +2552,6 @@
       renderChatView();
       saveCache();
 
-      // Immediate push to Google Sheet so other users receive it right away
       callAppsScript({
         action: "sendChat",
         sender: sender,
@@ -3589,15 +3593,14 @@
       return `<td class="wip-zero-cell">0 Pcs</td>`;
     }
 
-    // Style-by-style summary: each style shows all its colors, style total (all colors combined), delete option, and overall grand total
+    // Single continuous table like 1st photo: Style colors -> Style Total -> Overall Grand Total
     function renderStyleSummary() {
       const q = (document.getElementById("sumSearch").value || "").trim().toLowerCase();
       const fromD = document.getElementById("sumFrom").value;
       const toD = document.getElementById("sumTo").value;
-      const blocksWrap = document.getElementById("styleBlocksContainer");
       const allBody = document.getElementById("styleSummaryAllBody");
+      const selComp = document.getElementById("completedStyleSelect");
 
-      // Group: byStyle[styleKey] = { buyer, style, colorsMap: { colorKey: { color, linkPcs, trimPcs } } }
       const byStyle = {};
 
       state.entries.forEach(e => {
@@ -3636,15 +3639,20 @@
         byStyle[a].style.localeCompare(byStyle[b].style)
       );
 
+      if (selComp) {
+        const prevVal = selComp.value;
+        selComp.innerHTML = `<option value="">-- Select Completed Style --</option>` +
+          styleKeys.map(k => `<option value="${escAttr(k)}">${escHtml(`${byStyle[k].buyer} - ${byStyle[k].style}`)}</option>`).join("");
+        if (prevVal && styleKeys.includes(prevVal)) selComp.value = prevVal;
+      }
+
       if (!styleKeys.length) {
         document.getElementById("styleWipBadge").textContent = "Grand WIP: 0 Pcs";
-        blocksWrap.innerHTML = `<div style="padding:14px;color:#64748b;font-size:13px;">No active style summary records</div>`;
-        allBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No records</td></tr>`;
+        allBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No style summary records</td></tr>`;
         return;
       }
 
       let grandLink = 0, grandTrim = 0, grandWip = 0;
-      let blocksHtml = "";
       let tableHtml = "";
 
       styleKeys.forEach(sKey => {
@@ -3652,7 +3660,6 @@
         const colorEntries = Object.values(sObj.colorsMap).sort((a, b) => a.color.localeCompare(b.color));
 
         let stLink = 0, stTrim = 0, stWip = 0;
-        let colorRowsHtml = "";
 
         colorEntries.forEach(cItem => {
           const cWip = cItem.trimPcs - cItem.linkPcs;
@@ -3660,80 +3667,34 @@
           stTrim += cItem.trimPcs;
           stWip  += cWip;
 
-          const rowStr = `
+          tableHtml += `
             <tr>
               <td><strong>${escHtml(sObj.buyer)}</strong></td>
               <td>${escHtml(sObj.style)}</td>
               <td><strong>${escHtml(cItem.color)}</strong></td>
-              <td>${cItem.linkPcs.toLocaleString()} Pcs</td>
-              <td>${cItem.trimPcs.toLocaleString()} Pcs</td>
+              <td>${cItem.linkPcs.toLocaleString()}</td>
+              <td>${cItem.trimPcs.toLocaleString()}</td>
               ${formatWipCell(cWip)}
             </tr>
           `;
-          colorRowsHtml += rowStr;
-          tableHtml += rowStr;
         });
 
         grandLink += stLink;
         grandTrim += stTrim;
         grandWip  += stWip;
 
-        const styleTotalRow = `
+        tableHtml += `
           <tr class="sub-row">
             <td>${escHtml(sObj.buyer)}</td>
             <td>Style Total (${escHtml(sObj.style)})</td>
             <td>All Colors (${colorEntries.length})</td>
-            <td>${stLink.toLocaleString()} Pcs</td>
-            <td>${stTrim.toLocaleString()} Pcs</td>
+            <td>${stLink.toLocaleString()}</td>
+            <td>${stTrim.toLocaleString()}</td>
             <td>${formatWipText(stWip)}</td>
           </tr>
         `;
-        tableHtml += styleTotalRow;
-
-        blocksHtml += `
-          <div class="style-block-card">
-            <div class="style-block-header">
-              <div class="style-block-title">Buyer: ${escHtml(sObj.buyer)} • Style: ${escHtml(sObj.style)}</div>
-              <button type="button" class="btn-remove-style" onclick="deleteCompletedStyleFromSummary('${escJs(sKey)}', '${escJs(sObj.style)}')">
-                Delete Style
-              </button>
-            </div>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Color</th>
-                    <th>Linking Pcs</th>
-                    <th>Trimming Pcs</th>
-                    <th>WIP (Trimming - Linking)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${colorEntries.map(cItem => {
-                    const cWip = cItem.trimPcs - cItem.linkPcs;
-                    return `
-                      <tr>
-                        <td><strong>${escHtml(cItem.color)}</strong></td>
-                        <td>${cItem.linkPcs.toLocaleString()} Pcs</td>
-                        <td>${cItem.trimPcs.toLocaleString()} Pcs</td>
-                        ${formatWipCell(cWip)}
-                      </tr>
-                    `;
-                  }).join("")}
-                  <tr class="sub-row">
-                    <td>Style Total (All Colors)</td>
-                    <td>${stLink.toLocaleString()} Pcs</td>
-                    <td>${stTrim.toLocaleString()} Pcs</td>
-                    <td>${formatWipText(stWip)}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
       });
 
-      blocksWrap.innerHTML = blocksHtml;
       document.getElementById("styleWipBadge").textContent = `Grand WIP: ${formatWipText(grandWip)}`;
 
       allBody.innerHTML = tableHtml + `
@@ -3741,8 +3702,8 @@
           <td>Overall Grand Total</td>
           <td>All Styles (${styleKeys.length})</td>
           <td>All Colors</td>
-          <td>${grandLink.toLocaleString()} Pcs</td>
-          <td>${grandTrim.toLocaleString()} Pcs</td>
+          <td>${grandLink.toLocaleString()}</td>
+          <td>${grandTrim.toLocaleString()}</td>
           <td>${formatWipText(grandWip)}</td>
         </tr>
       `;
@@ -3873,12 +3834,10 @@
     loadCache();
     fetchSheetData(false);
 
-    // Fast chat polling every 1.5s for instant message delivery
     setInterval(() => {
       if (currentUserName) pollChatInstant();
     }, 1500);
 
-    // Sheet sync & online heartbeat every 6s
     setInterval(() => {
       fetchSheetData(false);
       if (currentUserName) sendHeartbeat();
