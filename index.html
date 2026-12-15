@@ -212,12 +212,12 @@
       border: 2px solid #a7f3d0;
       background: rgba(240, 253, 244, 0.9);
       color: var(--text-main);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: 5px;
       text-align: center;
       outline: none;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       transition: all 0.2s ease;
     }
 
@@ -550,13 +550,6 @@
       margin-bottom: 14px;
     }
 
-    .kpi-4-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
     .kpi-5-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -677,7 +670,6 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
-    /* Bar Chart Visuals for Efficiency Graph Page */
     .chart-rows-list {
       display: flex;
       flex-direction: column;
@@ -1308,7 +1300,7 @@
     @media (max-width: 1200px) {
       .split-grid, .chat-layout { grid-template-columns: 1fr; }
       .grid-6, .grid-5, .kpi-5-strip { grid-template-columns: repeat(3, 1fr); }
-      .grid-4, .kpi-4-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 820px) {
@@ -1350,7 +1342,7 @@
       .gk-lbl { font-size: 10px; }
       .gk-val { font-size: 16.5px; }
       .gk-sub { display: none; }
-      .grid-6, .grid-5, .grid-4, .grid-3, .kpi-5-strip, .kpi-4-strip {
+      .grid-6, .grid-5, .grid-4, .grid-3, .kpi-5-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
@@ -1374,7 +1366,7 @@
 </head>
 <body>
 
-  <!-- AUTH SCREEN: CHOOSE OWN PASSWORD AT REGISTRATION -> LOGIN WITH THAT PASSWORD -->
+  <!-- AUTH SCREEN: REGISTRATION WITH (WEB APP PIN + OWN CUSTOM PIN) -> LOGIN WITH OWN CUSTOM PIN -->
   <div class="login-shell" id="loginPage">
     <div class="birds-sky" id="birdsSky">
       <div class="bird-wrap bird-1">
@@ -1406,9 +1398,9 @@
     <div class="d03-card login-card">
       <div class="login-emblem">JL</div>
       <div class="login-brand">JL_Line_Wise_Production_Tracker</div>
-      <div class="login-tagline" id="loginSubLabel">Register with your Name & your own Password</div>
+      <div class="login-tagline" id="loginSubLabel">Register with Name, Web App PIN & Your Own PIN</div>
 
-      <!-- FIRST-TIME REGISTRATION (ONLY IF NOT REGISTERED) -->
+      <!-- REGISTRATION PAGE (SHOWN ONLY WHEN NOT REGISTERED) -->
       <div id="signupStepBox">
         <input
           type="text"
@@ -1420,24 +1412,33 @@
         <input
           type="password"
           class="login-pin-field"
-          id="signupPasswordInput"
-          maxlength="24"
+          id="signupAppPinInput"
+          maxlength="12"
+          autocomplete="off"
+          placeholder="Web App PIN"
+          onkeydown="if(event.key==='Enter')handleFirstTimeRegistration()"
+        />
+        <input
+          type="password"
+          class="login-pin-field"
+          id="signupCustomPinInput"
+          maxlength="16"
           autocomplete="new-password"
-          placeholder="Choose Your Password"
+          placeholder="Your Own PIN (For Login)"
           onkeydown="if(event.key==='Enter')handleFirstTimeRegistration()"
         />
         <button class="login-submit-btn" onclick="handleFirstTimeRegistration()">Register & Enter</button>
       </div>
 
-      <!-- LOGIN WITH USER'S CHOSEN PASSWORD -->
+      <!-- PIN LOGIN PAGE (SHOWN ONCE REGISTERED: LOGIN WITH OWN PIN) -->
       <div id="directLoginBox" class="hidden">
         <input
           type="password"
           class="login-pin-field"
-          id="loginPasswordInput"
-          maxlength="24"
+          id="loginOwnPinInput"
+          maxlength="16"
           autocomplete="current-password"
-          placeholder="Enter Your Password"
+          placeholder="Enter Your PIN"
           onkeydown="if(event.key==='Enter')handleLogin()"
         />
         <button class="login-submit-btn" onclick="handleLogin()">Login</button>
@@ -1759,12 +1760,12 @@
           </div>
         </section>
 
-        <!-- PAGE 4: LINKING LINE PERFORMANCE (ACTUAL TOTAL W.H, NO AVG W.H) -->
+        <!-- PAGE 4: LINKING LINE PERFORMANCE (WITH AVERAGE W.H = TOTAL W.H / TOTAL MP) -->
         <section id="tab-linkingPerf" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Linking Line Performance (Floor Wise)</h1>
-              <p class="page-sub">Actual Total W.H • 3rd Floor (01–16) & 2nd Floor (17–33)</p>
+              <p class="page-sub">Average W.H = Total W.H ÷ Total MP • 3rd Floor (01–16) & 2nd Floor (17–33)</p>
             </div>
             <div class="chip-row">
               <span class="chip-mint">2nd Linking SAH & W.H Included</span>
@@ -1799,7 +1800,7 @@
             <div class="glossy-kpi gk-yellow">
               <div class="gk-lbl">3rd Floor Manpower</div>
               <div class="gk-val" id="link3TotalMP">0</div>
-              <div class="gk-sub">Summed MP</div>
+              <div class="gk-sub">Total MP</div>
             </div>
             <div class="glossy-kpi gk-turquoise">
               <div class="gk-lbl">3rd Floor Total SAH</div>
@@ -1832,6 +1833,7 @@
                     <th>Manpower</th>
                     <th>Total SAH</th>
                     <th>Total W.H</th>
+                    <th>Average W.H</th>
                     <th>Efficiency (%)</th>
                   </tr>
                 </thead>
@@ -1857,7 +1859,7 @@
             <div class="glossy-kpi gk-yellow">
               <div class="gk-lbl">2nd Floor Manpower</div>
               <div class="gk-val" id="link2TotalMP">0</div>
-              <div class="gk-sub">Summed MP</div>
+              <div class="gk-sub">Total MP</div>
             </div>
             <div class="glossy-kpi gk-turquoise">
               <div class="gk-lbl">2nd Floor Total SAH</div>
@@ -1890,6 +1892,7 @@
                     <th>Manpower</th>
                     <th>Total SAH</th>
                     <th>Total W.H</th>
+                    <th>Average W.H</th>
                     <th>Efficiency (%)</th>
                   </tr>
                 </thead>
@@ -1904,12 +1907,12 @@
           </div>
         </section>
 
-        <!-- PAGE 5: TRIMMING LINE PERFORMANCE (ACTUAL TOTAL W.H, NO AVG W.H) -->
+        <!-- PAGE 5: TRIMMING LINE PERFORMANCE (WITH AVERAGE W.H = TOTAL W.H / TOTAL MP) -->
         <section id="tab-trimmingPerf" class="tab-page hidden">
           <div class="page-top">
             <div>
               <h1 class="page-title">Trimming Line Performance (Floor Wise)</h1>
-              <p class="page-sub">Actual Total W.H • Trimming 3rd Floor (01–16) & Trimming 2nd Floor (17–33)</p>
+              <p class="page-sub">Average W.H = Total W.H ÷ Total MP • Trimming 3rd Floor (01–16) & Trimming 2nd Floor (17–33)</p>
             </div>
             <div class="chip-row">
               <span class="chip-yellow">2nd Trimming SAH & W.H Included</span>
@@ -1944,7 +1947,7 @@
             <div class="glossy-kpi gk-yellow">
               <div class="gk-lbl">3rd Floor Manpower</div>
               <div class="gk-val" id="trim3TotalMP">0</div>
-              <div class="gk-sub">Summed MP</div>
+              <div class="gk-sub">Total MP</div>
             </div>
             <div class="glossy-kpi gk-turquoise">
               <div class="gk-lbl">3rd Floor Total SAH</div>
@@ -1977,6 +1980,7 @@
                     <th>Manpower</th>
                     <th>Total SAH</th>
                     <th>Total W.H</th>
+                    <th>Average W.H</th>
                     <th>Efficiency (%)</th>
                   </tr>
                 </thead>
@@ -2002,7 +2006,7 @@
             <div class="glossy-kpi gk-yellow">
               <div class="gk-lbl">2nd Floor Manpower</div>
               <div class="gk-val" id="trim2TotalMP">0</div>
-              <div class="gk-sub">Summed MP</div>
+              <div class="gk-sub">Total MP</div>
             </div>
             <div class="glossy-kpi gk-turquoise">
               <div class="gk-lbl">2nd Floor Total SAH</div>
@@ -2035,6 +2039,7 @@
                     <th>Manpower</th>
                     <th>Total SAH</th>
                     <th>Total W.H</th>
+                    <th>Average W.H</th>
                     <th>Efficiency (%)</th>
                   </tr>
                 </thead>
@@ -2251,7 +2256,6 @@
             </div>
           </div>
 
-          <!-- 3RD FLOOR OVERALL KPI -->
           <div class="floor-divider-banner">Overall KPI — 3rd Floor (Lines 01 – 16)</div>
 
           <div class="kpi-5-strip">
@@ -2304,7 +2308,6 @@
             </div>
           </div>
 
-          <!-- 2ND FLOOR OVERALL KPI -->
           <div class="floor-divider-banner floor-divider-2nd">Overall KPI — 2nd Floor (Lines 17 – 33)</div>
 
           <div class="kpi-5-strip">
@@ -2358,7 +2361,7 @@
           </div>
         </section>
 
-        <!-- PAGE 9: LINKING PRODUCTION DETAILS (DATE WISE + STYLE WISE) -->
+        <!-- PAGE 9: LINKING PRODUCTION DETAILS -->
         <section id="tab-linkingDetails" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -2382,7 +2385,7 @@
                 </select>
               </div>
               <div class="input-box">
-                <span class="pill-lbl lbl-indigo">Filter Line / Style</span>
+                <span class="pill-lbl lbl-indigo">Filter Line</span>
                 <select id="linkDetailLine" onchange="renderOperationDetails('Linking')"></select>
               </div>
               <div class="input-box">
@@ -2422,7 +2425,7 @@
           </div>
         </section>
 
-        <!-- PAGE 10: TRIMMING PRODUCTION DETAILS (DATE WISE + STYLE WISE) -->
+        <!-- PAGE 10: TRIMMING PRODUCTION DETAILS -->
         <section id="tab-trimmingDetails" class="tab-page hidden">
           <div class="page-top">
             <div>
@@ -2623,7 +2626,6 @@
     let adminDraftColors = [];
     let hiddenStyleKeys = [];
 
-    // 3rd Floor: Line-01 to Line-16 | 2nd Floor: Line-17 to Line-33
     const LINES_01_TO_16 = Array.from({ length: 16 }, (_, i) => `Line-${String(i + 1).padStart(2, "0")}`);
     const LINES_17_TO_33 = Array.from({ length: 17 }, (_, i) => `Line-${String(i + 17).padStart(2, "0")}`);
 
@@ -2714,16 +2716,17 @@
       }
     }
 
+    // Show Registration Page ONLY if not registered; once registered, show ONLY PIN Login Page
     function initAuthScreen() {
       const reg = getRegisteredProfile();
-      if (reg && reg.name && reg.password) {
+      if (reg && reg.name && reg.ownPin) {
         document.getElementById("signupStepBox").classList.add("hidden");
         document.getElementById("directLoginBox").classList.remove("hidden");
-        document.getElementById("loginSubLabel").textContent = `Welcome ${reg.name} • Enter your password to login`;
+        document.getElementById("loginSubLabel").textContent = `${reg.name} • Enter your PIN to login`;
       } else {
         document.getElementById("signupStepBox").classList.remove("hidden");
         document.getElementById("directLoginBox").classList.add("hidden");
-        document.getElementById("loginSubLabel").textContent = "Register with your Name & your own Password";
+        document.getElementById("loginSubLabel").textContent = "Register with Name, Web App PIN & Your Own PIN";
       }
     }
 
@@ -2742,16 +2745,24 @@
 
     function handleFirstTimeRegistration() {
       const nameVal = document.getElementById("signupNameInput").value.trim();
-      const chosenPass = document.getElementById("signupPasswordInput").value.trim();
+      const appPinVal = document.getElementById("signupAppPinInput").value.trim();
+      const ownPinVal = document.getElementById("signupCustomPinInput").value.trim();
 
-      if (!nameVal || !chosenPass) {
-        showToast("Enter your Name and choose your Password");
+      if (!nameVal || !appPinVal || !ownPinVal) {
+        showToast("Enter Name, Web App PIN & Your Own PIN");
+        return;
+      }
+
+      if (appPinVal !== _operatorPin && appPinVal !== _adminPin) {
+        showToast("Invalid Web App PIN");
+        document.getElementById("signupAppPinInput").value = "";
         return;
       }
 
       const profileObj = {
         name: nameVal,
-        password: chosenPass
+        appPin: appPinVal,
+        ownPin: ownPinVal
       };
 
       try {
@@ -2759,16 +2770,16 @@
       } catch (e) {}
 
       document.getElementById("signupNameInput").value = "";
-      document.getElementById("signupPasswordInput").value = "";
+      document.getElementById("signupAppPinInput").value = "";
+      document.getElementById("signupCustomPinInput").value = "";
       initAuthScreen();
 
-      const isAdmin = chosenPass === _adminPin;
-      enterWorkspaceWithUser(nameVal, isAdmin);
+      enterWorkspaceWithUser(nameVal, appPinVal === _adminPin);
 
       callAppsScript({
         action: "signupUser",
         name: nameVal,
-        userPin: chosenPass
+        userPin: ownPinVal
       }).then(res => {
         if (res && res.status === "success") {
           applyChatPayload(res);
@@ -2778,43 +2789,21 @@
     }
 
     function handleLogin() {
-      const enteredPass = document.getElementById("loginPasswordInput").value.trim();
-      if (!enteredPass) {
-        showToast("Enter your Password");
+      const enteredPin = document.getElementById("loginOwnPinInput").value.trim();
+      if (!enteredPin) {
+        showToast("Enter your PIN");
         return;
       }
 
       const reg = getRegisteredProfile();
-      const matchedLocalUser = reg && reg.password === enteredPass;
-      const matchedSheetUser = (state.users || []).find(u => u.password && String(u.password).trim() === enteredPass);
-
-      if (matchedLocalUser) {
-        document.getElementById("loginPasswordInput").value = "";
-        enterWorkspaceWithUser(reg.name, enteredPass === _adminPin);
+      if (reg && reg.ownPin && enteredPin === String(reg.ownPin).trim()) {
+        document.getElementById("loginOwnPinInput").value = "";
+        enterWorkspaceWithUser(reg.name, reg.appPin === _adminPin);
         return;
       }
 
-      if (matchedSheetUser) {
-        try {
-          localStorage.setItem(REG_STORAGE_KEY, JSON.stringify({
-            name: matchedSheetUser.name,
-            password: enteredPass
-          }));
-        } catch (e) {}
-        document.getElementById("loginPasswordInput").value = "";
-        enterWorkspaceWithUser(matchedSheetUser.name, enteredPass === _adminPin);
-        return;
-      }
-
-      if (enteredPass === _adminPin || enteredPass === _operatorPin) {
-        const fallbackName = (reg && reg.name) ? reg.name : "Floor User";
-        document.getElementById("loginPasswordInput").value = "";
-        enterWorkspaceWithUser(fallbackName, enteredPass === _adminPin);
-        return;
-      }
-
-      showToast("Invalid Password");
-      document.getElementById("loginPasswordInput").value = "";
+      showToast("Wrong PIN");
+      document.getElementById("loginOwnPinInput").value = "";
     }
 
     async function sendHeartbeat() {
@@ -3078,7 +3067,7 @@
 
     function loadCache() {
       try {
-        const raw = localStorage.getItem("jl_tracker_d03_floors_v7");
+        const raw = localStorage.getItem("jl_tracker_d03_floors_v8");
         if (raw) {
           const parsed = JSON.parse(raw);
           state.styles = parsed.styles || [];
@@ -3095,7 +3084,7 @@
 
     function saveCache() {
       try {
-        localStorage.setItem("jl_tracker_d03_floors_v7", JSON.stringify({
+        localStorage.setItem("jl_tracker_d03_floors_v8", JSON.stringify({
           styles: state.styles,
           entries: state.entries,
           users: state.users,
@@ -3766,7 +3755,7 @@
       `).join("");
     }
 
-    // Actual Total W.H (no Avg W.H)
+    // Average W.H = Total W.H / Total MP
     function buildFloorPerfBlock(targetOp, floorCode, fromD, toD, ids) {
       const isLink = targetOp === "Linking";
       const primaryOpName = isLink ? "linking" : "trimming";
@@ -3815,11 +3804,12 @@
         document.getElementById(ids.sahId).textContent  = "0.00";
         document.getElementById(ids.whId).textContent   = "0.00";
         document.getElementById(ids.effId).textContent  = "0.00%";
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No ${floorTitle} performance data</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No ${floorTitle} performance data</td></tr>`;
       } else {
         let sumProd = 0, sumMP = 0, sumSAH = 0, sumWH = 0;
         const html = keys.map(ln => {
           const d = map[ln];
+          const avgWH = d.mp > 0 ? d.wh / d.mp : 0;
           const eff = d.wh > 0 ? (d.sah / d.wh) * 100 : 0;
           sumProd += d.prod;
           sumMP   += d.mp;
@@ -3833,12 +3823,14 @@
               <td><strong>${d.mp.toLocaleString()}</strong></td>
               <td>${d.sah.toFixed(2)}</td>
               <td>${d.wh.toFixed(2)}</td>
+              <td>${avgWH.toFixed(2)}</td>
               <td><strong>${eff.toFixed(2)}%</strong></td>
             </tr>
           `;
         }).join("");
 
         const totalEff = sumWH > 0 ? (sumSAH / sumWH) * 100 : 0;
+        const totalAvgWH = sumMP > 0 ? sumWH / sumMP : 0;
 
         document.getElementById(ids.prodId).textContent = sumProd.toLocaleString();
         document.getElementById(ids.mpId).textContent   = sumMP.toLocaleString();
@@ -3853,6 +3845,7 @@
             <td>${sumMP.toLocaleString()}</td>
             <td>${sumSAH.toFixed(2)}</td>
             <td>${sumWH.toFixed(2)}</td>
+            <td>${totalAvgWH.toFixed(2)}</td>
             <td>${totalEff.toFixed(2)}%</td>
           </tr>
         `;
@@ -4158,7 +4151,6 @@
       renderStyleSummary();
     }
 
-    // Date Wise + Style Wise Production Details
     function renderOperationDetails(targetOp) {
       const isLink   = targetOp === "Linking";
       const selFloor = document.getElementById(isLink ? "linkDetailFloor" : "trimDetailFloor").value;
@@ -4170,7 +4162,6 @@
       const firstOp  = isLink ? "linking" : "trimming";
       const secondOp = isLink ? "2nd linking" : "2nd trimming";
 
-      // Group by Date -> Line -> Style
       const byDate = {};
 
       state.entries.forEach(e => {
@@ -4276,7 +4267,6 @@
       renderOperationDetails(targetOp);
     }
 
-    // Efficiency Graph Renderer (3rd Floor 01-16 & 2nd Floor 17-33)
     function renderFloorBars(lineList, opName, fromD, toD, containerId) {
       const container = document.getElementById(containerId);
       if (!container) return;
