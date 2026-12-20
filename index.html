@@ -107,7 +107,6 @@
     .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .folder-tile { border-radius: 14px; padding: 11px; cursor: pointer; border: 2px solid #6ee7b7; background: #ecfdf5; text-align: center; }
     .folder-tile.active { border-color: #059669; box-shadow: 0 6px 16px rgba(5,150,105,0.22); }
-    .folder-name { font-size: 13.5px; font-weight: 800; } .folder-info { font-size: 11px; color: #475569; }
     .note-box-mint, .note-box-amber { background: linear-gradient(135deg, #ecfdf5, #fefce8); border: 1.5px solid #34d399; border-radius: 16px; padding: 14px; margin-top: 14px; }
     .note-box-amber { border-color: #facc15; }
     .note-line-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
@@ -119,8 +118,6 @@
     tbody tr:nth-child(even) td { background: #f8fafc; }
     tr.sub-row td { background: linear-gradient(90deg, #15803d, #16a34a) !important; font-weight: 800; color: #fff !important; }
     tr.total-row td { background: linear-gradient(90deg, #d1fae5, #fef9c3) !important; font-weight: 800; color: #064e3b; }
-    .op-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .op-link { background: #d1fae5; color: #065f46; } .op-trim { background: #fef9c3; color: #854d0e; } .op-2nd { background: #cffafe; color: #155e75; }
     .floor-badge-3 { background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .floor-badge-2 { background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .wip-neg-cell { background: #fee2e2 !important; color: #b91c1c !important; font-weight: 900; }
@@ -667,9 +664,13 @@
       document.getElementById(ids.nt).innerHTML = Object.keys(n).map(l => `<span class="note-line-chip">${l}: ${n[l]} Pcs</span>`).join("") || `<span class="note-line-chip">None</span>`;
     }
     function renderOperationPerf(op) {
-      const f = (op==="Linking"?linkFrom:trimFrom).value, t = (op==="Linking"?linkTo:trimTo).value, p = op==="Linking"?"link":"trim";
-      buildFloorPerfBlock(op, "3RD", f, t, { p:p+"3TotalProd", mp:p+"3TotalMP", s:p+"3TotalSAH", w:p+"3TotalWH", e:p+"3TotalEff", tb:op.toLowerCase()+"ing3PerfBody", nt:"second"+op+"3NoteChips" });
-      buildFloorPerfBlock(op, "2ND", f, t, { p:p+"2TotalProd", mp:p+"2TotalMP", s:p+"2TotalSAH", w:p+"2TotalWH", e:p+"2TotalEff", tb:op.toLowerCase()+"ing2PerfBody", nt:"second"+op+"2NoteChips" });
+      const isLink = op === "Linking";
+      const f = (isLink ? linkFrom : trimFrom).value;
+      const t = (isLink ? linkTo : trimTo).value;
+      const p = isLink ? "link" : "trim";
+      const bodyPrefix = isLink ? "linking" : "trimming";
+      buildFloorPerfBlock(op, "3RD", f, t, { p: p+"3TotalProd", mp: p+"3TotalMP", s: p+"3TotalSAH", w: p+"3TotalWH", e: p+"3TotalEff", tb: bodyPrefix+"3PerfBody", nt: "second"+op+"3NoteChips" });
+      buildFloorPerfBlock(op, "2ND", f, t, { p: p+"2TotalProd", mp: p+"2TotalMP", s: p+"2TotalSAH", w: p+"2TotalWH", e: p+"2TotalEff", tb: bodyPrefix+"2PerfBody", nt: "second"+op+"2NoteChips" });
     }
     function resetOpFilter(op) { if (op==="Linking") linkFrom.value = linkTo.value = ""; else trimFrom.value = trimTo.value = ""; renderOperationPerf(op); }
 
