@@ -150,7 +150,7 @@
     .lbl-yellow { background: #eab308; color: #1e293b; }
     .lbl-rose { background: #e11d48; color: #ffffff; }
     .lbl-teal { background: #0d9488; color: #ffffff; }
-    .input-box input, .input-box select { width: 100%; max-width: 100%; min-width: 0; padding: 10px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text-main); font-size: 13px; font-weight: 600; outline: none; text-align: center; transition: all 0.18s ease; }
+    .input-box input, .input-box select { width: 100%; max-width: 100%; min-width: 0; padding: 10px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text-main); font-size: 13px; font-weight: 600; text-align: center; outline: none; transition: all 0.18s ease; }
     .input-box input:focus, .input-box select:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
 
     .chart-rows-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
@@ -339,7 +339,7 @@
             <button class="nav-btn" data-tab="linkingDetails" onclick="switchTab('linkingDetails')">9. Linking Production Details</button>
             <button class="nav-btn" data-tab="trimmingDetails" onclick="switchTab('trimmingDetails')">10. Trimming Production Details</button>
             <button class="nav-btn" data-tab="effGraph" onclick="switchTab('effGraph')">11. Efficiency Graph</button>
-            <button class="nav-btn" data-tab="chat" onclick="switchTab('chat')">12. Chat (<span id="menuOnlineNum">1</span> Online)</button>
+            <button class="nav-btn" data-tab="chat" onclick="switchTab('chat')">12. Private Chat (<span id="menuOnlineNum">1</span> Online)</button>
           </nav>
         </div>
         <div class="sidebar-footer">
@@ -393,7 +393,7 @@
           </div>
         </section>
 
-        <!-- PAGE 2: DAILY RAW ENTRY LOG (EDIT + DELETE) -->
+        <!-- PAGE 2 -->
         <section id="tab-rawLog" class="tab-page hidden">
           <div class="page-top"><div><h1 class="page-title">Daily Raw Entry Log</h1><p class="page-sub">Row-by-row floor entries • Edit or Delete any entry from App & Google Sheet</p></div><div class="chip-row"><span class="chip-cyan" id="rawCountBadge">0 Rows</span><button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Download Excel</button></div></div>
           <div class="d03-card"><div class="grid-6"><div class="input-box"><span class="pill-lbl lbl-emerald">Date (Default: Today)</span><input type="date" id="rawDate" onchange="renderRawLog()" /></div><div class="input-box"><span class="pill-lbl lbl-teal">Filter Floor</span><select id="rawFloor" onchange="renderRawLog()"><option value="ALL">All Floors</option><option value="3RD">3rd Floor (01–16)</option><option value="2ND">2nd Floor (17–33)</option></select></div><div class="input-box"><span class="pill-lbl lbl-indigo">Filter Line</span><select id="rawLine" onchange="renderRawLog()"></select></div><div class="input-box"><span class="pill-lbl lbl-cyan">Filter Operation</span><select id="rawOp" onchange="renderRawLog()"><option value="ALL">All Operations</option><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div><div class="input-box"><span class="pill-lbl lbl-yellow">Search Buyer / Style / Color</span><input type="text" id="rawSearch" oninput="renderRawLog()" placeholder="Search..." /></div><div class="input-box" style="justify-content:end;"><button class="btn-ghost" onclick="resetRawLogFilter()">Reset</button></div></div></div>
@@ -438,7 +438,7 @@
           <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-emerald">Style Wise Production Summary</span><button class="btn-excel" onclick="downloadExcel('styleSummaryAllBody', 'JL_Style_Wise_Summary')">Export .XLS</button></div><div class="style-cleanup-bar"><span style="font-size:12px;font-weight:800;color:#064e3b;">Completed Style:</span><select id="completedStyleSelect"><option value="">-- Select Completed Style --</option></select><button type="button" class="btn-remove-style" onclick="deleteSelectedCompletedStyle()">Delete Style</button><button type="button" class="btn-restore-style hidden" id="btnRestoreHiddenStyles" onclick="restoreHiddenStyles()">Restore Deleted</button></div><div class="table-scroll"><table><thead><tr><th>Buyer</th><th>Style</th><th>Color</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>WIP (Trimming - Linking)</th></tr></thead><tbody id="styleSummaryAllBody"></tbody></table></div></div>
         </section>
 
-        <!-- PAGE 7 (FAST <1s SAVE) -->
+        <!-- PAGE 7 -->
         <section id="tab-admin" class="tab-page hidden">
           <div class="page-top"><div><h1 class="page-title">Admin SMV & Buyer Folders</h1><p class="page-sub">Add, Edit & Delete Style SMV + Add / Remove Style Colors (&lt;1s Save)</p></div><div class="chip-row" id="adminStatsChips"></div></div>
           <div class="split-grid">
@@ -494,10 +494,24 @@
           <div class="d03-card"><div class="sec-ribbon ribbon-indigo">2nd Floor Efficiency Graph (Lines 17 – 33)</div><div class="chart-rows-list" id="graph2ndFloorBars"></div></div>
         </section>
 
-        <!-- PAGE 12 -->
+        <!-- PAGE 12: STRICT 1-TO-1 PRIVATE CHAT -->
         <section id="tab-chat" class="tab-page hidden">
-          <div class="page-top"><div><h1 class="page-title">Instant Team Chat</h1><p class="page-sub">Real-time messages delivered instantly to online teammates</p></div><div class="chip-row"><span class="chip-cyan" id="chatOnlineBadge">Online Users: 1</span><span class="chip-mint" id="chatTargetBadge">Chatting with: Everyone (ALL)</span></div></div>
-          <div class="d03-card"><div class="chat-layout"><div class="chat-users-panel"><strong style="display:block;font-size:13px;color:#064e3b;margin-bottom:8px;">Users & Online Status</strong><div class="chat-user-item active" data-target="ALL" onclick="selectChatTarget('ALL')"><span>Everyone (Group)</span><span class="status-dot-on"></span></div><div id="chatUsersList"></div></div><div class="chat-box-panel"><div class="quick-chips-bar"><button type="button" class="q-chip-btn" onclick="sendQuickChat('Entry Done!')">Entry Done!</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('Check Line WIP')">Check Line WIP</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('SMV Updated')">SMV Updated</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('Need MP Update')">Need MP Update</button></div><div class="chat-messages-area" id="chatMessagesArea"></div><div class="chat-send-row"><input type="text" id="chatMsgInput" placeholder="Type message & press Enter..." onkeydown="if(event.key==='Enter')sendChatMessage()" /><button class="btn-primary-grad" style="padding:10px 18px;" onclick="sendChatMessage()">Send Now</button></div></div></div></div>
+          <div class="page-top"><div><h1 class="page-title">Private Direct Chat</h1><p class="page-sub">1-to-1 messages only • Other users cannot see your chat</p></div><div class="chip-row"><span class="chip-cyan" id="chatOnlineBadge">Online Users: 1</span><span class="chip-mint" id="chatTargetBadge">Select a user to chat</span></div></div>
+          <div class="d03-card">
+            <div class="chat-layout">
+              <div class="chat-users-panel"><strong style="display:block;font-size:13px;color:#064e3b;margin-bottom:8px;">Private Contacts</strong><div id="chatUsersList"></div></div>
+              <div class="chat-box-panel">
+                <div class="quick-chips-bar">
+                  <button type="button" class="q-chip-btn" onclick="sendQuickChat('Entry Done!')">Entry Done!</button>
+                  <button type="button" class="q-chip-btn" onclick="sendQuickChat('Check Line WIP')">Check Line WIP</button>
+                  <button type="button" class="q-chip-btn" onclick="sendQuickChat('SMV Updated')">SMV Updated</button>
+                  <button type="button" class="q-chip-btn" onclick="sendQuickChat('Need MP Update')">Need MP Update</button>
+                </div>
+                <div class="chat-messages-area" id="chatMessagesArea"></div>
+                <div class="chat-send-row"><input type="text" id="chatMsgInput" placeholder="Select a person first for private SMS..." onkeydown="if(event.key==='Enter')sendChatMessage()" /><button type="button" class="btn-primary-grad" id="btnSendPrivateChat" style="padding:10px 18px;" onclick="sendChatMessage()">Send Private</button></div>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -555,7 +569,11 @@
     const REG_STORAGE_KEY = "jl_tracker_registered_profile_v2";
     const HIDDEN_STYLES_KEY = "jl_tracker_completed_styles_v1";
 
-    let accessLevel = null, currentUserName = "", chatTargetUser = "ALL", adminDraftColors = [], hiddenStyleKeys = [], editingRawIndex = null;
+    let accessLevel = null, currentUserName = "", chatTargetUser = "", adminDraftColors = [], hiddenStyleKeys = [], editingRawIndex = null;
+    let pendingRawEdits = {};
+    let lastSeenDmCounts = {};
+    let isSyncingSheet = false;
+
     const LINES_01_TO_16 = Array.from({ length: 16 }, (_, i) => `Line-${String(i + 1).padStart(2, "0")}`);
     const LINES_17_TO_33 = Array.from({ length: 17 }, (_, i) => `Line-${String(i + 17).padStart(2, "0")}`);
 
@@ -612,8 +630,8 @@
       document.getElementById("loginOwnPinInput").value = ""; showToast("Wrong PIN");
     }
 
-    async function sendHeartbeat() { if (!currentUserName) return; try { const res = await callAppsScript({ action: "heartbeat", name: currentUserName }); if (res && res.status === "success") applyChatPayload(res); } catch (e) {} }
-    async function pollChatInstant() { if (!currentUserName) return; try { const res = await callAppsScript({ action: "getChat" }); if (res && res.status === "success") { applyChatPayload(res); saveCache(); } } catch (e) {} }
+    async function sendHeartbeat() { if (!currentUserName) return; try { const res = await callAppsScript({ action: "heartbeat", name: currentUserName, viewer: currentUserName }); if (res && res.status === "success") applyChatPayload(res); } catch (e) {} }
+    async function pollChatInstant() { if (!currentUserName) return; try { const res = await callAppsScript({ action: "getChat", viewer: currentUserName }); if (res && res.status === "success") { applyChatPayload(res); saveCache(); } } catch (e) {} }
 
     function applyChatPayload(data) {
       state.users = data.users || []; state.onlineCount = Math.max(1, Number(data.onlineCount) || 1); state.messages = data.messages || [];
@@ -623,29 +641,56 @@
       renderChatView();
     }
 
-    function selectChatTarget(target) { chatTargetUser = target || "ALL"; document.getElementById("chatTargetBadge").textContent = chatTargetUser === "ALL" ? "Chatting with: Everyone (ALL)" : `Chatting with: ${chatTargetUser}`; renderChatView(); }
+    function selectChatTarget(target) {
+      const clean = String(target || "").trim();
+      if (!clean || clean.toLowerCase() === "all") return;
+      chatTargetUser = clean;
+      const incomingCount = state.messages.filter(m => String(m.sender || "").toLowerCase() === clean.toLowerCase() && String(m.receiver || "").toLowerCase() === currentUserName.toLowerCase()).length;
+      lastSeenDmCounts[clean.toLowerCase()] = incomingCount;
+      document.getElementById("chatTargetBadge").textContent = `Private Chat: ${clean}`;
+      document.getElementById("chatMsgInput").placeholder = `Private message to ${clean}...`;
+      renderChatView();
+    }
 
     function renderChatView() {
       const usersWrap = document.getElementById("chatUsersList"), msgArea = document.getElementById("chatMessagesArea"); if (!usersWrap || !msgArea) return;
-      document.querySelectorAll(".chat-user-item[data-target='ALL']").forEach(el => el.classList.toggle("active", chatTargetUser === "ALL"));
       const otherUsers = state.users.filter(u => u.name && u.name.toLowerCase() !== currentUserName.toLowerCase());
-      usersWrap.innerHTML = otherUsers.map(u => `<div class="chat-user-item ${chatTargetUser.toLowerCase() === u.name.toLowerCase() ? "active" : ""}" onclick="selectChatTarget('${escJs(u.name)}')"><span>${escHtml(u.name)} <small style="color:#64748b;">(${u.online ? "Online" : "Offline"})</small></span><span class="${u.online ? "status-dot-on" : "status-dot-off"}"></span></div>`).join("") || `<div style="font-size:11.5px;color:#64748b;padding:6px;">No other users registered yet</div>`;
-      const visibleMsgs = state.messages.filter(m => chatTargetUser === "ALL" || ((String(m.sender || "").toLowerCase() === currentUserName.toLowerCase() && String(m.receiver || "").toLowerCase() === chatTargetUser.toLowerCase()) || (String(m.sender || "").toLowerCase() === chatTargetUser.toLowerCase() && ["all", currentUserName.toLowerCase()].includes(String(m.receiver || "").toLowerCase()))));
-      msgArea.innerHTML = visibleMsgs.length ? visibleMsgs.map(m => `<div class="chat-bubble ${String(m.sender || "").toLowerCase() === currentUserName.toLowerCase() ? "mine" : "other"}"><div class="chat-meta">${escHtml(m.sender)}${m.receiver && m.receiver !== "ALL" ? ` → ${escHtml(m.receiver)}` : ""}</div><div>${escHtml(m.text)}</div></div>`).join("") : `<div style="text-align:center;color:#64748b;font-size:12px;margin:auto;">No messages yet. Say hello!</div>`;
+      usersWrap.innerHTML = otherUsers.map(u => {
+        const uLow = u.name.toLowerCase(), activeCls = chatTargetUser.toLowerCase() === uLow ? "active" : "", dotCls = u.online ? "status-dot-on" : "status-dot-off";
+        const totalFromUser = state.messages.filter(m => String(m.sender || "").toLowerCase() === uLow && String(m.receiver || "").toLowerCase() === currentUserName.toLowerCase()).length;
+        const unread = activeCls ? 0 : Math.max(0, totalFromUser - (lastSeenDmCounts[uLow] || 0));
+        const badge = unread > 0 ? `<span class="pill-grad-tag" style="margin-left:6px;">${unread}</span>` : "";
+        return `<div class="chat-user-item ${activeCls}" onclick="selectChatTarget('${escJs(u.name)}')"><span>${escHtml(u.name)} <small style="color:#64748b;">(${u.online ? "Online" : "Offline"})</small>${badge}</span><span class="${dotCls}"></span></div>`;
+      }).join("") || `<div style="font-size:11.5px;color:#64748b;padding:6px;">No other users registered yet</div>`;
+
+      if (!chatTargetUser) {
+        msgArea.innerHTML = `<div style="text-align:center;color:#64748b;font-size:12.5px;margin:auto;">Select a user on the left to start a private chat.</div>`;
+        return;
+      }
+
+      const me = currentUserName.toLowerCase(), them = chatTargetUser.toLowerCase();
+      const privateMsgs = state.messages.filter(m => {
+        const s = String(m.sender || "").toLowerCase(), r = String(m.receiver || "").toLowerCase();
+        if (!r || r === "all") return false;
+        return (s === me && r === them) || (s === them && r === me);
+      });
+
+      msgArea.innerHTML = privateMsgs.length ? privateMsgs.map(m => `<div class="chat-bubble ${String(m.sender || "").toLowerCase() === me ? "mine" : "other"}"><div class="chat-meta">${String(m.sender || "").toLowerCase() === me ? "You (Private)" : escHtml(m.sender)}</div><div>${escHtml(m.text)}</div></div>`).join("") : `<div style="text-align:center;color:#64748b;font-size:12px;margin:auto;">No private messages with ${escHtml(chatTargetUser)} yet.</div>`;
       msgArea.scrollTop = msgArea.scrollHeight;
     }
 
-    function sendQuickChat(presetText) { document.getElementById("chatMsgInput").value = presetText; sendChatMessage(); }
+    function sendQuickChat(presetText) { if (!chatTargetUser) return showToast("Select a user for private chat first"); document.getElementById("chatMsgInput").value = presetText; sendChatMessage(); }
     function sendChatMessage() {
+      if (!chatTargetUser) return showToast("Select a user for private chat first");
       const inp = document.getElementById("chatMsgInput"), text = inp.value.trim(); if (!text) return;
-      const sender = currentUserName || "User"; inp.value = "";
-      state.messages.push({ sender, receiver: chatTargetUser, text, time: new Date().toISOString() }); renderChatView(); saveCache();
-      callAppsScript({ action: "sendChat", sender, receiver: chatTargetUser, message: text }).then(res => { if (res && res.status === "success") { applyChatPayload(res); saveCache(); } }).catch(() => {});
+      const sender = currentUserName || "User", receiver = chatTargetUser; inp.value = "";
+      state.messages.push({ sender, receiver, text, time: new Date().toISOString() }); renderChatView(); saveCache();
+      callAppsScript({ action: "sendChat", sender, receiver, message: text }).then(res => { if (res && res.status === "success") { applyChatPayload(res); saveCache(); } }).catch(() => {});
     }
 
     function toggleMobileSidebar(open) { document.getElementById("leftSidebar").classList.toggle("open", open); document.getElementById("sidebarBackdrop").classList.toggle("open", open); }
     function applyRoleVisibility() { document.querySelectorAll(".nav-btn").forEach(btn => { const t = btn.dataset.tab; btn.classList.toggle("hidden", accessLevel !== "admin" && !OPERATOR_ALLOWED_TABS.includes(t)); }); }
-    function logoutSession() { accessLevel = null; currentUserName = ""; toggleMobileSidebar(false); resetEntryForm(true); clearAdminForm(); initAuthScreen(); document.getElementById("appShell").classList.add("hidden"); document.getElementById("loginPage").classList.remove("hidden"); showToast("Logged out"); }
+    function logoutSession() { accessLevel = null; currentUserName = ""; chatTargetUser = ""; toggleMobileSidebar(false); resetEntryForm(true); clearAdminForm(); initAuthScreen(); document.getElementById("appShell").classList.add("hidden"); document.getElementById("loginPage").classList.remove("hidden"); showToast("Logged out"); }
 
     function activateTabDirectly(tab) {
       document.querySelectorAll(".tab-page").forEach(p => p.classList.add("hidden"));
@@ -682,15 +727,27 @@
     }
 
     function loadCache() {
-      try { const raw = localStorage.getItem("jl_tracker_d03_floors_v8"); if (raw) { const p = JSON.parse(raw); state.styles = p.styles || []; state.entries = p.entries || []; state.users = p.users || []; state.onlineCount = p.onlineCount || 1; state.messages = p.messages || []; syncDropdowns(); renderAllReports(); applyChatPayload(state); } } catch (e) {}
+      try { const raw = localStorage.getItem("jl_tracker_d03_floors_v9"); if (raw) { const p = JSON.parse(raw); state.styles = p.styles || []; state.entries = p.entries || []; state.users = p.users || []; state.onlineCount = p.onlineCount || 1; state.messages = p.messages || []; syncDropdowns(); renderAllReports(); applyChatPayload(state); } } catch (e) {}
     }
-    function saveCache() { try { localStorage.setItem("jl_tracker_d03_floors_v8", JSON.stringify({ styles: state.styles, entries: state.entries, users: state.users, onlineCount: state.onlineCount, messages: state.messages })); } catch (e) {} }
+    function saveCache() { try { localStorage.setItem("jl_tracker_d03_floors_v9", JSON.stringify({ styles: state.styles, entries: state.entries, users: state.users, onlineCount: state.onlineCount, messages: state.messages })); } catch (e) {} }
     function renderAllReports() { renderRawLog(); renderSmvViewOnly(); renderAdminView(); renderOperationPerf("Linking"); renderOperationPerf("Trimming"); renderStyleSummary(); renderOverallKpi(); renderOperationDetails("Linking"); renderOperationDetails("Trimming"); renderEfficiencyGraph(); renderChatView(); }
     async function callAppsScript(paramsObj) { const res = await fetch(`${APPS_SCRIPT_URL}?${new URLSearchParams({ ...paramsObj, _t: Date.now() })}`, { method: "GET", redirect: "follow", cache: "no-store" }); return await res.json(); }
 
     async function fetchSheetData(notify = false) {
+      if (isSyncingSheet || editingRawIndex !== null || Object.keys(pendingRawEdits).length > 0) return;
+      isSyncingSheet = true;
       const t0 = performance.now();
-      try { const data = await callAppsScript({ action: "getAll" }); if (data && data.status === "success") { state.styles = data.styles || []; state.entries = data.entries || []; applyChatPayload(data); saveCache(); syncDropdowns(); renderAllReports(); document.getElementById("smvSpeedBadge").textContent = `SMV Sync: ${((performance.now() - t0) / 1000).toFixed(2)}s`; document.getElementById("syncBadge").textContent = "Sheet1 Live"; if (notify) showToast("Synced with Google Sheet"); } } catch (e) { document.getElementById("syncBadge").textContent = "Cache Mode"; if (notify) showToast("Network issue — using cached data"); }
+      try {
+        const data = await callAppsScript({ action: "getAll", viewer: currentUserName });
+        if (data && data.status === "success") {
+          if (editingRawIndex !== null || Object.keys(pendingRawEdits).length > 0) return;
+          state.styles = data.styles || []; state.entries = data.entries || []; applyChatPayload(data); saveCache(); syncDropdowns(); renderAllReports();
+          document.getElementById("smvSpeedBadge").textContent = `SMV Sync: ${((performance.now() - t0) / 1000).toFixed(2)}s`;
+          document.getElementById("syncBadge").textContent = "Sheet1 Live";
+          if (notify) showToast("Synced with Google Sheet");
+        }
+      } catch (e) { document.getElementById("syncBadge").textContent = "Cache Mode"; if (notify) showToast("Network issue — using cached data"); }
+      finally { isSyncingSheet = false; }
     }
 
     function syncDropdowns() {
@@ -764,7 +821,11 @@
       callAppsScript({ action: "addProduction", date, operation, line, buyer, style, color, smv, totalProduction, ttlMP, wh, subMP, subWH }).then(res => { if (res && res.status === "success" && res.savedRow) { record.rowIndex = res.savedRow; saveCache(); document.getElementById("syncBadge").textContent = "Sheet1 Live"; } }).catch(() => { document.getElementById("syncBadge").textContent = "Queued Sync"; });
     }
 
-    // Edit & Delete for Daily Raw Entry Log
+    function getEntrySyncKey(entry) {
+      if (entry && entry.rowIndex) return `row_${entry.rowIndex}`;
+      return [entry?.date, entry?.operation, entry?.line, entry?.buyer, entry?.style, entry?.color].map(v => String(v || "").trim().toLowerCase()).join("|");
+    }
+
     function openRawEditModal(idx) {
       const r = state.entries[idx]; if (!r) return;
       editingRawIndex = idx;
@@ -792,18 +853,24 @@
       const smv = parseFloat(document.getElementById("editRawSMV").value) || 0, totalProduction = parseFloat(document.getElementById("editRawProd").value) || 0, ttlMP = parseFloat(document.getElementById("editRawMP").value) || 0, wh = parseFloat(document.getElementById("editRawWH").value) || 0, subMP = parseFloat(document.getElementById("editRawSubMP").value) || 0, subWH = parseFloat(document.getElementById("editRawSubWH").value) || 0;
       const totalSAH = Number(((totalProduction * smv) / 60).toFixed(2)), totalWH = Number(((ttlMP * wh) + (subMP * subWH)).toFixed(2)), efficiency = totalWH > 0 ? Number(((totalSAH / totalWH) * 100).toFixed(2)) : 0;
 
-      const updated = { ...prev, date, operation, line, buyer, style, color, smv, totalProduction, totalSAH, totalWH, ttlMP, wh, efficiency, subMP, subWH };
-      state.entries[editingRawIndex] = updated;
-      saveCache(); renderAllReports(); closeRawEditModal(); showToast("Entry updated!");
+      const editKey = getEntrySyncKey(prev);
+      pendingRawEdits[editKey] = Date.now();
+      state.entries[editingRawIndex] = { ...prev, date, operation, line, buyer, style, color, smv, totalProduction, totalSAH, totalWH, ttlMP, wh, efficiency, subMP, subWH };
+      saveCache(); renderAllReports(); closeRawEditModal(); showToast("Saving to Google Sheet...");
 
-      callAppsScript({ action: "updateRawEntry", rowIndex: prev.rowIndex || "", date, operation, line, buyer, style, color, smv, totalProduction, totalSAH, totalWH, ttlMP, wh, efficiency, subMP, subWH }).catch(() => {});
+      callAppsScript({ action: "updateRawEntry", viewer: currentUserName, rowIndex: prev.rowIndex || "", origDate: prev.date || "", origLine: prev.line || "", origStyle: prev.style || "", date, operation, line, buyer, style, color, smv, totalProduction, totalSAH, totalWH, ttlMP, wh, efficiency, subMP, subWH })
+        .then(res => {
+          delete pendingRawEdits[editKey];
+          if (res && res.status === "success") { state.styles = res.styles || state.styles; state.entries = res.entries || state.entries; applyChatPayload(res); saveCache(); renderAllReports(); showToast("Updated in Google Sheet!"); }
+        })
+        .catch(() => { document.getElementById("syncBadge").textContent = "Queued Sync"; showToast("Saved locally — will retry Sheet sync"); });
     }
 
     async function deleteRawRow(idx) {
       const target = state.entries[idx]; if (!target) return;
       if (!confirm(`Delete this entry from App & Google Sheet?\n${target.date || "-"} | ${target.line} | ${target.operation} | ${target.style} (${target.totalProduction} Pcs)`)) return;
       state.entries.splice(idx, 1); saveCache(); renderAllReports(); showToast("Deleting from Google Sheet...");
-      try { const res = await callAppsScript({ action: "deleteProduction", rowIndex: target.rowIndex || "", date: target.date || "", operation: target.operation || "", line: target.line || "", buyer: target.buyer || "", style: target.style || "", color: target.color || "", totalProduction: target.totalProduction || 0 }); if (res && res.status === "success") { state.styles = res.styles || state.styles; state.entries = res.entries || state.entries; applyChatPayload(res); saveCache(); renderAllReports(); showToast("Deleted from Google Sheet!"); } } catch (e) { showToast("Removed locally"); }
+      try { const res = await callAppsScript({ action: "deleteProduction", viewer: currentUserName, rowIndex: target.rowIndex || "", date: target.date || "", operation: target.operation || "", line: target.line || "", buyer: target.buyer || "", style: target.style || "", color: target.color || "", totalProduction: target.totalProduction || 0 }); if (res && res.status === "success") { state.styles = res.styles || state.styles; state.entries = res.entries || state.entries; applyChatPayload(res); saveCache(); renderAllReports(); showToast("Deleted from Google Sheet!"); } } catch (e) { showToast("Removed locally"); }
     }
 
     function renderRawLog() {
@@ -835,7 +902,6 @@
     function addAdminColorTag() { const inp = document.getElementById("adminNewColorInput"), raw = inp.value.trim(); if (!raw) return; raw.split(",").map(x => x.trim()).filter(Boolean).forEach(col => { if (!adminDraftColors.some(e => e.toLowerCase() === col.toLowerCase())) adminDraftColors.push(col); }); inp.value = ""; renderAdminColorChips(); }
     function removeAdminColorTag(idx) { adminDraftColors.splice(idx, 1); renderAdminColorChips(); }
 
-    // Fast (<1s) Optimistic Admin SMV Save
     function saveAdminSMV() {
       if (document.getElementById("adminNewColorInput").value.trim()) addAdminColorTag();
       const buyer = document.getElementById("adminBuyer").value.trim(), style = document.getElementById("adminStyle").value.trim(), linkingSmv = parseFloat(document.getElementById("adminLinkingSMV").value) || 0, trimmingSmv = parseFloat(document.getElementById("adminTrimmingSMV").value) || 0, secondLinkingSmv = parseFloat(document.getElementById("admin2ndLinkingSMV").value) || 0, secondTrimmingSmv = parseFloat(document.getElementById("admin2ndTrimmingSMV").value) || 0, colorsCopy = [...adminDraftColors];
@@ -844,16 +910,12 @@
       const idx = state.styles.findIndex(s => s.buyer.toLowerCase() === buyer.toLowerCase() && s.style.toLowerCase() === style.toLowerCase());
       const item = { buyer, style, linkingSmv, trimmingSmv, secondLinkingSmv, secondTrimmingSmv, colors: colorsCopy, updatedAt };
       if (idx >= 0) state.styles[idx] = item; else state.styles.push(item);
-      state.selectedFolder = buyer; saveCache(); syncDropdowns(); onStyleChange(); renderAdminView(); renderSmvViewOnly();
-      showToast(`Saved ${style}!`);
-
-      callAppsScript({ action: "saveSMV", buyer, style, linkingSmv, trimmingSmv, secondLinkingSmv, secondTrimmingSmv, colors: colorsCopy.join(", ") })
-        .then(res => { if (res && res.status === "success" && Array.isArray(res.styles)) { state.styles = res.styles; saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); } })
-        .catch(() => { document.getElementById("syncBadge").textContent = "Queued Sync"; });
+      state.selectedFolder = buyer; saveCache(); syncDropdowns(); onStyleChange(); renderAdminView(); renderSmvViewOnly(); showToast(`Saved ${style}!`);
+      callAppsScript({ action: "saveSMV", viewer: currentUserName, buyer, style, linkingSmv, trimmingSmv, secondLinkingSmv, secondTrimmingSmv, colors: colorsCopy.join(", ") }).then(res => { if (res && res.status === "success" && Array.isArray(res.styles)) { state.styles = res.styles; saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); } }).catch(() => { document.getElementById("syncBadge").textContent = "Queued Sync"; });
     }
 
     function editStyle(buyer, style) { const found = state.styles.find(s => s.buyer === buyer && s.style === style); if (!found) return; document.getElementById("adminBuyer").value = found.buyer; document.getElementById("adminStyle").value = found.style; document.getElementById("adminLinkingSMV").value = found.linkingSmv || ""; document.getElementById("adminTrimmingSMV").value = found.trimmingSmv || ""; document.getElementById("admin2ndLinkingSMV").value = found.secondLinkingSmv || ""; document.getElementById("admin2ndTrimmingSMV").value = found.secondTrimmingSmv || ""; adminDraftColors = Array.isArray(found.colors) ? [...found.colors] : []; renderAdminColorChips(); }
-    async function deleteStyle(buyer, style) { if (!confirm(`Delete "${style}" from "${buyer}"?`)) return; state.styles = state.styles.filter(s => !(s.buyer === buyer && s.style === style)); saveCache(); syncDropdowns(); onStyleChange(); renderAdminView(); renderSmvViewOnly(); try { await callAppsScript({ action: "deleteSMV", buyer, style }); } catch (e) {} }
+    async function deleteStyle(buyer, style) { if (!confirm(`Delete "${style}" from "${buyer}"?`)) return; state.styles = state.styles.filter(s => !(s.buyer === buyer && s.style === style)); saveCache(); syncDropdowns(); onStyleChange(); renderAdminView(); renderSmvViewOnly(); try { await callAppsScript({ action: "deleteSMV", viewer: currentUserName, buyer, style }); } catch (e) {} }
     function clearAdminForm() { document.getElementById("adminBuyer").value = ""; document.getElementById("adminStyle").value = ""; document.getElementById("adminLinkingSMV").value = ""; document.getElementById("adminTrimmingSMV").value = ""; document.getElementById("admin2ndLinkingSMV").value = ""; document.getElementById("admin2ndTrimmingSMV").value = ""; document.getElementById("adminNewColorInput").value = ""; adminDraftColors = []; renderAdminColorChips(); }
     function selectFolder(f) { state.selectedFolder = f; renderAdminView(); }
 
