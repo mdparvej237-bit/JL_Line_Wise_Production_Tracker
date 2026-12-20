@@ -912,7 +912,10 @@
       try {
         const d = await callAppsScript({ action: "getAll", viewer: currentUserName });
         if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0) {
-          state.styles = d.styles || []; state.entries = d.entries || []; applyChatPayload(d); saveCache(); syncDropdowns(); renderAllReports();
+          state.styles = d.styles || [];
+          // Normalize leading single-quote if Sheet returns plain-text date
+          state.entries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
+          applyChatPayload(d); saveCache(); syncDropdowns(); renderAllReports();
           syncBadge.textContent = "Sheet1 Live"; if (notify) showToast("Synced!");
         }
       } catch (e) { syncBadge.textContent = "Cache Mode"; } finally { isSyncingSheet = false; }
@@ -944,15 +947,25 @@
       const sah = (prod * smv) / 60, twh = (mp * wh) + (smp * swh);
       liveSAH.textContent = sah.toFixed(2); liveTotalWH.textContent = twh.toFixed(2); liveEfficiency.textContent = (twh > 0 ? (sah / twh) * 100 : 0).toFixed(2) + "%";
     }
-    function resetEntryForm(all) { if (all) entryBuyer.value = ""; entryProd.value = entryMP.value = entryWH.value = entrySubMP.value = entrySubWH.value = ""; calculateLive(); }
+    function resetEntryForm(all) {
+      if (all) entryBuyer.value = "";
+      entryProd.value = entryMP.value = entryWH.value = entrySubMP.value = entrySubWH.value = "";
+      calculateLive();
+    }
 
+    // Back-date safe submission: sends exact selected date without timezone/auto-format shift
     function submitProductionEntry() {
+      const selectedDate = String(entryDate.value || "").trim();
+      if (!selectedDate) return showToast("Select a Date first");
       const smv = getSelectedSMV(), prod = +entryProd.value || 0, mp = +entryMP.value || 0, wh = +entryWH.value || 0, smp = +entrySubMP.value || 0, swh = +entrySubWH.value || 0;
       if (!entryBuyer.value || !entryStyle.value || !entryColor.value || prod <= 0 || smv <= 0) return showToast("Complete all fields");
       const sah = Number(((prod * smv) / 60).toFixed(2)), twh = Number(((mp * wh) + (smp * swh)).toFixed(2));
-      const rec = { date: entryDate.value, operation: entryOperation.value, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
-      state.entries.push(rec); saveCache(); renderAllReports(); resetEntryForm(true); showToast("Saved!");
-      callAppsScript({ action: "addProduction", ...rec }).then(r => { if (r && r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); } }).catch(() => {});
+      const rec = { date: selectedDate, operation: entryOperation.value, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
+      state.entries.push(rec); saveCache(); renderAllReports(); resetEntryForm(true);
+      showToast(`Saved for ${selectedDate}!`);
+      callAppsScript({ action: "addProduction", ...rec, dateText: "'" + selectedDate }).then(r => {
+        if (r && r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); }
+      }).catch(() => {});
     }
 
     // Edit Raw Entry Modal: Cascading Buyer -> Style -> Color Dropdowns + Auto SMV
@@ -995,7 +1008,7 @@
       const r = state.entries[i]; if (!r) return;
       editingRawIndex = i;
       rawEditSub.textContent = `Row #${i+1} • ${r.line}`;
-      editRawDate.value = r.date;
+      editRawDate.value = String(r.date || "").replace(/^'/, "").trim();
       editRawOp.value = r.operation;
       editRawLine.value = r.line;
 
@@ -1021,12 +1034,13 @@
     function closeRawEditModal() { editingRawIndex = null; rawEditModal.classList.add("hidden"); }
     function saveRawEditModal() {
       if (editingRawIndex === null) return; const prev = state.entries[editingRawIndex];
+      const exactDate = String(editRawDate.value || "").trim();
       const smv = +editRawSMV.value || 0, prod = +editRawProd.value || 0, mp = +editRawMP.value || 0, wh = +editRawWH.value || 0, smp = +editRawSubMP.value || 0, swh = +editRawSubWH.value || 0;
       const sah = Number(((prod * smv) / 60).toFixed(2)), twh = Number(((mp * wh) + (smp * swh)).toFixed(2)), eff = twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0;
-      const upd = { ...prev, date: editRawDate.value, operation: editRawOp.value, line: editRawLine.value, buyer: editRawBuyer.value, style: editRawStyle.value, color: editRawColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: eff, subMP: smp, subWH: swh };
+      const upd = { ...prev, date: exactDate, operation: editRawOp.value, line: editRawLine.value, buyer: editRawBuyer.value, style: editRawStyle.value, color: editRawColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: eff, subMP: smp, subWH: swh };
       const key = prev.rowIndex ? `row_${prev.rowIndex}` : Date.now(); pendingRawEdits[key] = true;
       state.entries[editingRawIndex] = upd; saveCache(); renderAllReports(); closeRawEditModal(); showToast("Updating Sheet...");
-      callAppsScript({ action: "updateRawEntry", origDate: prev.date, origLine: prev.line, origStyle: prev.style, ...upd }).then(r => { delete pendingRawEdits[key]; if (r && r.status === "success") { state.entries = r.entries || state.entries; saveCache(); renderAllReports(); showToast("Updated!"); } }).catch(() => {});
+      callAppsScript({ action: "updateRawEntry", origDate: prev.date, origLine: prev.line, origStyle: prev.style, ...upd, dateText: "'" + exactDate }).then(r => { delete pendingRawEdits[key]; if (r && r.status === "success") { state.entries = r.entries || state.entries; saveCache(); renderAllReports(); showToast("Updated!"); } }).catch(() => {});
     }
 
     // Daily Raw Entry Delete + Undo Option
@@ -1054,7 +1068,7 @@
       state.entries.push(rec);
       saveCache(); renderAllReports();
       showToast(`Restored ${rec.style} (${rec.totalProduction} Pcs)!`);
-      callAppsScript({ action: "addProduction", ...rec }).then(r => {
+      callAppsScript({ action: "addProduction", ...rec, dateText: "'" + rec.date }).then(r => {
         if (r && r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); }
       }).catch(() => {});
     }
