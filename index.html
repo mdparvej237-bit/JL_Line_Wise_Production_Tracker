@@ -223,9 +223,16 @@
     .jl-fmt-table td.jl-merged { border-bottom: 1.5px solid #1e3a8a !important; font-weight: 800; vertical-align: middle; }
     .jl-fmt-table tr.jl-grand-row td { background: #dbeafe !important; color: #1e3a8a !important; font-weight: 900; border: 1.5px solid #1e3a8a !important; padding: 6px 4px; }
     .jl-fmt-table td.jl-overall-eff { background: #e0f2fe !important; color: #0369a1 !important; font-weight: 900; border-bottom: 1.5px solid #1e3a8a !important; vertical-align: middle; }
-    /* Enough width for 'Production' and 'Total Production' text */
+
+    /* Column width adjustments for Daily Production Reports (Pages 13 & 14) */
+    .jl-fmt-table th.col-style, .jl-fmt-table td.col-style { min-width: 155px; width: 170px; }
     .jl-fmt-table th.col-prod, .jl-fmt-table td.col-prod { min-width: 74px; width: 76px; }
     .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { min-width: 96px; width: 102px; }
+    .jl-fmt-table th.col-tsah, .jl-fmt-table td.col-tsah { width: 54px; max-width: 56px; }
+    .jl-fmt-table th.col-twh, .jl-fmt-table td.col-twh { width: 54px; max-width: 56px; }
+    .jl-fmt-table th.col-eff, .jl-fmt-table td.col-eff { width: 56px; max-width: 58px; }
+    .jl-fmt-table th.col-oeff, .jl-fmt-table td.col-oeff { width: 58px; max-width: 60px; }
+    .jl-fmt-table th.col-rem, .jl-fmt-table td.col-rem { min-width: 90px; width: 95px; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 950; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { width: 100%; max-width: 460px; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid #10b981; text-align: center; }
@@ -257,8 +264,14 @@
       .jl-fmt-table { min-width: 100% !important; width: 100% !important; font-size: 8px !important; table-layout: fixed; }
       .jl-fmt-table th { padding: 3px 2px !important; font-size: 7.5px !important; white-space: nowrap; }
       .jl-fmt-table td { padding: 2px 2px !important; font-size: 7.5px !important; word-wrap: break-word; line-height: 1.15; }
+      .jl-fmt-table th.col-style, .jl-fmt-table td.col-style { min-width: 95px !important; width: 105px !important; }
       .jl-fmt-table th.col-prod, .jl-fmt-table td.col-prod { min-width: 48px !important; width: 52px !important; }
-      .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { min-width: 64px !important; width: 68px !important; }
+      .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { min-width: 62px !important; width: 66px !important; }
+      .jl-fmt-table th.col-tsah, .jl-fmt-table td.col-tsah { width: 38px !important; }
+      .jl-fmt-table th.col-twh, .jl-fmt-table td.col-twh { width: 38px !important; }
+      .jl-fmt-table th.col-eff, .jl-fmt-table td.col-eff { width: 42px !important; }
+      .jl-fmt-table th.col-oeff, .jl-fmt-table td.col-oeff { width: 44px !important; }
+      .jl-fmt-table th.col-rem, .jl-fmt-table td.col-rem { min-width: 55px !important; width: 60px !important; }
       .jl-report-title { font-size: 14px !important; }
       .jl-report-addr { font-size: 9px !important; }
       .jl-report-sub { font-size: 10px !important; margin-bottom: 3px !important; }
@@ -512,7 +525,7 @@
         <!-- PAGE 13: 3RD FLOOR DAILY REPORT (LINES 01–16) -->
         <section id="tab-report3rd" class="tab-page hidden">
           <div class="page-top no-print">
-            <div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff %</p></div>
+            <div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff % • Remarks</p></div>
             <div class="chip-row">
               <input type="date" id="rep3Date" onchange="renderFloorDualReports('3RD')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" />
               <button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking</button>
@@ -535,7 +548,7 @@
             <div class="jl-report-meta"><span id="meta3LinkDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div>
             <div class="table-scroll" style="border:none;">
               <table class="jl-fmt-table">
-                <thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th>Total SAH</th><th>MP</th><th>Total W.H</th><th>Efficiency</th><th>Overall Eff %</th></tr></thead>
+                <thead><tr><th>Line</th><th>Buyer</th><th class="col-style">Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th class="col-tsah">Total SAH</th><th>MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
                 <tbody id="body3Link"></tbody>
               </table>
             </div>
@@ -555,7 +568,7 @@
             <div class="jl-report-meta"><span id="meta3TrimDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div>
             <div class="table-scroll" style="border:none;">
               <table class="jl-fmt-table">
-                <thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th>Total SAH</th><th>MP</th><th>Total W.H</th><th>Efficiency</th><th>Overall Eff %</th></tr></thead>
+                <thead><tr><th>Line</th><th>Buyer</th><th class="col-style">Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th class="col-tsah">Total SAH</th><th>MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
                 <tbody id="body3Trim"></tbody>
               </table>
             </div>
@@ -565,7 +578,7 @@
         <!-- PAGE 14: 2ND FLOOR DAILY REPORT (LINES 17–33) -->
         <section id="tab-report2nd" class="tab-page hidden">
           <div class="page-top no-print">
-            <div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff %</p></div>
+            <div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff % • Remarks</p></div>
             <div class="chip-row">
               <input type="date" id="rep2Date" onchange="renderFloorDualReports('2ND')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #4f46e5;font-weight:700;" />
               <button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking</button>
@@ -588,7 +601,7 @@
             <div class="jl-report-meta"><span id="meta2LinkDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div>
             <div class="table-scroll" style="border:none;">
               <table class="jl-fmt-table">
-                <thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th>Total SAH</th><th>MP</th><th>Total W.H</th><th>Efficiency</th><th>Overall Eff %</th></tr></thead>
+                <thead><tr><th>Line</th><th>Buyer</th><th class="col-style">Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th class="col-tsah">Total SAH</th><th>MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
                 <tbody id="body2Link"></tbody>
               </table>
             </div>
@@ -608,7 +621,7 @@
             <div class="jl-report-meta"><span id="meta2TrimDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div>
             <div class="table-scroll" style="border:none;">
               <table class="jl-fmt-table">
-                <thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th>Total SAH</th><th>MP</th><th>Total W.H</th><th>Efficiency</th><th>Overall Eff %</th></tr></thead>
+                <thead><tr><th>Line</th><th>Buyer</th><th class="col-style">Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th class="col-tsah">Total SAH</th><th>MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
                 <tbody id="body2Trim"></tbody>
               </table>
             </div>
@@ -1214,7 +1227,7 @@
     function renderEfficiencyGraph() { const o = graphOp.value.toLowerCase(); renderBars(LINES_01_TO_16, o, "2nd "+o, "graph3rdFloorBars"); renderBars(LINES_17_TO_33, o, "2nd "+o, "graph2ndFloorBars"); }
     function resetGraphFilter() { graphFrom.value = graphTo.value = ""; renderEfficiencyGraph(); }
 
-    // Daily Production Reports (3rd & 2nd Floor, Linking & Trimming) with min 4 rows + auto-expand + Overall Eff %
+    // Daily Production Reports (3rd & 2nd Floor, Linking & Trimming) with min 4 rows + auto-expand + Overall Eff % + Remarks
     function buildSingleDailyReportTable(dt, lines, floorText, opName, tbodyId, metaDateId) {
       const pri = opName.toLowerCase();
       const metaEl = document.getElementById(metaDateId);
@@ -1280,16 +1293,17 @@
           html += `<tr class="${isLast ? "jl-block-end" : "jl-sub-row"}">`;
           if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${escHtml(ln)}</td>`;
           html += `<td>${item ? escHtml(item.buyer) : "&nbsp;"}</td>`;
-          html += `<td>${item ? escHtml(item.style) : "&nbsp;"}</td>`;
+          html += `<td class="col-style">${item ? escHtml(item.style) : "&nbsp;"}</td>`;
           html += `<td>${item ? (+item.smv || 0).toFixed(2) : "&nbsp;"}</td>`;
           html += `<td class="col-prod">${item ? (+item.totalProduction || 0) : "&nbsp;"}</td>`;
           if (i === 0) html += `<td class="jl-merged col-tprod" rowspan="${rowCount}">${totalProd ? totalProd.toLocaleString() : ""}</td>`;
           html += `<td>${item ? (+item.totalSAH || 0).toFixed(2) : "&nbsp;"}</td>`;
-          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalSAH ? totalSAH.toFixed(2) : ""}</td>`;
+          if (i === 0) html += `<td class="jl-merged col-tsah" rowspan="${rowCount}">${totalSAH ? totalSAH.toFixed(2) : ""}</td>`;
           if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalMP ? totalMP : ""}</td>`;
-          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalWH ? totalWH.toFixed(2) : ""}</td>`;
-          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalWH > 0 ? eff.toFixed(2) + "%" : ""}</td>`;
-          if (i === 0) html += `<td class="jl-overall-eff" rowspan="${rowCount}">${overallEffText}</td>`;
+          if (i === 0) html += `<td class="jl-merged col-twh" rowspan="${rowCount}">${totalWH ? totalWH.toFixed(2) : ""}</td>`;
+          if (i === 0) html += `<td class="jl-merged col-eff" rowspan="${rowCount}">${totalWH > 0 ? eff.toFixed(2) + "%" : ""}</td>`;
+          if (i === 0) html += `<td class="jl-overall-eff col-oeff" rowspan="${rowCount}">${overallEffText}</td>`;
+          if (i === 0) html += `<td class="jl-merged col-rem" rowspan="${rowCount}">&nbsp;</td>`;
           html += `</tr>`;
         }
       });
@@ -1300,11 +1314,12 @@
         <td colspan="5">Grand Total (${escHtml(floorText)} — ${escHtml(opName)})</td>
         <td class="col-tprod">${grandProd.toLocaleString()}</td>
         <td>-</td>
-        <td>${grandSAH.toFixed(2)}</td>
+        <td class="col-tsah">${grandSAH.toFixed(2)}</td>
         <td>${grandMP}</td>
-        <td>${grandWH.toFixed(2)}</td>
-        <td>${grandEff.toFixed(2)}%</td>
-        <td>${grandOverallEff.toFixed(2)}%</td>
+        <td class="col-twh">${grandWH.toFixed(2)}</td>
+        <td class="col-eff">${grandEff.toFixed(2)}%</td>
+        <td class="col-oeff">${grandOverallEff.toFixed(2)}%</td>
+        <td class="col-rem">&nbsp;</td>
       </tr>`;
 
       const tbody = document.getElementById(tbodyId);
