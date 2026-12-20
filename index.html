@@ -209,30 +209,60 @@
       .smv-compact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* JL Fashion's Limited Daily Production Report Format (Pages 13 & 14) */
+    /* Clean & Standard Daily Production Reports (Pages 13 & 14) */
     .jl-report-sheet { background: #fff; padding: 14px; border-radius: 14px; border: 1px solid #93c5fd; text-align: center; }
     .jl-report-title { font-size: 19px; font-weight: 900; color: #1e3a8a; }
     .jl-report-addr { font-size: 11.5px; font-weight: 700; color: #1e40af; margin: 2px 0; }
     .jl-report-sub { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
     .jl-report-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #1e3a8a; padding: 0 4px 6px; }
-    .jl-fmt-table { width: 100%; border-collapse: collapse; min-width: 820px; border: 2px solid #1e3a8a; font-size: 11.5px; }
-    .jl-fmt-table th { background: #dbeafe !important; color: #1e3a8a !important; border: 1px solid #1e3a8a; padding: 6px 4px; font-weight: 800; white-space: nowrap; }
-    .jl-fmt-table td { border-left: 1px solid #1e3a8a; border-right: 1px solid #1e3a8a; padding: 3px 4px; background: #ffffff !important; color: #0f172a; }
+    .jl-fmt-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 2px solid #1e3a8a;
+      font-size: 11.5px;
+    }
+    .jl-fmt-table th {
+      background: #dbeafe !important;
+      color: #1e3a8a !important;
+      border: 1px solid #1e3a8a;
+      padding: 6px 4px;
+      font-weight: 800;
+      white-space: normal !important;
+      word-break: break-word;
+      line-height: 1.25;
+      vertical-align: middle;
+    }
+    .jl-fmt-table td {
+      border-left: 1px solid #1e3a8a;
+      border-right: 1px solid #1e3a8a;
+      padding: 4px 4px;
+      background: #ffffff !important;
+      color: #0f172a;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.25;
+    }
     .jl-fmt-table tr.jl-sub-row td { border-bottom: 1px dotted #3b82f6; }
     .jl-fmt-table tr.jl-block-end td { border-bottom: 1.5px solid #1e3a8a !important; }
     .jl-fmt-table td.jl-merged { border-bottom: 1.5px solid #1e3a8a !important; font-weight: 800; vertical-align: middle; }
     .jl-fmt-table tr.jl-grand-row td { background: #dbeafe !important; color: #1e3a8a !important; font-weight: 900; border: 1.5px solid #1e3a8a !important; padding: 6px 4px; }
     .jl-fmt-table td.jl-overall-eff { background: #e0f2fe !important; color: #0369a1 !important; font-weight: 900; border-bottom: 1.5px solid #1e3a8a !important; vertical-align: middle; }
 
-    /* Column width adjustments for Daily Production Reports (Pages 13 & 14) */
-    .jl-fmt-table th.col-style, .jl-fmt-table td.col-style { min-width: 155px; width: 170px; }
-    .jl-fmt-table th.col-prod, .jl-fmt-table td.col-prod { min-width: 74px; width: 76px; }
-    .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { min-width: 96px; width: 102px; }
-    .jl-fmt-table th.col-tsah, .jl-fmt-table td.col-tsah { width: 54px; max-width: 56px; }
-    .jl-fmt-table th.col-twh, .jl-fmt-table td.col-twh { width: 54px; max-width: 56px; }
-    .jl-fmt-table th.col-eff, .jl-fmt-table td.col-eff { width: 56px; max-width: 58px; }
-    .jl-fmt-table th.col-oeff, .jl-fmt-table td.col-oeff { width: 58px; max-width: 60px; }
-    .jl-fmt-table th.col-rem, .jl-fmt-table td.col-rem { min-width: 90px; width: 95px; }
+    /* Standard % Column Proportions (Total = 100%) */
+    .jl-fmt-table th.col-line,  .jl-fmt-table td.col-line  { width: 7%; }
+    .jl-fmt-table th.col-buyer, .jl-fmt-table td.col-buyer { width: 10%; }
+    .jl-fmt-table th.col-style, .jl-fmt-table td.col-style { width: 15%; }
+    .jl-fmt-table th.col-smv,   .jl-fmt-table td.col-smv   { width: 5.5%; }
+    .jl-fmt-table th.col-prod,  .jl-fmt-table td.col-prod  { width: 7%; }
+    .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { width: 7.5%; }
+    .jl-fmt-table th.col-sah,   .jl-fmt-table td.col-sah   { width: 6%; }
+    .jl-fmt-table th.col-tsah,  .jl-fmt-table td.col-tsah  { width: 6.5%; }
+    .jl-fmt-table th.col-mp,    .jl-fmt-table td.col-mp    { width: 5%; }
+    .jl-fmt-table th.col-twh,   .jl-fmt-table td.col-twh   { width: 6.5%; }
+    .jl-fmt-table th.col-eff,   .jl-fmt-table td.col-eff   { width: 7%; }
+    .jl-fmt-table th.col-oeff,  .jl-fmt-table td.col-oeff  { width: 7%; }
+    .jl-fmt-table th.col-rem,   .jl-fmt-table td.col-rem   { width: 10%; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 950; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { width: 100%; max-width: 460px; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid #10b981; text-align: center; }
@@ -261,17 +291,9 @@
       .jl-report-sheet { border: none !important; padding: 0 !important; width: 100% !important; page-break-after: always; }
       .jl-report-sheet:last-of-type { page-break-after: auto; }
       .table-scroll { overflow: visible !important; border: none !important; }
-      .jl-fmt-table { min-width: 100% !important; width: 100% !important; font-size: 8px !important; table-layout: fixed; }
-      .jl-fmt-table th { padding: 3px 2px !important; font-size: 7.5px !important; white-space: nowrap; }
-      .jl-fmt-table td { padding: 2px 2px !important; font-size: 7.5px !important; word-wrap: break-word; line-height: 1.15; }
-      .jl-fmt-table th.col-style, .jl-fmt-table td.col-style { min-width: 95px !important; width: 105px !important; }
-      .jl-fmt-table th.col-prod, .jl-fmt-table td.col-prod { min-width: 48px !important; width: 52px !important; }
-      .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { min-width: 62px !important; width: 66px !important; }
-      .jl-fmt-table th.col-tsah, .jl-fmt-table td.col-tsah { width: 38px !important; }
-      .jl-fmt-table th.col-twh, .jl-fmt-table td.col-twh { width: 38px !important; }
-      .jl-fmt-table th.col-eff, .jl-fmt-table td.col-eff { width: 42px !important; }
-      .jl-fmt-table th.col-oeff, .jl-fmt-table td.col-oeff { width: 44px !important; }
-      .jl-fmt-table th.col-rem, .jl-fmt-table td.col-rem { min-width: 55px !important; width: 60px !important; }
+      .jl-fmt-table { min-width: 100% !important; width: 100% !important; font-size: 7.5px !important; table-layout: fixed; }
+      .jl-fmt-table th { padding: 3px 2px !important; font-size: 7px !important; white-space: normal !important; line-height: 1.15; }
+      .jl-fmt-table td { padding: 2px 2px !important; font-size: 7px !important; word-break: break-word; line-height: 1.15; }
       .jl-report-title { font-size: 14px !important; }
       .jl-report-addr { font-size: 9px !important; }
       .jl-report-sub { font-size: 10px !important; margin-bottom: 3px !important; }
@@ -548,7 +570,7 @@
             <div class="jl-report-meta"><span id="meta3LinkDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div>
             <div class="table-scroll" style="border:none;">
               <table class="jl-fmt-table">
-                <thead><tr><th>Line</th><th>Buyer</th><th class="col-style">Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th class="col-tsah">Total SAH</th><th>MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
+                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
                 <tbody id="body3Link"></tbody>
               </table>
             </div>
@@ -568,7 +590,7 @@
             <div class="jl-report-meta"><span id="meta3TrimDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div>
             <div class="table-scroll" style="border:none;">
               <table class="jl-fmt-table">
-                <thead><tr><th>Line</th><th>Buyer</th><th class="col-style">Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th class="col-tsah">Total SAH</th><th>MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
+                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
                 <tbody id="body3Trim"></tbody>
               </table>
             </div>
@@ -601,7 +623,7 @@
             <div class="jl-report-meta"><span id="meta2LinkDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div>
             <div class="table-scroll" style="border:none;">
               <table class="jl-fmt-table">
-                <thead><tr><th>Line</th><th>Buyer</th><th class="col-style">Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th class="col-tsah">Total SAH</th><th>MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
+                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
                 <tbody id="body2Link"></tbody>
               </table>
             </div>
@@ -621,7 +643,7 @@
             <div class="jl-report-meta"><span id="meta2TrimDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div>
             <div class="table-scroll" style="border:none;">
               <table class="jl-fmt-table">
-                <thead><tr><th>Line</th><th>Buyer</th><th class="col-style">Style</th><th>SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th>SAH</th><th class="col-tsah">Total SAH</th><th>MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
+                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
                 <tbody id="body2Trim"></tbody>
               </table>
             </div>
@@ -1291,15 +1313,15 @@
           const item = rows[i];
           const isLast = i === rowCount - 1;
           html += `<tr class="${isLast ? "jl-block-end" : "jl-sub-row"}">`;
-          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${escHtml(ln)}</td>`;
-          html += `<td>${item ? escHtml(item.buyer) : "&nbsp;"}</td>`;
+          if (i === 0) html += `<td class="jl-merged col-line" rowspan="${rowCount}">${escHtml(ln)}</td>`;
+          html += `<td class="col-buyer">${item ? escHtml(item.buyer) : "&nbsp;"}</td>`;
           html += `<td class="col-style">${item ? escHtml(item.style) : "&nbsp;"}</td>`;
-          html += `<td>${item ? (+item.smv || 0).toFixed(2) : "&nbsp;"}</td>`;
+          html += `<td class="col-smv">${item ? (+item.smv || 0).toFixed(2) : "&nbsp;"}</td>`;
           html += `<td class="col-prod">${item ? (+item.totalProduction || 0) : "&nbsp;"}</td>`;
           if (i === 0) html += `<td class="jl-merged col-tprod" rowspan="${rowCount}">${totalProd ? totalProd.toLocaleString() : ""}</td>`;
-          html += `<td>${item ? (+item.totalSAH || 0).toFixed(2) : "&nbsp;"}</td>`;
+          html += `<td class="col-sah">${item ? (+item.totalSAH || 0).toFixed(2) : "&nbsp;"}</td>`;
           if (i === 0) html += `<td class="jl-merged col-tsah" rowspan="${rowCount}">${totalSAH ? totalSAH.toFixed(2) : ""}</td>`;
-          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalMP ? totalMP : ""}</td>`;
+          if (i === 0) html += `<td class="jl-merged col-mp" rowspan="${rowCount}">${totalMP ? totalMP : ""}</td>`;
           if (i === 0) html += `<td class="jl-merged col-twh" rowspan="${rowCount}">${totalWH ? totalWH.toFixed(2) : ""}</td>`;
           if (i === 0) html += `<td class="jl-merged col-eff" rowspan="${rowCount}">${totalWH > 0 ? eff.toFixed(2) + "%" : ""}</td>`;
           if (i === 0) html += `<td class="jl-overall-eff col-oeff" rowspan="${rowCount}">${overallEffText}</td>`;
@@ -1313,9 +1335,9 @@
       html += `<tr class="jl-grand-row">
         <td colspan="5">Grand Total (${escHtml(floorText)} — ${escHtml(opName)})</td>
         <td class="col-tprod">${grandProd.toLocaleString()}</td>
-        <td>-</td>
+        <td class="col-sah">-</td>
         <td class="col-tsah">${grandSAH.toFixed(2)}</td>
-        <td>${grandMP}</td>
+        <td class="col-mp">${grandMP}</td>
         <td class="col-twh">${grandWH.toFixed(2)}</td>
         <td class="col-eff">${grandEff.toFixed(2)}%</td>
         <td class="col-oeff">${grandOverallEff.toFixed(2)}%</td>
