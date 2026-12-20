@@ -77,20 +77,20 @@
 
     .workspace-layout { display: flex; min-height: 100dvh; width: 100%; }
     .sidebar { width: var(--sidebar-w); flex-shrink: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(18px); border-right: 1px solid var(--border-soft); padding: 16px 12px; display: flex; flex-direction: column; justify-content: space-between; position: sticky; top: 0; height: 100dvh; overflow-y: auto; z-index: 130; text-align: left; }
-    .sidebar-brand { background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 55%, #ecfeff 100%); border: 1px solid #6ee7b7; border-radius: 16px; padding: 12px; margin-bottom: 14px; }
+    .sidebar-brand { background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 55%, #ecfeff 100%); border: 1px solid #6ee7b7; border-radius: 16px; padding: 12px; margin-bottom: 14px; text-align: left; }
     .brand-name { font-size: 13.5px; font-weight: 800; color: var(--text-main); line-height: 1.3; word-break: break-word; }
-    .brand-meta { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11px; flex-wrap: wrap; }
+    .brand-meta { display: flex; align-items: center; justify-content: flex-start; gap: 6px; margin-top: 6px; font-size: 11px; color: var(--text-sub); flex-wrap: wrap; }
     .pill-grad-tag { background: var(--grad-emerald); color: #ffffff; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 10px; }
     .online-pill { background: #ecfeff; color: #0e7490; border: 1px solid #67e8f9; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 10px; }
-    .sidebar-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #047857; padding: 0 8px 6px; }
+    .sidebar-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #047857; padding: 0 8px 6px; text-align: left; }
     .nav-stack { display: flex; flex-direction: column; gap: 5px; width: 100%; }
-    .nav-btn { width: 100%; text-align: left !important; border: 1px solid transparent; background: rgba(240, 253, 250, 0.85); color: #1e293b; padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease; }
+    .nav-btn { width: 100%; text-align: left !important; border: 1px solid transparent; background: rgba(240, 253, 250, 0.85); color: #1e293b; padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
     .nav-btn:hover { background: #ecfdf5; border-color: #6ee7b7; color: #047857; transform: translateX(3px); }
     .nav-btn.active { background: linear-gradient(135deg, #059669 0%, #0d9488 55%, #06b6d4 100%); color: #ffffff; box-shadow: 0 5px 14px rgba(5, 150, 105, 0.26); }
 
     .sidebar-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; }
     .sync-pill-box { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: #047857; }
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulseAnim 1.5s infinite; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); animation: pulseAnim 1.5s infinite; }
     @keyframes pulseAnim { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.6; } }
     .sync-btn { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .logout-btn { width: 100%; background: #fff1f2; color: #be123c; border: 1.5px solid #fecdd3; border-radius: 12px; padding: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
@@ -98,7 +98,7 @@
     .mobile-bar { display: none; position: sticky; top: 0; z-index: 125; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft); padding: 9px 12px; align-items: center; justify-content: space-between; gap: 8px; }
     .menu-toggle-btn { background: var(--grad-emerald); color: #ffffff; border: none; border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 124; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px); border-top: 1px solid var(--border-soft); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); grid-template-columns: repeat(5, 1fr); gap: 4px; box-shadow: 0 -6px 20px rgba(5, 150, 105, 0.08); }
-    .m-nav-item { border: none; background: transparent; color: #475569; font-size: 10.5px; font-weight: 700; padding: 6px 2px; border-radius: 10px; cursor: pointer; }
+    .m-nav-item { border: none; background: transparent; color: #475569; font-size: 10.5px; font-weight: 700; padding: 6px 2px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .m-nav-item.active { background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%); color: #047857; font-weight: 800; border: 1px solid #6ee7b7; }
     .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 128; }
 
@@ -114,15 +114,16 @@
 
     .kpi-3-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
     .kpi-5-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px; }
-    .glossy-kpi { border-radius: 18px; padding: 15px 17px; box-shadow: 0 10px 24px rgba(5, 150, 105, 0.14); text-align: center; min-width: 0; }
+    .glossy-kpi { border-radius: 18px; padding: 15px 17px; box-shadow: 0 10px 24px rgba(5, 150, 105, 0.14); position: relative; overflow: hidden; transition: transform 0.2s ease; text-align: center; min-width: 0; }
+    .glossy-kpi:hover { transform: translateY(-2px); }
     .gk-emerald { background: linear-gradient(135deg, #047857 0%, #10b981 100%); color: #ffffff; }
     .gk-yellow { background: linear-gradient(135deg, #eab308 0%, #fde047 100%); color: #1e293b; }
     .gk-turquoise { background: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%); color: #ffffff; }
     .gk-teal { background: linear-gradient(135deg, #0f766e 0%, #2dd4bf 100%); color: #ffffff; }
     .gk-amber { background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%); color: #ffffff; }
-    .gk-lbl { font-size: 12px; font-weight: 800; opacity: 0.95; }
-    .gk-val { font-size: 25px; font-weight: 900; margin: 3px 0; }
-    .gk-sub { font-size: 11px; font-weight: 600; opacity: 0.9; }
+    .gk-lbl { font-size: 12px; font-weight: 800; opacity: 0.95; text-align: center; }
+    .gk-val { font-size: 25px; font-weight: 900; margin: 3px 0; letter-spacing: -0.4px; text-align: center; }
+    .gk-sub { font-size: 11px; font-weight: 600; opacity: 0.9; text-align: center; }
 
     .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
@@ -132,7 +133,7 @@
     .split-grid { display: grid; grid-template-columns: 1.15fr 1.35fr; gap: 16px; align-items: start; }
     .grid-6 > *, .grid-5 > *, .grid-4 > *, .grid-3 > *, .grid-2 > *, .split-grid > * { min-width: 0; max-width: 100%; }
 
-    .sec-ribbon { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #ffffff; padding: 6px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; margin-bottom: 12px; }
+    .sec-ribbon { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #ffffff; padding: 6px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.14); }
     .ribbon-emerald { background: var(--grad-emerald); }
     .ribbon-turquoise { background: var(--grad-turquoise); }
     .ribbon-teal { background: var(--grad-teal); }
@@ -149,25 +150,41 @@
     .lbl-yellow { background: #eab308; color: #1e293b; }
     .lbl-rose { background: #e11d48; color: #ffffff; }
     .lbl-teal { background: #0d9488; color: #ffffff; }
-    .input-box input, .input-box select { width: 100%; max-width: 100%; min-width: 0; padding: 10px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text-main); font-size: 13px; font-weight: 600; text-align: center; outline: none; }
+    .input-box input, .input-box select { width: 100%; max-width: 100%; min-width: 0; padding: 10px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text-main); font-size: 13px; font-weight: 600; outline: none; text-align: center; transition: all 0.18s ease; }
     .input-box input:focus, .input-box select:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
 
-    .smv-banner { background: linear-gradient(90deg, #6ee7b7 0%, #34d399 50%, #5eead4 100%); border: 1.5px solid #10b981; border-radius: 13px; padding: 10px 14px; display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; font-weight: 800; color: #064e3b; }
-    .subwh-box { background: linear-gradient(135deg, #fefce8 0%, #ecfdf5 100%); border: 1.5px solid #fde047; border-radius: 14px; padding: 12px; margin-top: 12px; }
-    .subwh-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 12px; font-weight: 800; color: #854d0e; }
-
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
-    .btn-primary-grad { background: linear-gradient(135deg, #0d9488 0%, #10b981 100%); color: #ffffff; border: none; padding: 12px 22px; border-radius: 13px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
-    .btn-mint-grad { background: var(--grad-emerald); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
-    .btn-excel { background: var(--grad-emerald); color: #ffffff; border: none; padding: 8px 14px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-ghost { background: #f0fdfa; color: #0f766e; border: 1.5px solid #99f6e4; padding: 10px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .btn-edit { background: var(--grad-turquoise); color: #ffffff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; margin-right: 4px; }
-    .btn-del { background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%); color: #ffffff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .chart-rows-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .eff-bar-item { display: grid; grid-template-columns: 110px 1fr 75px; gap: 10px; align-items: center; text-align: left; }
+    .eff-bar-label { font-size: 12.5px; font-weight: 800; color: #0f172a; }
+    .eff-bar-track { height: 22px; background: #e2e8f0; border-radius: 999px; overflow: hidden; position: relative; }
+    .eff-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; min-width: 2%; }
+    .bar-good { background: linear-gradient(90deg, #059669 0%, #10b981 100%); }
+    .bar-mid { background: linear-gradient(90deg, #0284c7 0%, #22d3ee 100%); }
+    .bar-low { background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%); }
+    .eff-bar-val { font-size: 12.5px; font-weight: 900; color: #064e3b; text-align: right; }
 
     .style-cleanup-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; padding: 8px 12px; border-radius: 12px; background: #f0fdf4; border: 1px solid #86efac; }
     .style-cleanup-bar select { padding: 6px 10px; border-radius: 9px; border: 1.5px solid #10b981; background: #ffffff; font-size: 12px; font-weight: 700; color: #064e3b; outline: none; }
     .btn-remove-style { background: linear-gradient(135deg, #ef4444 0%, #f97316 100%); color: #ffffff; border: none; padding: 6px 12px; border-radius: 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .btn-restore-style { background: #fef9c3; color: #854d0e; border: 1px solid #facc15; padding: 6px 11px; border-radius: 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+
+    .chat-layout { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: start; }
+    .chat-users-panel { background: #f0fdf4; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 12px; }
+    .chat-user-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 11px; background: #ffffff; border: 1px solid #d1fae5; margin-bottom: 7px; cursor: pointer; font-size: 12.5px; font-weight: 700; }
+    .chat-user-item.active { background: linear-gradient(135deg, #d1fae5 0%, #ecfeff 100%); border-color: #059669; }
+    .status-dot-on { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+    .status-dot-off { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+    .chat-box-panel { background: #ffffff; border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; height: 430px; }
+    .quick-chips-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; justify-content: flex-start; }
+    .q-chip-btn { border: 1px solid #6ee7b7; background: #ecfdf5; color: #065f46; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; transition: transform 0.14s ease; }
+    .q-chip-btn:hover { transform: translateY(-1px); background: #d1fae5; }
+    .chat-messages-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%); border-radius: 12px; margin-bottom: 10px; }
+    .chat-bubble { max-width: 78%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; text-align: left; word-break: break-word; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
+    .chat-bubble.mine { align-self: flex-end; background: linear-gradient(135deg, #059669 0%, #0d9488 100%); color: #ffffff; }
+    .chat-bubble.other { align-self: flex-start; background: #ffffff; border: 1.5px solid #67e8f9; color: #0f172a; }
+    .chat-meta { font-size: 10px; opacity: 0.85; margin-bottom: 2px; font-weight: 700; }
+    .chat-send-row { display: flex; gap: 8px; }
+    .chat-send-row input { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; }
 
     .smv-color-box { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 10px; margin-bottom: 12px; }
     .color-add-row { display: flex; gap: 6px; width: 100%; margin-top: 6px; }
@@ -175,22 +192,36 @@
     .btn-add-color { background: var(--grad-turquoise); color: #ffffff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .color-chip-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
     .admin-color-chip { display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 1.5px solid #10b981; color: #064e3b; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .admin-color-chip button { border: none; background: #fee2e2; color: #b91c1c; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; font-weight: 900; cursor: pointer; }
+    .admin-color-chip button { border: none; background: #fee2e2; color: #b91c1c; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; font-weight: 900; cursor: pointer; line-height: 1; }
+
+    .smv-banner { background: linear-gradient(90deg, #6ee7b7 0%, #34d399 50%, #5eead4 100%); border: 1.5px solid #10b981; border-radius: 13px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 14px; font-weight: 800; color: #064e3b; }
+    .subwh-box { background: linear-gradient(135deg, #fefce8 0%, #ecfdf5 100%); border: 1.5px solid #fde047; border-radius: 14px; padding: 12px; margin-top: 12px; }
+    .subwh-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 12px; font-weight: 800; color: #854d0e; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+    .btn-primary-grad { background: linear-gradient(135deg, #0d9488 0%, #10b981 100%); color: #ffffff; border: none; padding: 12px 22px; border-radius: 13px; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(13, 148, 136, 0.26); transition: transform 0.18s ease; }
+    .btn-primary-grad:hover { transform: translateY(-2px); }
+    .btn-primary-grad:disabled { opacity: 0.65; cursor: wait; }
+    .btn-mint-grad { background: var(--grad-emerald); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25); }
+    .btn-excel { background: var(--grad-emerald); color: #ffffff; border: none; padding: 8px 14px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-ghost { background: #f0fdfa; color: #0f766e; border: 1.5px solid #99f6e4; padding: 10px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-edit { background: var(--grad-turquoise); color: #ffffff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; margin-right: 4px; }
+    .btn-del { background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%); color: #ffffff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: transform 0.15s ease; }
+    .btn-del:hover { transform: scale(1.05); }
 
     .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .folder-tile { border-radius: 14px; padding: 11px; cursor: pointer; border: 2px solid transparent; text-align: center; }
+    .folder-tile { border-radius: 14px; padding: 11px; cursor: pointer; border: 2px solid transparent; transition: all 0.2s ease; text-align: center; }
     .folder-tile:nth-child(4n+1) { background: #ecfdf5; border-color: #6ee7b7; }
     .folder-tile:nth-child(4n+2) { background: #fefce8; border-color: #fde047; }
     .folder-tile:nth-child(4n+3) { background: #ecfeff; border-color: #67e8f9; }
     .folder-tile:nth-child(4n+4) { background: #f0fdf4; border-color: #86efac; }
     .folder-tile.active { border-color: #059669; box-shadow: 0 6px 16px rgba(5, 150, 105, 0.22); transform: translateY(-2px); }
-    .folder-name { font-size: 13.5px; font-weight: 800; color: #0f172a; }
-    .folder-info { font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; }
+    .folder-name { font-size: 13.5px; font-weight: 800; color: #0f172a; text-align: center; }
+    .folder-info { font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; text-align: center; }
 
     .note-box-mint { background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%); border: 1.5px solid #34d399; border-radius: 16px; padding: 14px; margin-top: 14px; text-align: center; }
     .note-box-amber { background: linear-gradient(135deg, #fefce8 0%, #ecfeff 100%); border: 1.5px solid #facc15; border-radius: 16px; padding: 14px; margin-top: 14px; text-align: center; }
     .note-line-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
-    .note-line-chip { background: #ffffff; border: 1px solid #6ee7b7; border-radius: 11px; padding: 6px 12px; font-size: 12px; font-weight: 700; color: #064e3b; }
+    .note-line-chip { background: #ffffff; border: 1px solid #6ee7b7; border-radius: 11px; padding: 6px 12px; font-size: 12px; font-weight: 700; color: #064e3b; text-align: center; }
 
     .table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid #a7f3d0; background: #ffffff; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
@@ -198,10 +229,10 @@
     td { padding: 9px 12px; border-bottom: 1px solid #ecfdf5; color: #1e293b; white-space: nowrap; text-align: center !important; }
     tbody tr:nth-child(even) td { background: #f8fafc; }
     tbody tr:hover td { background: #ecfdf5; }
-    tr.sub-row td { background: linear-gradient(90deg, #15803d 0%, #16a34a 100%) !important; font-weight: 800; color: #ffffff !important; border-bottom: 1px solid #22c55e; }
-    tr.total-row td { background: linear-gradient(90deg, #d1fae5 0%, #fef9c3 100%) !important; font-weight: 800; color: #064e3b; }
+    tr.sub-row td { background: linear-gradient(90deg, #15803d 0%, #16a34a 100%) !important; font-weight: 800; color: #ffffff !important; border-bottom: 1px solid #22c55e; text-align: center !important; }
+    tr.total-row td { background: linear-gradient(90deg, #d1fae5 0%, #fef9c3 100%) !important; font-weight: 800; color: #064e3b; text-align: center !important; }
 
-    .op-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .op-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-align: center; }
     .op-link { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
     .op-trim { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
     .op-2nd { background: #cffafe; color: #155e75; border: 1px solid #67e8f9; }
@@ -212,35 +243,8 @@
     .wip-pos-cell { background: #dcfce7 !important; color: #15803d !important; font-weight: 900; text-align: center !important; }
     .wip-zero-cell { color: #475569; font-weight: 700; text-align: center !important; }
 
-    .chart-rows-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-    .eff-bar-item { display: grid; grid-template-columns: 110px 1fr 75px; gap: 10px; align-items: center; text-align: left; }
-    .eff-bar-label { font-size: 12.5px; font-weight: 800; color: #0f172a; }
-    .eff-bar-track { height: 22px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .eff-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; min-width: 2%; }
-    .bar-good { background: linear-gradient(90deg, #059669 0%, #10b981 100%); }
-    .bar-mid { background: linear-gradient(90deg, #0284c7 0%, #22d3ee 100%); }
-    .bar-low { background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%); }
-    .eff-bar-val { font-size: 12.5px; font-weight: 900; color: #064e3b; text-align: right; }
-
-    .chat-layout { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: start; }
-    .chat-users-panel { background: #f0fdf4; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 12px; }
-    .chat-user-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 11px; background: #ffffff; border: 1px solid #d1fae5; margin-bottom: 7px; cursor: pointer; font-size: 12.5px; font-weight: 700; }
-    .chat-user-item.active { background: linear-gradient(135deg, #d1fae5 0%, #ecfeff 100%); border-color: #059669; }
-    .status-dot-on { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
-    .status-dot-off { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
-    .chat-box-panel { background: #ffffff; border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; height: 430px; }
-    .quick-chips-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; justify-content: flex-start; }
-    .q-chip-btn { border: 1px solid #6ee7b7; background: #ecfdf5; color: #065f46; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .chat-messages-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%); border-radius: 12px; margin-bottom: 10px; }
-    .chat-bubble { max-width: 78%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; text-align: left; word-break: break-word; }
-    .chat-bubble.mine { align-self: flex-end; background: linear-gradient(135deg, #059669 0%, #0d9488 100%); color: #ffffff; }
-    .chat-bubble.other { align-self: flex-start; background: #ffffff; border: 1.5px solid #67e8f9; color: #0f172a; }
-    .chat-meta { font-size: 10px; opacity: 0.85; margin-bottom: 2px; font-weight: 700; }
-    .chat-send-row { display: flex; gap: 8px; }
-    .chat-send-row input { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; }
-
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); z-index: 950; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { width: 100%; max-width: 420px; background: #ffffff; border-radius: 20px; padding: 20px; border: 2px solid #10b981; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24); text-align: center; }
+    .modal-card { width: 100%; max-width: 460px; background: #ffffff; border-radius: 20px; padding: 20px; border: 2px solid #10b981; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24); text-align: center; }
     .modal-title { font-size: 16px; font-weight: 900; color: #064e3b; margin-bottom: 4px; }
     .modal-sub { font-size: 12px; color: #475569; margin-bottom: 14px; font-weight: 700; }
 
@@ -253,14 +257,23 @@
       .workspace-layout { flex-direction: column; width: 100%; max-width: 100vw; }
       .mobile-bar { display: flex; width: 100%; }
       .mobile-bottom-nav { display: grid; }
-      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-105%); transition: transform 0.24s ease; }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-105%); transition: transform 0.24s ease; box-shadow: 12px 0 30px rgba(15, 23, 42, 0.16); }
       .sidebar.open { transform: translateX(0); }
       .sidebar-backdrop.open { display: block; }
-      .main-area { padding: 12px 10px 84px; }
+      .main-area { padding: 12px 10px 84px; width: 100%; max-width: 100vw; }
       .d03-card { padding: 12px; border-radius: 16px; margin-bottom: 11px; }
-      .kpi-3-strip { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .page-top { margin-bottom: 10px; justify-content: center; }
+      .page-title { font-size: 17.5px; }
+      .page-sub { font-size: 11.5px; }
+      .kpi-3-strip { grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 11px; }
+      .glossy-kpi { padding: 10px 8px; border-radius: 14px; }
+      .gk-lbl { font-size: 10px; }
+      .gk-val { font-size: 16.5px; }
+      .gk-sub { display: none; }
       .grid-6, .grid-5, .grid-4, .grid-3, .kpi-5-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .input-box input, .input-box select { padding: 8px; font-size: 12.5px; }
+      .btn-primary-grad, .btn-mint-grad, .btn-ghost, .btn-excel { width: 100%; justify-content: center; text-align: center; padding: 10px; }
       .eff-bar-item { grid-template-columns: 82px 1fr 62px; gap: 6px; }
     }
   </style>
@@ -380,11 +393,11 @@
           </div>
         </section>
 
-        <!-- PAGE 2 -->
+        <!-- PAGE 2: DAILY RAW ENTRY LOG (EDIT + DELETE) -->
         <section id="tab-rawLog" class="tab-page hidden">
-          <div class="page-top"><div><h1 class="page-title">Daily Raw Entry Log</h1><p class="page-sub">Row-by-row floor entries • Filter by Floor (3rd / 2nd) or Line (01–33)</p></div><div class="chip-row"><span class="chip-cyan" id="rawCountBadge">0 Rows</span><button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Download Excel</button></div></div>
+          <div class="page-top"><div><h1 class="page-title">Daily Raw Entry Log</h1><p class="page-sub">Row-by-row floor entries • Edit or Delete any entry from App & Google Sheet</p></div><div class="chip-row"><span class="chip-cyan" id="rawCountBadge">0 Rows</span><button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Download Excel</button></div></div>
           <div class="d03-card"><div class="grid-6"><div class="input-box"><span class="pill-lbl lbl-emerald">Date (Default: Today)</span><input type="date" id="rawDate" onchange="renderRawLog()" /></div><div class="input-box"><span class="pill-lbl lbl-teal">Filter Floor</span><select id="rawFloor" onchange="renderRawLog()"><option value="ALL">All Floors</option><option value="3RD">3rd Floor (01–16)</option><option value="2ND">2nd Floor (17–33)</option></select></div><div class="input-box"><span class="pill-lbl lbl-indigo">Filter Line</span><select id="rawLine" onchange="renderRawLog()"></select></div><div class="input-box"><span class="pill-lbl lbl-cyan">Filter Operation</span><select id="rawOp" onchange="renderRawLog()"><option value="ALL">All Operations</option><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div><div class="input-box"><span class="pill-lbl lbl-yellow">Search Buyer / Style / Color</span><input type="text" id="rawSearch" oninput="renderRawLog()" placeholder="Search..." /></div><div class="input-box" style="justify-content:end;"><button class="btn-ghost" onclick="resetRawLogFilter()">Reset</button></div></div></div>
-          <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-teal">Floor Entry Raw Sheet</span><button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Export .XLS</button></div><div class="table-scroll"><table><thead><tr><th>#</th><th>Date</th><th>Floor</th><th>Operation</th><th>Line</th><th>Buyer</th><th>Style</th><th>Color</th><th>SMV</th><th>Production</th><th>Total SAH</th><th>Total W.H</th><th>Manpower</th><th>W.H</th><th>Efficiency (%)</th><th>Sub MP</th><th>Sub W.H</th><th>Delete</th></tr></thead><tbody id="rawLogBody"></tbody></table></div></div>
+          <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-teal">Floor Entry Raw Sheet</span><button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Export .XLS</button></div><div class="table-scroll"><table><thead><tr><th>#</th><th>Date</th><th>Floor</th><th>Operation</th><th>Line</th><th>Buyer</th><th>Style</th><th>Color</th><th>SMV</th><th>Production</th><th>Total SAH</th><th>Total W.H</th><th>Manpower</th><th>W.H</th><th>Efficiency (%)</th><th>Sub MP</th><th>Sub W.H</th><th>Action</th></tr></thead><tbody id="rawLogBody"></tbody></table></div></div>
         </section>
 
         <!-- PAGE 3 -->
@@ -394,72 +407,28 @@
           <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-emerald">All Buyer, Style, Colors & SMV List</span><button class="btn-excel" onclick="downloadExcel('smvViewBody', 'JL_SMV_Directory_View')">Export .XLS</button></div><div class="table-scroll"><table><thead><tr><th>#</th><th>Buyer</th><th>Style</th><th>Style Colors</th><th>Linking SMV</th><th>Trimming SMV</th><th>2nd Linking SMV</th><th>2nd Trimming SMV</th><th>Last Updated</th></tr></thead><tbody id="smvViewBody"></tbody></table></div></div>
         </section>
 
-        <!-- PAGE 4: LINKING PERFORMANCE (EDIT + DELETE) -->
+        <!-- PAGE 4 -->
         <section id="tab-linkingPerf" class="tab-page hidden">
-          <div class="page-top"><div><h1 class="page-title">Linking Line Performance (Floor Wise)</h1><p class="page-sub">Average W.H = Total W.H ÷ Total MP • Edit & Delete Enabled</p></div><div class="chip-row"><span class="chip-mint">2nd Linking SAH & W.H Included</span></div></div>
+          <div class="page-top"><div><h1 class="page-title">Linking Line Performance (Floor Wise)</h1><p class="page-sub">Average W.H = Total W.H ÷ Total MP • 3rd Floor (01–16) & 2nd Floor (17–33)</p></div><div class="chip-row"><span class="chip-mint">2nd Linking SAH & W.H Included</span></div></div>
           <div class="d03-card"><div class="grid-3"><div class="input-box"><span class="pill-lbl lbl-emerald">From Date</span><input type="date" id="linkFrom" onchange="renderOperationPerf('Linking')" /></div><div class="input-box"><span class="pill-lbl lbl-cyan">To Date</span><input type="date" id="linkTo" onchange="renderOperationPerf('Linking')" /></div><div class="input-box" style="justify-content:end;"><button class="btn-ghost" onclick="resetOpFilter('Linking')">Show All Dates</button></div></div></div>
-
           <div class="floor-divider-banner">Linking 3rd Floor Summary (Lines 01 – 16)</div>
-          <div class="kpi-5-strip">
-            <div class="glossy-kpi gk-emerald"><div class="gk-lbl">3rd Floor Linking Prod</div><div class="gk-val" id="link3TotalProd">0</div><div class="gk-sub">Lines 01–16</div></div>
-            <div class="glossy-kpi gk-yellow"><div class="gk-lbl">3rd Floor Manpower</div><div class="gk-val" id="link3TotalMP">0</div><div class="gk-sub">Total MP</div></div>
-            <div class="glossy-kpi gk-turquoise"><div class="gk-lbl">3rd Floor Total SAH</div><div class="gk-val" id="link3TotalSAH">0.00</div><div class="gk-sub">Linking + 2nd Linking</div></div>
-            <div class="glossy-kpi gk-teal"><div class="gk-lbl">3rd Floor Total W.H</div><div class="gk-val" id="link3TotalWH">0.00</div><div class="gk-sub">Actual Total W.H</div></div>
-            <div class="glossy-kpi gk-amber"><div class="gk-lbl">3rd Floor Efficiency</div><div class="gk-val" id="link3TotalEff">0.00%</div><div class="gk-sub">SAH ÷ W.H</div></div>
-          </div>
-          <div class="d03-card">
-            <div class="sec-head-flex"><span class="sec-ribbon ribbon-emerald">Linking 3rd Floor (Lines 01–16)</span><button class="btn-excel" onclick="downloadExcel('linking3PerfBody', 'JL_Linking_3rd_Floor_01_16')">Export 3rd Floor .XLS</button></div>
-            <div class="table-scroll"><table><thead><tr><th>Line</th><th>Total Production</th><th>Manpower</th><th>Total SAH</th><th>Total W.H</th><th>Average W.H</th><th>Efficiency (%)</th><th>Action</th></tr></thead><tbody id="linking3PerfBody"></tbody></table></div>
-            <div class="note-box-mint"><div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note (3rd Floor): 2nd Linking Production (Lines 01–16)</div><div class="note-line-chips" id="secondLinking3NoteChips"></div></div>
-          </div>
-
+          <div class="kpi-5-strip"><div class="glossy-kpi gk-emerald"><div class="gk-lbl">3rd Floor Linking Prod</div><div class="gk-val" id="link3TotalProd">0</div><div class="gk-sub">Lines 01–16</div></div><div class="glossy-kpi gk-yellow"><div class="gk-lbl">3rd Floor Manpower</div><div class="gk-val" id="link3TotalMP">0</div><div class="gk-sub">Total MP</div></div><div class="glossy-kpi gk-turquoise"><div class="gk-lbl">3rd Floor Total SAH</div><div class="gk-val" id="link3TotalSAH">0.00</div><div class="gk-sub">Linking + 2nd Linking</div></div><div class="glossy-kpi gk-teal"><div class="gk-lbl">3rd Floor Total W.H</div><div class="gk-val" id="link3TotalWH">0.00</div><div class="gk-sub">Actual Total W.H</div></div><div class="glossy-kpi gk-amber"><div class="gk-lbl">3rd Floor Efficiency</div><div class="gk-val" id="link3TotalEff">0.00%</div><div class="gk-sub">SAH ÷ W.H</div></div></div>
+          <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-emerald">Linking 3rd Floor (Lines 01–16)</span><button class="btn-excel" onclick="downloadExcel('linking3PerfBody', 'JL_Linking_3rd_Floor_01_16')">Export 3rd Floor .XLS</button></div><div class="table-scroll"><table><thead><tr><th>Line</th><th>Total Production</th><th>Manpower</th><th>Total SAH</th><th>Total W.H</th><th>Average W.H</th><th>Efficiency (%)</th></tr></thead><tbody id="linking3PerfBody"></tbody></table></div><div class="note-box-mint"><div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note (3rd Floor): 2nd Linking Production (Lines 01–16)</div><div class="note-line-chips" id="secondLinking3NoteChips"></div></div></div>
           <div class="floor-divider-banner floor-divider-2nd">Linking 2nd Floor Summary (Lines 17 – 33)</div>
-          <div class="kpi-5-strip">
-            <div class="glossy-kpi gk-emerald"><div class="gk-lbl">2nd Floor Linking Prod</div><div class="gk-val" id="link2TotalProd">0</div><div class="gk-sub">Lines 17–33</div></div>
-            <div class="glossy-kpi gk-yellow"><div class="gk-lbl">2nd Floor Manpower</div><div class="gk-val" id="link2TotalMP">0</div><div class="gk-sub">Total MP</div></div>
-            <div class="glossy-kpi gk-turquoise"><div class="gk-lbl">2nd Floor Total SAH</div><div class="gk-val" id="link2TotalSAH">0.00</div><div class="gk-sub">Linking + 2nd Linking</div></div>
-            <div class="glossy-kpi gk-teal"><div class="gk-lbl">2nd Floor Total W.H</div><div class="gk-val" id="link2TotalWH">0.00</div><div class="gk-sub">Actual Total W.H</div></div>
-            <div class="glossy-kpi gk-amber"><div class="gk-lbl">2nd Floor Efficiency</div><div class="gk-val" id="link2TotalEff">0.00%</div><div class="gk-sub">SAH ÷ W.H</div></div>
-          </div>
-          <div class="d03-card">
-            <div class="sec-head-flex"><span class="sec-ribbon ribbon-indigo">Linking 2nd Floor (Lines 17–33)</span><button class="btn-excel" onclick="downloadExcel('linking2PerfBody', 'JL_Linking_2nd_Floor_17_33')">Export 2nd Floor .XLS</button></div>
-            <div class="table-scroll"><table><thead><tr><th>Line</th><th>Total Production</th><th>Manpower</th><th>Total SAH</th><th>Total W.H</th><th>Average W.H</th><th>Efficiency (%)</th><th>Action</th></tr></thead><tbody id="linking2PerfBody"></tbody></table></div>
-            <div class="note-box-mint"><div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note (2nd Floor): 2nd Linking Production (Lines 17–33)</div><div class="note-line-chips" id="secondLinking2NoteChips"></div></div>
-          </div>
+          <div class="kpi-5-strip"><div class="glossy-kpi gk-emerald"><div class="gk-lbl">2nd Floor Linking Prod</div><div class="gk-val" id="link2TotalProd">0</div><div class="gk-sub">Lines 17–33</div></div><div class="glossy-kpi gk-yellow"><div class="gk-lbl">2nd Floor Manpower</div><div class="gk-val" id="link2TotalMP">0</div><div class="gk-sub">Total MP</div></div><div class="glossy-kpi gk-turquoise"><div class="gk-lbl">2nd Floor Total SAH</div><div class="gk-val" id="link2TotalSAH">0.00</div><div class="gk-sub">Linking + 2nd Linking</div></div><div class="glossy-kpi gk-teal"><div class="gk-lbl">2nd Floor Total W.H</div><div class="gk-val" id="link2TotalWH">0.00</div><div class="gk-sub">Actual Total W.H</div></div><div class="glossy-kpi gk-amber"><div class="gk-lbl">2nd Floor Efficiency</div><div class="gk-val" id="link2TotalEff">0.00%</div><div class="gk-sub">SAH ÷ W.H</div></div></div>
+          <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-indigo">Linking 2nd Floor (Lines 17–33)</span><button class="btn-excel" onclick="downloadExcel('linking2PerfBody', 'JL_Linking_2nd_Floor_17_33')">Export 2nd Floor .XLS</button></div><div class="table-scroll"><table><thead><tr><th>Line</th><th>Total Production</th><th>Manpower</th><th>Total SAH</th><th>Total W.H</th><th>Average W.H</th><th>Efficiency (%)</th></tr></thead><tbody id="linking2PerfBody"></tbody></table></div><div class="note-box-mint"><div class="sec-ribbon ribbon-teal" style="margin-bottom:6px;">Note (2nd Floor): 2nd Linking Production (Lines 17–33)</div><div class="note-line-chips" id="secondLinking2NoteChips"></div></div></div>
         </section>
 
-        <!-- PAGE 5: TRIMMING PERFORMANCE (EDIT + DELETE) -->
+        <!-- PAGE 5 -->
         <section id="tab-trimmingPerf" class="tab-page hidden">
-          <div class="page-top"><div><h1 class="page-title">Trimming Line Performance (Floor Wise)</h1><p class="page-sub">Average W.H = Total W.H ÷ Total MP • Edit & Delete Enabled</p></div><div class="chip-row"><span class="chip-yellow">2nd Trimming SAH & W.H Included</span></div></div>
+          <div class="page-top"><div><h1 class="page-title">Trimming Line Performance (Floor Wise)</h1><p class="page-sub">Average W.H = Total W.H ÷ Total MP • Trimming 3rd Floor (01–16) & Trimming 2nd Floor (17–33)</p></div><div class="chip-row"><span class="chip-yellow">2nd Trimming SAH & W.H Included</span></div></div>
           <div class="d03-card"><div class="grid-3"><div class="input-box"><span class="pill-lbl lbl-emerald">From Date</span><input type="date" id="trimFrom" onchange="renderOperationPerf('Trimming')" /></div><div class="input-box"><span class="pill-lbl lbl-cyan">To Date</span><input type="date" id="trimTo" onchange="renderOperationPerf('Trimming')" /></div><div class="input-box" style="justify-content:end;"><button class="btn-ghost" onclick="resetOpFilter('Trimming')">Show All Dates</button></div></div></div>
-
           <div class="floor-divider-banner">Trimming 3rd Floor Summary (Lines 01 – 16)</div>
-          <div class="kpi-5-strip">
-            <div class="glossy-kpi gk-emerald"><div class="gk-lbl">3rd Floor Trimming Prod</div><div class="gk-val" id="trim3TotalProd">0</div><div class="gk-sub">Lines 01–16</div></div>
-            <div class="glossy-kpi gk-yellow"><div class="gk-lbl">3rd Floor Manpower</div><div class="gk-val" id="trim3TotalMP">0</div><div class="gk-sub">Total MP</div></div>
-            <div class="glossy-kpi gk-turquoise"><div class="gk-lbl">3rd Floor Total SAH</div><div class="gk-val" id="trim3TotalSAH">0.00</div><div class="gk-sub">Trimming + 2nd Trimming</div></div>
-            <div class="glossy-kpi gk-teal"><div class="gk-lbl">3rd Floor Total W.H</div><div class="gk-val" id="trim3TotalWH">0.00</div><div class="gk-sub">Actual Total W.H</div></div>
-            <div class="glossy-kpi gk-amber"><div class="gk-lbl">3rd Floor Efficiency</div><div class="gk-val" id="trim3TotalEff">0.00%</div><div class="gk-sub">SAH ÷ W.H</div></div>
-          </div>
-          <div class="d03-card">
-            <div class="sec-head-flex"><span class="sec-ribbon ribbon-turquoise">Trimming 3rd Floor (Lines 01–16)</span><button class="btn-excel" onclick="downloadExcel('trimming3PerfBody', 'JL_Trimming_3rd_Floor_01_16')">Export 3rd Floor .XLS</button></div>
-            <div class="table-scroll"><table><thead><tr><th>Line</th><th>Total Production</th><th>Manpower</th><th>Total SAH</th><th>Total W.H</th><th>Average W.H</th><th>Efficiency (%)</th><th>Action</th></tr></thead><tbody id="trimming3PerfBody"></tbody></table></div>
-            <div class="note-box-amber"><div class="sec-ribbon ribbon-amber" style="margin-bottom:6px;">Note (3rd Floor): 2nd Trimming Production (Lines 01–16)</div><div class="note-line-chips" id="secondTrimming3NoteChips"></div></div>
-          </div>
-
+          <div class="kpi-5-strip"><div class="glossy-kpi gk-emerald"><div class="gk-lbl">3rd Floor Trimming Prod</div><div class="gk-val" id="trim3TotalProd">0</div><div class="gk-sub">Lines 01–16</div></div><div class="glossy-kpi gk-yellow"><div class="gk-lbl">3rd Floor Manpower</div><div class="gk-val" id="trim3TotalMP">0</div><div class="gk-sub">Total MP</div></div><div class="glossy-kpi gk-turquoise"><div class="gk-lbl">3rd Floor Total SAH</div><div class="gk-val" id="trim3TotalSAH">0.00</div><div class="gk-sub">Trimming + 2nd Trimming</div></div><div class="glossy-kpi gk-teal"><div class="gk-lbl">3rd Floor Total W.H</div><div class="gk-val" id="trim3TotalWH">0.00</div><div class="gk-sub">Actual Total W.H</div></div><div class="glossy-kpi gk-amber"><div class="gk-lbl">3rd Floor Efficiency</div><div class="gk-val" id="trim3TotalEff">0.00%</div><div class="gk-sub">SAH ÷ W.H</div></div></div>
+          <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-turquoise">Trimming 3rd Floor (Lines 01–16)</span><button class="btn-excel" onclick="downloadExcel('trimming3PerfBody', 'JL_Trimming_3rd_Floor_01_16')">Export 3rd Floor .XLS</button></div><div class="table-scroll"><table><thead><tr><th>Line</th><th>Total Production</th><th>Manpower</th><th>Total SAH</th><th>Total W.H</th><th>Average W.H</th><th>Efficiency (%)</th></tr></thead><tbody id="trimming3PerfBody"></tbody></table></div><div class="note-box-amber"><div class="sec-ribbon ribbon-amber" style="margin-bottom:6px;">Note (3rd Floor): 2nd Trimming Production (Lines 01–16)</div><div class="note-line-chips" id="secondTrimming3NoteChips"></div></div></div>
           <div class="floor-divider-banner floor-divider-2nd">Trimming 2nd Floor Summary (Lines 17 – 33)</div>
-          <div class="kpi-5-strip">
-            <div class="glossy-kpi gk-emerald"><div class="gk-lbl">2nd Floor Trimming Prod</div><div class="gk-val" id="trim2TotalProd">0</div><div class="gk-sub">Lines 17–33</div></div>
-            <div class="glossy-kpi gk-yellow"><div class="gk-lbl">2nd Floor Manpower</div><div class="gk-val" id="trim2TotalMP">0</div><div class="gk-sub">Total MP</div></div>
-            <div class="glossy-kpi gk-turquoise"><div class="gk-lbl">2nd Floor Total SAH</div><div class="gk-val" id="trim2TotalSAH">0.00</div><div class="gk-sub">Trimming + 2nd Trimming</div></div>
-            <div class="glossy-kpi gk-teal"><div class="gk-lbl">2nd Floor Total W.H</div><div class="gk-val" id="trim2TotalWH">0.00</div><div class="gk-sub">Actual Total W.H</div></div>
-            <div class="glossy-kpi gk-amber"><div class="gk-lbl">2nd Floor Efficiency</div><div class="gk-val" id="trim2TotalEff">0.00%</div><div class="gk-sub">SAH ÷ W.H</div></div>
-          </div>
-          <div class="d03-card">
-            <div class="sec-head-flex"><span class="sec-ribbon ribbon-indigo">Trimming 2nd Floor (Lines 17–33)</span><button class="btn-excel" onclick="downloadExcel('trimming2PerfBody', 'JL_Trimming_2nd_Floor_17_33')">Export 2nd Floor .XLS</button></div>
-            <div class="table-scroll"><table><thead><tr><th>Line</th><th>Total Production</th><th>Manpower</th><th>Total SAH</th><th>Total W.H</th><th>Average W.H</th><th>Efficiency (%)</th><th>Action</th></tr></thead><tbody id="trimming2PerfBody"></tbody></table></div>
-            <div class="note-box-amber"><div class="sec-ribbon ribbon-amber" style="margin-bottom:6px;">Note (2nd Floor): 2nd Trimming Production (Lines 17–33)</div><div class="note-line-chips" id="secondTrimming2NoteChips"></div></div>
-          </div>
+          <div class="kpi-5-strip"><div class="glossy-kpi gk-emerald"><div class="gk-lbl">2nd Floor Trimming Prod</div><div class="gk-val" id="trim2TotalProd">0</div><div class="gk-sub">Lines 17–33</div></div><div class="glossy-kpi gk-yellow"><div class="gk-lbl">2nd Floor Manpower</div><div class="gk-val" id="trim2TotalMP">0</div><div class="gk-sub">Total MP</div></div><div class="glossy-kpi gk-turquoise"><div class="gk-lbl">2nd Floor Total SAH</div><div class="gk-val" id="trim2TotalSAH">0.00</div><div class="gk-sub">Trimming + 2nd Trimming</div></div><div class="glossy-kpi gk-teal"><div class="gk-lbl">2nd Floor Total W.H</div><div class="gk-val" id="trim2TotalWH">0.00</div><div class="gk-sub">Actual Total W.H</div></div><div class="glossy-kpi gk-amber"><div class="gk-lbl">2nd Floor Efficiency</div><div class="gk-val" id="trim2TotalEff">0.00%</div><div class="gk-sub">SAH ÷ W.H</div></div></div>
+          <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-indigo">Trimming 2nd Floor (Lines 17–33)</span><button class="btn-excel" onclick="downloadExcel('trimming2PerfBody', 'JL_Trimming_2nd_Floor_17_33')">Export 2nd Floor .XLS</button></div><div class="table-scroll"><table><thead><tr><th>Line</th><th>Total Production</th><th>Manpower</th><th>Total SAH</th><th>Total W.H</th><th>Average W.H</th><th>Efficiency (%)</th></tr></thead><tbody id="trimming2PerfBody"></tbody></table></div><div class="note-box-amber"><div class="sec-ribbon ribbon-amber" style="margin-bottom:6px;">Note (2nd Floor): 2nd Trimming Production (Lines 17–33)</div><div class="note-line-chips" id="secondTrimming2NoteChips"></div></div></div>
         </section>
 
         <!-- PAGE 6 -->
@@ -469,9 +438,9 @@
           <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-emerald">Style Wise Production Summary</span><button class="btn-excel" onclick="downloadExcel('styleSummaryAllBody', 'JL_Style_Wise_Summary')">Export .XLS</button></div><div class="style-cleanup-bar"><span style="font-size:12px;font-weight:800;color:#064e3b;">Completed Style:</span><select id="completedStyleSelect"><option value="">-- Select Completed Style --</option></select><button type="button" class="btn-remove-style" onclick="deleteSelectedCompletedStyle()">Delete Style</button><button type="button" class="btn-restore-style hidden" id="btnRestoreHiddenStyles" onclick="restoreHiddenStyles()">Restore Deleted</button></div><div class="table-scroll"><table><thead><tr><th>Buyer</th><th>Style</th><th>Color</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>WIP (Trimming - Linking)</th></tr></thead><tbody id="styleSummaryAllBody"></tbody></table></div></div>
         </section>
 
-        <!-- PAGE 7 -->
+        <!-- PAGE 7 (FAST <1s SAVE) -->
         <section id="tab-admin" class="tab-page hidden">
-          <div class="page-top"><div><h1 class="page-title">Admin SMV & Buyer Folders</h1><p class="page-sub">Add, Edit & Delete Style SMV + Add / Remove Style Colors</p></div><div class="chip-row" id="adminStatsChips"></div></div>
+          <div class="page-top"><div><h1 class="page-title">Admin SMV & Buyer Folders</h1><p class="page-sub">Add, Edit & Delete Style SMV + Add / Remove Style Colors (&lt;1s Save)</p></div><div class="chip-row" id="adminStatsChips"></div></div>
           <div class="split-grid">
             <div class="d03-card">
               <div class="sec-ribbon ribbon-emerald">Add / Edit Style SMV & Style Colors</div>
@@ -528,16 +497,7 @@
         <!-- PAGE 12 -->
         <section id="tab-chat" class="tab-page hidden">
           <div class="page-top"><div><h1 class="page-title">Instant Team Chat</h1><p class="page-sub">Real-time messages delivered instantly to online teammates</p></div><div class="chip-row"><span class="chip-cyan" id="chatOnlineBadge">Online Users: 1</span><span class="chip-mint" id="chatTargetBadge">Chatting with: Everyone (ALL)</span></div></div>
-          <div class="d03-card">
-            <div class="chat-layout">
-              <div class="chat-users-panel"><strong style="display:block;font-size:13px;color:#064e3b;margin-bottom:8px;">Users & Online Status</strong><div class="chat-user-item active" data-target="ALL" onclick="selectChatTarget('ALL')"><span>Everyone (Group)</span><span class="status-dot-on"></span></div><div id="chatUsersList"></div></div>
-              <div class="chat-box-panel">
-                <div class="quick-chips-bar"><button type="button" class="q-chip-btn" onclick="sendQuickChat('Entry Done!')">Entry Done!</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('Check Line WIP')">Check Line WIP</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('SMV Updated')">SMV Updated</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('Need MP Update')">Need MP Update</button></div>
-                <div class="chat-messages-area" id="chatMessagesArea"></div>
-                <div class="chat-send-row"><input type="text" id="chatMsgInput" placeholder="Type message & press Enter..." onkeydown="if(event.key==='Enter')sendChatMessage()" /><button class="btn-primary-grad" style="padding:10px 18px;" onclick="sendChatMessage()">Send Now</button></div>
-              </div>
-            </div>
-          </div>
+          <div class="d03-card"><div class="chat-layout"><div class="chat-users-panel"><strong style="display:block;font-size:13px;color:#064e3b;margin-bottom:8px;">Users & Online Status</strong><div class="chat-user-item active" data-target="ALL" onclick="selectChatTarget('ALL')"><span>Everyone (Group)</span><span class="status-dot-on"></span></div><div id="chatUsersList"></div></div><div class="chat-box-panel"><div class="quick-chips-bar"><button type="button" class="q-chip-btn" onclick="sendQuickChat('Entry Done!')">Entry Done!</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('Check Line WIP')">Check Line WIP</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('SMV Updated')">SMV Updated</button><button type="button" class="q-chip-btn" onclick="sendQuickChat('Need MP Update')">Need MP Update</button></div><div class="chat-messages-area" id="chatMessagesArea"></div><div class="chat-send-row"><input type="text" id="chatMsgInput" placeholder="Type message & press Enter..." onkeydown="if(event.key==='Enter')sendChatMessage()" /><button class="btn-primary-grad" style="padding:10px 18px;" onclick="sendChatMessage()">Send Now</button></div></div></div></div>
         </section>
       </main>
     </div>
@@ -551,22 +511,36 @@
     </nav>
   </div>
 
-  <!-- EDIT MODAL FOR LINKING & TRIMMING PERFORMANCE -->
-  <div class="modal-backdrop hidden" id="perfEditModal">
+  <!-- EDIT MODAL FOR DAILY RAW ENTRY LOG -->
+  <div class="modal-backdrop hidden" id="rawEditModal">
     <div class="modal-card">
-      <div class="modal-title" id="perfEditTitle">Edit Line Performance</div>
-      <div class="modal-sub" id="perfEditSub"></div>
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="input-box"><span class="pill-lbl lbl-emerald">Production (Pcs)</span><input type="number" step="1" id="editPerfProd" /></div>
-        <div class="input-box"><span class="pill-lbl lbl-cyan">Manpower (MP)</span><input type="number" step="1" id="editPerfMP" /></div>
+      <div class="modal-title">Edit Raw Entry</div>
+      <div class="modal-sub" id="rawEditSub"></div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="editRawDate" /></div>
+        <div class="input-box"><span class="pill-lbl lbl-cyan">Operation</span><select id="editRawOp"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div>
       </div>
-      <div class="grid-2" style="margin-bottom:14px;">
-        <div class="input-box"><span class="pill-lbl lbl-yellow">Total SAH</span><input type="number" step="0.01" id="editPerfSAH" /></div>
-        <div class="input-box"><span class="pill-lbl lbl-indigo">Total W.H</span><input type="number" step="0.01" id="editPerfWH" /></div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-indigo">Line</span><select id="editRawLine"></select></div>
+        <div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><input type="text" id="editRawBuyer" /></div>
+        <div class="input-box"><span class="pill-lbl lbl-rose">Style</span><input type="text" id="editRawStyle" /></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-teal">Color</span><input type="text" id="editRawColor" /></div>
+        <div class="input-box"><span class="pill-lbl lbl-emerald">SMV</span><input type="number" step="0.01" id="editRawSMV" /></div>
+      </div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-cyan">Production</span><input type="number" step="1" id="editRawProd" /></div>
+        <div class="input-box"><span class="pill-lbl lbl-yellow">Manpower</span><input type="number" step="1" id="editRawMP" /></div>
+        <div class="input-box"><span class="pill-lbl lbl-teal">W.H</span><input type="number" step="0.1" id="editRawWH" /></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="input-box"><span class="pill-lbl lbl-rose">Sub MP</span><input type="number" step="1" id="editRawSubMP" /></div>
+        <div class="input-box"><span class="pill-lbl lbl-indigo">Sub W.H</span><input type="number" step="0.1" id="editRawSubWH" /></div>
       </div>
       <div class="btn-row" style="margin-top:0;">
-        <button type="button" class="btn-mint-grad" onclick="savePerfEditModal()">Save Changes</button>
-        <button type="button" class="btn-ghost" onclick="closePerfEditModal()">Cancel</button>
+        <button type="button" class="btn-mint-grad" onclick="saveRawEditModal()">Save Changes</button>
+        <button type="button" class="btn-ghost" onclick="closeRawEditModal()">Cancel</button>
       </div>
     </div>
   </div>
@@ -581,7 +555,7 @@
     const REG_STORAGE_KEY = "jl_tracker_registered_profile_v2";
     const HIDDEN_STYLES_KEY = "jl_tracker_completed_styles_v1";
 
-    let accessLevel = null, currentUserName = "", chatTargetUser = "ALL", adminDraftColors = [], hiddenStyleKeys = [], editingPerfCtx = null;
+    let accessLevel = null, currentUserName = "", chatTargetUser = "ALL", adminDraftColors = [], hiddenStyleKeys = [], editingRawIndex = null;
     const LINES_01_TO_16 = Array.from({ length: 16 }, (_, i) => `Line-${String(i + 1).padStart(2, "0")}`);
     const LINES_17_TO_33 = Array.from({ length: 17 }, (_, i) => `Line-${String(i + 17).padStart(2, "0")}`);
 
@@ -607,21 +581,17 @@
     function getRegisteredProfile() { try { return JSON.parse(localStorage.getItem(REG_STORAGE_KEY) || "null"); } catch (e) { return null; } }
 
     function initAuthScreen() {
-      const reg = getRegisteredProfile();
-      const hasReg = !!(reg && reg.name && reg.ownPin);
+      const reg = getRegisteredProfile(), hasReg = !!(reg && reg.name && reg.ownPin);
       document.getElementById("signupStepBox").classList.toggle("hidden", hasReg);
       document.getElementById("directLoginBox").classList.toggle("hidden", !hasReg);
       document.getElementById("loginSubLabel").textContent = hasReg ? `${reg.name} • Enter your PIN to login` : "Register with Name, Web App PIN & Your Own PIN";
     }
 
     function enterWorkspaceWithUser(nameVal, isAdminRole) {
-      currentUserName = String(nameVal || "").trim() || "Floor User";
-      accessLevel = isAdminRole ? "admin" : "operator";
+      currentUserName = String(nameVal || "").trim() || "Floor User"; accessLevel = isAdminRole ? "admin" : "operator";
       document.getElementById("activeUserTag").textContent = `${currentUserName} • v4.0`;
-      document.getElementById("loginPage").classList.add("hidden");
-      document.getElementById("appShell").classList.remove("hidden");
-      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); pollChatInstant();
-      showToast(`Welcome ${currentUserName}`);
+      document.getElementById("loginPage").classList.add("hidden"); document.getElementById("appShell").classList.remove("hidden");
+      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); pollChatInstant(); showToast(`Welcome ${currentUserName}`);
     }
 
     function handleFirstTimeRegistration() {
@@ -695,6 +665,7 @@
     function initLineDropdowns() {
       const optHtml = `<optgroup label="3rd Floor (Lines 01–16)">` + LINES_01_TO_16.map(ln => `<option value="${ln}">${ln} (3rd Floor)</option>`).join("") + `</optgroup><optgroup label="2nd Floor (Lines 17–33)">` + LINES_17_TO_33.map(ln => `<option value="${ln}">${ln} (2nd Floor)</option>`).join("") + `</optgroup>`;
       document.getElementById("entryLine").innerHTML = optHtml;
+      document.getElementById("editRawLine").innerHTML = [...LINES_01_TO_16, ...LINES_17_TO_33].map(ln => `<option value="${ln}">${ln}</option>`).join("");
       const filterHtml = `<option value="ALL">All Lines (01–33)</option>` + optHtml;
       document.getElementById("rawLine").innerHTML = filterHtml; document.getElementById("linkDetailLine").innerHTML = filterHtml; document.getElementById("trimDetailLine").innerHTML = filterHtml;
     }
@@ -793,6 +764,41 @@
       callAppsScript({ action: "addProduction", date, operation, line, buyer, style, color, smv, totalProduction, ttlMP, wh, subMP, subWH }).then(res => { if (res && res.status === "success" && res.savedRow) { record.rowIndex = res.savedRow; saveCache(); document.getElementById("syncBadge").textContent = "Sheet1 Live"; } }).catch(() => { document.getElementById("syncBadge").textContent = "Queued Sync"; });
     }
 
+    // Edit & Delete for Daily Raw Entry Log
+    function openRawEditModal(idx) {
+      const r = state.entries[idx]; if (!r) return;
+      editingRawIndex = idx;
+      document.getElementById("rawEditSub").textContent = `Row #${idx + 1} • ${r.line || "-"}`;
+      document.getElementById("editRawDate").value = r.date || getTodayISO();
+      document.getElementById("editRawOp").value = r.operation || "Linking";
+      document.getElementById("editRawLine").value = r.line || "Line-01";
+      document.getElementById("editRawBuyer").value = r.buyer || "";
+      document.getElementById("editRawStyle").value = r.style || "";
+      document.getElementById("editRawColor").value = r.color || "";
+      document.getElementById("editRawSMV").value = r.smv || 0;
+      document.getElementById("editRawProd").value = r.totalProduction || 0;
+      document.getElementById("editRawMP").value = r.ttlMP || 0;
+      document.getElementById("editRawWH").value = r.wh || 0;
+      document.getElementById("editRawSubMP").value = r.subMP || 0;
+      document.getElementById("editRawSubWH").value = r.subWH || 0;
+      document.getElementById("rawEditModal").classList.remove("hidden");
+    }
+    function closeRawEditModal() { editingRawIndex = null; document.getElementById("rawEditModal").classList.add("hidden"); }
+
+    function saveRawEditModal() {
+      if (editingRawIndex === null || !state.entries[editingRawIndex]) return;
+      const prev = state.entries[editingRawIndex];
+      const date = document.getElementById("editRawDate").value, operation = document.getElementById("editRawOp").value, line = document.getElementById("editRawLine").value, buyer = document.getElementById("editRawBuyer").value.trim(), style = document.getElementById("editRawStyle").value.trim(), color = document.getElementById("editRawColor").value.trim();
+      const smv = parseFloat(document.getElementById("editRawSMV").value) || 0, totalProduction = parseFloat(document.getElementById("editRawProd").value) || 0, ttlMP = parseFloat(document.getElementById("editRawMP").value) || 0, wh = parseFloat(document.getElementById("editRawWH").value) || 0, subMP = parseFloat(document.getElementById("editRawSubMP").value) || 0, subWH = parseFloat(document.getElementById("editRawSubWH").value) || 0;
+      const totalSAH = Number(((totalProduction * smv) / 60).toFixed(2)), totalWH = Number(((ttlMP * wh) + (subMP * subWH)).toFixed(2)), efficiency = totalWH > 0 ? Number(((totalSAH / totalWH) * 100).toFixed(2)) : 0;
+
+      const updated = { ...prev, date, operation, line, buyer, style, color, smv, totalProduction, totalSAH, totalWH, ttlMP, wh, efficiency, subMP, subWH };
+      state.entries[editingRawIndex] = updated;
+      saveCache(); renderAllReports(); closeRawEditModal(); showToast("Entry updated!");
+
+      callAppsScript({ action: "updateRawEntry", rowIndex: prev.rowIndex || "", date, operation, line, buyer, style, color, smv, totalProduction, totalSAH, totalWH, ttlMP, wh, efficiency, subMP, subWH }).catch(() => {});
+    }
+
     async function deleteRawRow(idx) {
       const target = state.entries[idx]; if (!target) return;
       if (!confirm(`Delete this entry from App & Google Sheet?\n${target.date || "-"} | ${target.line} | ${target.operation} | ${target.style} (${target.totalProduction} Pcs)`)) return;
@@ -812,7 +818,7 @@
         totProd += prod; totSAH += sah; totWH += twh; totMP += mp; totSubMP += smp;
         const badgeCls = String(r.operation || "").toLowerCase() === "linking" ? "op-link" : (String(r.operation || "").toLowerCase() === "trimming" ? "op-trim" : "op-2nd");
         const floorBadge = getFloorByLine(r.line) === "2ND" ? `<span class="floor-badge-2">2nd Floor</span>` : `<span class="floor-badge-3">3rd Floor</span>`;
-        return `<tr><td>${i + 1}</td><td>${escHtml(r.date || "-")}</td><td>${floorBadge}</td><td><span class="op-badge ${badgeCls}">${escHtml(r.operation || "-")}</span></td><td><strong>${escHtml(r.line)}</strong></td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td><strong>${escHtml(r.color || "-")}</strong></td><td>${(Number(r.smv) || 0).toFixed(2)}</td><td><strong>${prod.toLocaleString()}</strong></td><td>${sah.toFixed(2)}</td><td>${twh.toFixed(2)}</td><td><strong>${mp}</strong></td><td>${wh.toFixed(1)}</td><td><strong>${eff.toFixed(2)}%</strong></td><td>${smp}</td><td>${swh.toFixed(1)}</td><td><button class="btn-del" onclick="deleteRawRow(${idx})">Delete</button></td></tr>`;
+        return `<tr><td>${i + 1}</td><td>${escHtml(r.date || "-")}</td><td>${floorBadge}</td><td><span class="op-badge ${badgeCls}">${escHtml(r.operation || "-")}</span></td><td><strong>${escHtml(r.line)}</strong></td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td><strong>${escHtml(r.color || "-")}</strong></td><td>${(Number(r.smv) || 0).toFixed(2)}</td><td><strong>${prod.toLocaleString()}</strong></td><td>${sah.toFixed(2)}</td><td>${twh.toFixed(2)}</td><td><strong>${mp}</strong></td><td>${wh.toFixed(1)}</td><td><strong>${eff.toFixed(2)}%</strong></td><td>${smp}</td><td>${swh.toFixed(1)}</td><td><button class="btn-edit" onclick="openRawEditModal(${idx})">Edit</button><button class="btn-del" onclick="deleteRawRow(${idx})">Delete</button></td></tr>`;
       }).join("");
       tbody.innerHTML = html + `<tr class="total-row"><td>Total</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>${totProd.toLocaleString()}</td><td>${totSAH.toFixed(2)}</td><td>${totWH.toFixed(2)}</td><td>${totMP}</td><td>-</td><td>${(totWH > 0 ? (totSAH / totWH) * 100 : 0).toFixed(2)}%</td><td>${totSubMP}</td><td>-</td><td>-</td></tr>`;
     }
@@ -829,17 +835,21 @@
     function addAdminColorTag() { const inp = document.getElementById("adminNewColorInput"), raw = inp.value.trim(); if (!raw) return; raw.split(",").map(x => x.trim()).filter(Boolean).forEach(col => { if (!adminDraftColors.some(e => e.toLowerCase() === col.toLowerCase())) adminDraftColors.push(col); }); inp.value = ""; renderAdminColorChips(); }
     function removeAdminColorTag(idx) { adminDraftColors.splice(idx, 1); renderAdminColorChips(); }
 
-    async function saveAdminSMV() {
+    // Fast (<1s) Optimistic Admin SMV Save
+    function saveAdminSMV() {
       if (document.getElementById("adminNewColorInput").value.trim()) addAdminColorTag();
       const buyer = document.getElementById("adminBuyer").value.trim(), style = document.getElementById("adminStyle").value.trim(), linkingSmv = parseFloat(document.getElementById("adminLinkingSMV").value) || 0, trimmingSmv = parseFloat(document.getElementById("adminTrimmingSMV").value) || 0, secondLinkingSmv = parseFloat(document.getElementById("admin2ndLinkingSMV").value) || 0, secondTrimmingSmv = parseFloat(document.getElementById("admin2ndTrimmingSMV").value) || 0, colorsCopy = [...adminDraftColors];
       if (!buyer || !style || (linkingSmv <= 0 && trimmingSmv <= 0 && secondLinkingSmv <= 0 && secondTrimmingSmv <= 0)) return showToast("Enter Buyer, Style and SMV");
-      const btn = document.getElementById("btnSaveSMV"); btn.disabled = true; btn.textContent = "Syncing...";
       const updatedAt = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       const idx = state.styles.findIndex(s => s.buyer.toLowerCase() === buyer.toLowerCase() && s.style.toLowerCase() === style.toLowerCase());
       const item = { buyer, style, linkingSmv, trimmingSmv, secondLinkingSmv, secondTrimmingSmv, colors: colorsCopy, updatedAt };
       if (idx >= 0) state.styles[idx] = item; else state.styles.push(item);
       state.selectedFolder = buyer; saveCache(); syncDropdowns(); onStyleChange(); renderAdminView(); renderSmvViewOnly();
-      try { const res = await callAppsScript({ action: "saveSMV", buyer, style, linkingSmv, trimmingSmv, secondLinkingSmv, secondTrimmingSmv, colors: colorsCopy.join(", ") }); if (res && res.status === "success") { state.styles = res.styles || state.styles; saveCache(); syncDropdowns(); onStyleChange(); renderAdminView(); renderSmvViewOnly(); showToast(`Synced ${style} & Colors!`); } } catch (e) { showToast("Error syncing"); } finally { btn.disabled = false; btn.textContent = "Save Style, Colors & SMV"; }
+      showToast(`Saved ${style}!`);
+
+      callAppsScript({ action: "saveSMV", buyer, style, linkingSmv, trimmingSmv, secondLinkingSmv, secondTrimmingSmv, colors: colorsCopy.join(", ") })
+        .then(res => { if (res && res.status === "success" && Array.isArray(res.styles)) { state.styles = res.styles; saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); } })
+        .catch(() => { document.getElementById("syncBadge").textContent = "Queued Sync"; });
     }
 
     function editStyle(buyer, style) { const found = state.styles.find(s => s.buyer === buyer && s.style === style); if (!found) return; document.getElementById("adminBuyer").value = found.buyer; document.getElementById("adminStyle").value = found.style; document.getElementById("adminLinkingSMV").value = found.linkingSmv || ""; document.getElementById("adminTrimmingSMV").value = found.trimmingSmv || ""; document.getElementById("admin2ndLinkingSMV").value = found.secondLinkingSmv || ""; document.getElementById("admin2ndTrimmingSMV").value = found.secondTrimmingSmv || ""; adminDraftColors = Array.isArray(found.colors) ? [...found.colors] : []; renderAdminColorChips(); }
@@ -858,60 +868,17 @@
       document.getElementById("adminStyleBody").innerHTML = rows.length ? rows.map(s => `<tr><td><strong>${escHtml(s.buyer)}</strong></td><td>${escHtml(s.style)}</td><td>${(s.colors && s.colors.length) ? escHtml(s.colors.join(", ")) : "-"}</td><td><strong>${Number(s.linkingSmv || 0).toFixed(2)}</strong></td><td><strong>${Number(s.trimmingSmv || 0).toFixed(2)}</strong></td><td>${Number(s.secondLinkingSmv || 0) > 0 ? Number(s.secondLinkingSmv).toFixed(2) : "-"}</td><td>${Number(s.secondTrimmingSmv || 0) > 0 ? Number(s.secondTrimmingSmv).toFixed(2) : "-"}</td><td>${escHtml(s.updatedAt || "-")}</td><td><button class="btn-edit" onclick="editStyle('${escJs(s.buyer)}', '${escJs(s.style)}')">Edit</button><button class="btn-del" onclick="deleteStyle('${escJs(s.buyer)}', '${escJs(s.style)}')">Delete</button></td></tr>`).join("") : `<tr><td colspan="9" style="text-align:center;color:#64748b;">No styles found</td></tr>`;
     }
 
-    function openPerfEditModal(targetOp, floorCode, lineName, prod, mp, sah, wh) {
-      editingPerfCtx = { targetOp, floorCode, lineName };
-      document.getElementById("perfEditTitle").textContent = `Edit ${targetOp} Performance`;
-      document.getElementById("perfEditSub").textContent = `${lineName} • ${floorCode === "2ND" ? "2nd Floor" : "3rd Floor"}`;
-      document.getElementById("editPerfProd").value = prod; document.getElementById("editPerfMP").value = mp;
-      document.getElementById("editPerfSAH").value = Number(sah).toFixed(2); document.getElementById("editPerfWH").value = Number(wh).toFixed(2);
-      document.getElementById("perfEditModal").classList.remove("hidden");
-    }
-    function closePerfEditModal() { editingPerfCtx = null; document.getElementById("perfEditModal").classList.add("hidden"); }
-
-    function savePerfEditModal() {
-      if (!editingPerfCtx) return;
-      const { targetOp, floorCode, lineName } = editingPerfCtx;
-      const newProd = parseFloat(document.getElementById("editPerfProd").value) || 0, newMP = parseFloat(document.getElementById("editPerfMP").value) || 0, newSAH = parseFloat(document.getElementById("editPerfSAH").value) || 0, newWH = parseFloat(document.getElementById("editPerfWH").value) || 0;
-      const primaryOp = targetOp === "Linking" ? "linking" : "trimming", secondOp = targetOp === "Linking" ? "2nd linking" : "2nd trimming";
-      const matching = state.entries.map((e, i) => ((e.line || "").trim() === lineName && getFloorByLine(e.line) === floorCode && [primaryOp, secondOp].includes(String(e.operation || "").trim().toLowerCase())) ? i : -1).filter(i => i >= 0);
-      if (matching.length) {
-        const eff = newWH > 0 ? Number(((newSAH / newWH) * 100).toFixed(2)) : 0;
-        Object.assign(state.entries[matching[0]], { totalProduction: newProd, ttlMP: newMP, totalSAH: newSAH, totalWH: newWH, efficiency: eff });
-        matching.slice(1).forEach(i => Object.assign(state.entries[i], { totalProduction: 0, ttlMP: 0, totalSAH: 0, totalWH: 0, efficiency: 0 }));
-      } else {
-        state.entries.push({ date: getTodayISO(), operation: targetOp, line: lineName, buyer: "Adjusted", style: "Manual Edit", color: "-", smv: 0, totalProduction: newProd, totalSAH: newSAH, totalWH: newWH, ttlMP: newMP, wh: 0, efficiency: newWH > 0 ? Number(((newSAH / newWH) * 100).toFixed(2)) : 0, subMP: 0, subWH: 0 });
-      }
-      saveCache(); renderAllReports(); closePerfEditModal(); showToast(`Updated ${lineName} (${targetOp})`);
-      callAppsScript({ action: "updatePerformance", operation: targetOp, floor: floorCode, line: lineName, totalProduction: newProd, ttlMP: newMP, totalSAH: newSAH, totalWH: newWH }).catch(() => {});
-    }
-
-    function deletePerfLineRow(targetOp, floorCode, lineName) {
-      if (!confirm(`Delete ${targetOp} performance data for ${lineName} (${floorCode === "2ND" ? "2nd Floor" : "3rd Floor"})?`)) return;
-      const primaryOp = targetOp === "Linking" ? "linking" : "trimming", secondOp = targetOp === "Linking" ? "2nd linking" : "2nd trimming";
-      state.entries = state.entries.filter(e => !((e.line || "").trim() === lineName && getFloorByLine(e.line) === floorCode && [primaryOp, secondOp].includes(String(e.operation || "").trim().toLowerCase())));
-      saveCache(); renderAllReports(); showToast(`Deleted ${lineName} (${targetOp})`);
-      callAppsScript({ action: "deletePerformanceLine", operation: targetOp, floor: floorCode, line: lineName }).catch(() => {});
-    }
-
     function buildFloorPerfBlock(targetOp, floorCode, fromD, toD, ids) {
       const isLink = targetOp === "Linking", primaryOpName = isLink ? "linking" : "trimming", secondOpName = isLink ? "2nd linking" : "2nd trimming";
       const tbody = document.getElementById(ids.tbodyId), noteChipsEl = document.getElementById(ids.noteId), map = {}, secondLinePcsMap = {};
-      state.entries.forEach(e => {
-        const op = String(e.operation || "").trim().toLowerCase(), ln = (e.line || "").trim();
-        if (!ln || getFloorByLine(ln) !== floorCode) return; if (fromD && e.date && e.date < fromD) return; if (toD && e.date && e.date > toD) return;
-        const pcs = Number(e.totalProduction) || 0, sah = Number(e.totalSAH) || 0, wh = Number(e.totalWH) || 0, mp = Number(e.ttlMP) || 0;
-        if (op === primaryOpName) { if (!map[ln]) map[ln] = { prod: 0, mp: 0, sah: 0, wh: 0 }; map[ln].prod += pcs; map[ln].mp += mp; map[ln].sah += sah; map[ln].wh += wh; }
-        else if (op === secondOpName) { if (!map[ln]) map[ln] = { prod: 0, mp: 0, sah: 0, wh: 0 }; map[ln].mp += mp; map[ln].sah += sah; map[ln].wh += wh; secondLinePcsMap[ln] = (secondLinePcsMap[ln] || 0) + pcs; }
-      });
+      state.entries.forEach(e => { const op = String(e.operation || "").trim().toLowerCase(), ln = (e.line || "").trim(); if (!ln || getFloorByLine(ln) !== floorCode) return; if (fromD && e.date && e.date < fromD) return; if (toD && e.date && e.date > toD) return; const pcs = Number(e.totalProduction) || 0, sah = Number(e.totalSAH) || 0, wh = Number(e.totalWH) || 0, mp = Number(e.ttlMP) || 0; if (op === primaryOpName) { if (!map[ln]) map[ln] = { prod: 0, mp: 0, sah: 0, wh: 0 }; map[ln].prod += pcs; map[ln].mp += mp; map[ln].sah += sah; map[ln].wh += wh; } else if (op === secondOpName) { if (!map[ln]) map[ln] = { prod: 0, mp: 0, sah: 0, wh: 0 }; map[ln].mp += mp; map[ln].sah += sah; map[ln].wh += wh; secondLinePcsMap[ln] = (secondLinePcsMap[ln] || 0) + pcs; } });
       const keys = Object.keys(map).sort((a, b) => getLineNumber(a) - getLineNumber(b)), floorTitle = floorCode === "2ND" ? `${targetOp} 2nd Floor` : `${targetOp} 3rd Floor`;
-      if (!keys.length) {
-        document.getElementById(ids.prodId).textContent = "0"; document.getElementById(ids.mpId).textContent = "0"; document.getElementById(ids.sahId).textContent = "0.00"; document.getElementById(ids.whId).textContent = "0.00"; document.getElementById(ids.effId).textContent = "0.00%";
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;">No ${floorTitle} performance data</td></tr>`;
-      } else {
+      if (!keys.length) { document.getElementById(ids.prodId).textContent = "0"; document.getElementById(ids.mpId).textContent = "0"; document.getElementById(ids.sahId).textContent = "0.00"; document.getElementById(ids.whId).textContent = "0.00"; document.getElementById(ids.effId).textContent = "0.00%"; tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No ${floorTitle} performance data</td></tr>`; }
+      else {
         let sumProd = 0, sumMP = 0, sumSAH = 0, sumWH = 0;
-        const html = keys.map(ln => { const d = map[ln], avgWH = d.mp > 0 ? d.wh / d.mp : 0, eff = d.wh > 0 ? (d.sah / d.wh) * 100 : 0; sumProd += d.prod; sumMP += d.mp; sumSAH += d.sah; sumWH += d.wh; return `<tr><td><strong>${escHtml(ln)}</strong></td><td>${d.prod.toLocaleString()}</td><td><strong>${d.mp.toLocaleString()}</strong></td><td>${d.sah.toFixed(2)}</td><td>${d.wh.toFixed(2)}</td><td>${avgWH.toFixed(2)}</td><td><strong>${eff.toFixed(2)}%</strong></td><td><button class="btn-edit" onclick="openPerfEditModal('${targetOp}','${floorCode}','${escJs(ln)}',${d.prod},${d.mp},${d.sah},${d.wh})">Edit</button><button class="btn-del" onclick="deletePerfLineRow('${targetOp}','${floorCode}','${escJs(ln)}')">Delete</button></td></tr>`; }).join("");
+        const html = keys.map(ln => { const d = map[ln], avgWH = d.mp > 0 ? d.wh / d.mp : 0, eff = d.wh > 0 ? (d.sah / d.wh) * 100 : 0; sumProd += d.prod; sumMP += d.mp; sumSAH += d.sah; sumWH += d.wh; return `<tr><td><strong>${escHtml(ln)}</strong></td><td>${d.prod.toLocaleString()}</td><td><strong>${d.mp.toLocaleString()}</strong></td><td>${d.sah.toFixed(2)}</td><td>${d.wh.toFixed(2)}</td><td>${avgWH.toFixed(2)}</td><td><strong>${eff.toFixed(2)}%</strong></td></tr>`; }).join("");
         document.getElementById(ids.prodId).textContent = sumProd.toLocaleString(); document.getElementById(ids.mpId).textContent = sumMP.toLocaleString(); document.getElementById(ids.sahId).textContent = sumSAH.toFixed(2); document.getElementById(ids.whId).textContent = sumWH.toFixed(2); document.getElementById(ids.effId).textContent = (sumWH > 0 ? (sumSAH / sumWH) * 100 : 0).toFixed(2) + "%";
-        tbody.innerHTML = html + `<tr class="total-row"><td>${floorTitle} Total</td><td>${sumProd.toLocaleString()}</td><td>${sumMP.toLocaleString()}</td><td>${sumSAH.toFixed(2)}</td><td>${sumWH.toFixed(2)}</td><td>${(sumMP > 0 ? sumWH / sumMP : 0).toFixed(2)}</td><td>${(sumWH > 0 ? (sumSAH / sumWH) * 100 : 0).toFixed(2)}%</td><td>-</td></tr>`;
+        tbody.innerHTML = html + `<tr class="total-row"><td>${floorTitle} Total</td><td>${sumProd.toLocaleString()}</td><td>${sumMP.toLocaleString()}</td><td>${sumSAH.toFixed(2)}</td><td>${sumWH.toFixed(2)}</td><td>${(sumMP > 0 ? sumWH / sumMP : 0).toFixed(2)}</td><td>${(sumWH > 0 ? (sumSAH / sumWH) * 100 : 0).toFixed(2)}%</td></tr>`;
       }
       const secondLines = Object.keys(secondLinePcsMap).sort((a, b) => getLineNumber(a) - getLineNumber(b)), opTitle = isLink ? "2nd Linking" : "2nd Trimming";
       noteChipsEl.innerHTML = secondLines.length ? secondLines.map(ln => `<span class="note-line-chip">${escHtml(ln)}: <strong>${secondLinePcsMap[ln].toLocaleString()} Pcs</strong> (${opTitle})</span>`).join("") : `<span class="note-line-chip">No ${opTitle} production recorded on this floor</span>`;
