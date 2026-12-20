@@ -115,6 +115,8 @@
     .btn-primary-grad { background: linear-gradient(135deg, #0d9488, #10b981); color: #fff; border: none; padding: 12px 22px; border-radius: 13px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
     .btn-mint-grad { background: var(--grad-emerald); color: #fff; border: none; padding: 11px 20px; border-radius: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
     .btn-excel { background: var(--grad-emerald); color: #fff; border: none; padding: 8px 14px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-print { background: var(--grad-indigo); color: #fff; border: none; padding: 8px 14px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-undo { background: linear-gradient(135deg, #f59e0b 0%, #eab308 100%); color: #1e293b; border: 1.5px solid #d97706; padding: 8px 14px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .btn-ghost { background: #f0fdfa; color: #0f766e; border: 1.5px solid #99f6e4; padding: 10px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-edit { background: var(--grad-turquoise); color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; margin-right: 4px; }
     .btn-del { background: linear-gradient(135deg, #ef4444, #f59e0b); color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
@@ -166,12 +168,56 @@
     .chat-bubble.other { align-self: flex-start; background: #fff; border: 1.5px solid #67e8f9; }
     .chat-meta { font-size: 10px; opacity: 0.85; margin-bottom: 2px; font-weight: 700; }
     .chat-send-row { display: flex; gap: 8px; } .chat-send-row input { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; outline: none; }
+
+    /* Admin SMV Table: Full Width + Colors Wrap + Sticky Action (Edit/Del) */
+    #tab-admin .split-grid { grid-template-columns: 1fr; }
+    #adminStyleBody td, #smvViewBody td {
+      white-space: normal !important;
+      word-break: break-word;
+      vertical-align: middle;
+    }
+    #adminStyleBody td:nth-child(3), #smvViewBody td:nth-child(4) {
+      max-width: 240px;
+      min-width: 120px;
+      line-height: 1.35;
+    }
+    #tab-admin table th:last-child,
+    #tab-admin table td:last-child {
+      position: sticky;
+      right: 0;
+      z-index: 3;
+      background: #f0fdf4 !important;
+      border-left: 2px solid #6ee7b7;
+      box-shadow: -4px 0 8px rgba(15, 23, 42, 0.08);
+      white-space: nowrap !important;
+    }
+    #tab-admin table th:last-child {
+      background: linear-gradient(90deg, #0d9488, #06b6d4) !important;
+      color: #ffffff !important;
+      z-index: 4;
+    }
+
+    /* JL Fashion's Limited Daily Production Report Format (Pages 13 & 14) */
+    .jl-report-sheet { background: #fff; padding: 14px; border-radius: 14px; border: 1px solid #93c5fd; text-align: center; }
+    .jl-report-title { font-size: 19px; font-weight: 900; color: #1e3a8a; }
+    .jl-report-addr { font-size: 11.5px; font-weight: 700; color: #1e40af; margin: 2px 0; }
+    .jl-report-sub { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+    .jl-report-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #1e3a8a; padding: 0 4px 6px; }
+    .jl-fmt-table { width: 100%; border-collapse: collapse; min-width: 720px; border: 2px solid #1e3a8a; font-size: 11.5px; }
+    .jl-fmt-table th { background: #dbeafe !important; color: #1e3a8a !important; border: 1px solid #1e3a8a; padding: 6px 5px; font-weight: 800; }
+    .jl-fmt-table td { border-left: 1px solid #1e3a8a; border-right: 1px solid #1e3a8a; padding: 3px 5px; background: #ffffff !important; color: #0f172a; }
+    .jl-fmt-table tr.jl-sub-row td { border-bottom: 1px dotted #3b82f6; }
+    .jl-fmt-table tr.jl-block-end td { border-bottom: 1.5px solid #1e3a8a !important; }
+    .jl-fmt-table td.jl-merged { border-bottom: 1.5px solid #1e3a8a !important; font-weight: 800; vertical-align: middle; }
+    .jl-fmt-table tr.jl-grand-row td { background: #dbeafe !important; color: #1e3a8a !important; font-weight: 900; border: 1.5px solid #1e3a8a !important; padding: 6px 5px; }
+
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 950; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { width: 100%; max-width: 460px; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid #10b981; text-align: center; }
     .modal-title { font-size: 16px; font-weight: 900; color: #064e3b; } .modal-sub { font-size: 12px; color: #475569; margin: 4px 0 14px; }
     .hidden { display: none !important; }
     .toast { position: fixed; bottom: 72px; right: 16px; left: 16px; max-width: 380px; margin-left: auto; background: var(--grad-emerald); color: #fff; padding: 12px 16px; border-radius: 13px; font-size: 13px; font-weight: 700; text-align: center; z-index: 999; opacity: 0; transform: translateY(10px); transition: all 0.22s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
+
     @media (max-width: 1200px) { .split-grid, .chat-layout { grid-template-columns: 1fr; } .grid-6, .grid-5, .kpi-5-strip { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 820px) {
       .workspace-layout { flex-direction: column; } .mobile-bar { display: flex; } .mobile-bottom-nav { display: grid; }
@@ -180,6 +226,25 @@
       .main-area { padding: 44px 10px 84px; } .kpi-3-strip { grid-template-columns: repeat(3, 1fr); gap: 7px; }
       .grid-6, .grid-5, .grid-4, .grid-3, .kpi-5-strip, .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .eff-bar-item { grid-template-columns: 82px 1fr 62px; gap: 6px; }
+    }
+
+    /* Full-Page Print Optimization - Nothing gets cut off */
+    @page { size: A4 portrait; margin: 6mm; }
+    @media print {
+      html, body { background: #ffffff !important; width: 100% !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .sidebar, .mobile-bar, .mobile-bottom-nav, .corner-clock, .birds-sky, .no-print, .print-hidden { display: none !important; }
+      .workspace-layout, .main-area { display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .d03-card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      .jl-report-sheet { border: none !important; padding: 0 !important; width: 100% !important; page-break-after: always; }
+      .jl-report-sheet:last-of-type { page-break-after: auto; }
+      .table-scroll { overflow: visible !important; border: none !important; }
+      .jl-fmt-table { min-width: 100% !important; width: 100% !important; font-size: 8.5px !important; table-layout: fixed; }
+      .jl-fmt-table th { padding: 3px 2px !important; font-size: 8.5px !important; }
+      .jl-fmt-table td { padding: 2px 2px !important; font-size: 8px !important; word-wrap: break-word; line-height: 1.15; }
+      .jl-report-title { font-size: 14px !important; }
+      .jl-report-addr { font-size: 9px !important; }
+      .jl-report-sub { font-size: 10px !important; margin-bottom: 3px !important; }
+      .jl-report-meta { font-size: 9.5px !important; padding-bottom: 3px !important; }
     }
   </style>
 </head>
@@ -243,6 +308,8 @@
             <button class="nav-btn" data-tab="trimmingDetails" onclick="switchTab('trimmingDetails')">10. Trimming Production Details</button>
             <button class="nav-btn" data-tab="effGraph" onclick="switchTab('effGraph')">11. Efficiency Graph</button>
             <button class="nav-btn" data-tab="chat" id="navChatBtn" onclick="switchTab('chat')">12. Private Chat (<span id="menuOnlineNum">1</span> Online)</button>
+            <button class="nav-btn" data-tab="report3rd" onclick="switchTab('report3rd')">13. 3rd Floor Report (01–16)</button>
+            <button class="nav-btn" data-tab="report2nd" onclick="switchTab('report2nd')">14. 2nd Floor Report (17–33)</button>
           </nav>
         </div>
         <div class="sidebar-footer">
@@ -329,7 +396,7 @@
           <div class="d03-card"><div class="style-cleanup-bar"><select id="completedStyleSelect"><option value="">-- Completed Style --</option></select><button class="btn-remove-style" onclick="deleteSelectedCompletedStyle()">Delete Style</button><button class="btn-restore-style hidden" id="btnRestoreHiddenStyles" onclick="restoreHiddenStyles()">Restore</button></div><div class="table-scroll"><table><thead><tr><th>Buyer</th><th>Style</th><th>Color</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>WIP</th></tr></thead><tbody id="styleSummaryAllBody"></tbody></table></div></div>
         </section>
 
-        <!-- PAGE 7 -->
+        <!-- PAGE 7: ADMIN SMV WITH UNDO DELETE & STICKY ACTION -->
         <section id="tab-admin" class="tab-page hidden">
           <div class="page-top"><div><h1 class="page-title">Admin SMV & Folders</h1></div><div class="chip-row" id="adminStatsChips"></div></div>
           <div class="split-grid">
@@ -342,7 +409,18 @@
               <div class="smv-color-box"><span class="pill-lbl lbl-teal">Colors</span><div class="color-add-row"><input type="text" id="adminNewColorInput" placeholder="Black, Navy" onkeydown="if(event.key==='Enter'){event.preventDefault();addAdminColorTag();}" /><button class="btn-add-color" onclick="addAdminColorTag()">+ Add</button></div><div class="color-chip-wrap" id="adminColorChipsWrap"></div></div>
               <div class="btn-row"><button class="btn-mint-grad" onclick="saveAdminSMV()">Save SMV</button><button class="btn-ghost" onclick="clearAdminForm()">Clear</button></div>
             </div>
-            <div class="d03-card"><div class="sec-head-flex"><input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search..." style="padding:8px;border-radius:10px;border:1.5px solid #cbd5e1;" /><button class="btn-excel" onclick="downloadExcel('adminStyleBody', 'JL_SMV_Database')">Excel</button></div><div class="folder-grid" id="adminFoldersGrid"></div><div id="adminFolderHeading" style="font-weight:800;margin-bottom:8px;">All Buyer Styles</div><div class="table-scroll"><table><thead><tr><th>Buyer</th><th>Style</th><th>Colors</th><th>Link</th><th>Trim</th><th>2nd L</th><th>2nd T</th><th>Updated</th><th>Action</th></tr></thead><tbody id="adminStyleBody"></tbody></table></div></div>
+            <div class="d03-card">
+              <div class="sec-head-flex">
+                <input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search..." style="padding:8px;border-radius:10px;border:1.5px solid #cbd5e1;" />
+                <div class="chip-row">
+                  <button type="button" class="btn-undo hidden" id="btnUndoDeletedSmv" onclick="undoDeleteStyle()">↩ Undo Delete</button>
+                  <button class="btn-excel" onclick="downloadExcel('adminStyleBody', 'JL_SMV_Database')">Excel</button>
+                </div>
+              </div>
+              <div class="folder-grid" id="adminFoldersGrid"></div>
+              <div id="adminFolderHeading" style="font-weight:800;margin-bottom:8px;">All Buyer Styles</div>
+              <div class="table-scroll"><table><thead><tr><th>Buyer</th><th>Style</th><th>Colors</th><th>Link</th><th>Trim</th><th>2nd L</th><th>2nd T</th><th>Updated</th><th>Action</th></tr></thead><tbody id="adminStyleBody"></tbody></table></div>
+            </div>
           </div>
         </section>
 
@@ -399,26 +477,142 @@
             </div>
           </div>
         </section>
+
+        <!-- PAGE 13: 3RD FLOOR DAILY REPORT (LINES 01–16) — LINKING & TRIMMING SEPARATE -->
+        <section id="tab-report3rd" class="tab-page hidden">
+          <div class="page-top no-print">
+            <div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Separate Linking & Trimming sheets with full-page print</p></div>
+            <div class="chip-row">
+              <input type="date" id="rep3Date" onchange="renderFloorDualReports('3RD')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" />
+              <button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking</button>
+              <button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming</button>
+              <button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button>
+            </div>
+          </div>
+
+          <div class="d03-card jl-report-sheet" id="sheet3Link">
+            <div class="sec-head-flex no-print">
+              <span class="sec-ribbon ribbon-emerald">3rd Floor — Linking</span>
+              <div class="chip-row">
+                <button class="btn-excel" onclick="downloadExcel('body3Link', 'JL_3rd_Floor_Linking')">Excel</button>
+                <button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking Only</button>
+              </div>
+            </div>
+            <div class="jl-report-title">JL Fashion's Limited</div>
+            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
+            <div class="jl-report-sub">Daily Production Report-Linking</div>
+            <div class="jl-report-meta"><span id="meta3LinkDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div>
+            <div class="table-scroll" style="border:none;">
+              <table class="jl-fmt-table">
+                <thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>SMV</th><th>Production</th><th>Total Production</th><th>SAH</th><th>Total SAH</th><th>MP</th><th>Total W.H</th><th>Efficiency</th></tr></thead>
+                <tbody id="body3Link"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="d03-card jl-report-sheet" id="sheet3Trim">
+            <div class="sec-head-flex no-print">
+              <span class="sec-ribbon ribbon-turquoise">3rd Floor — Trimming</span>
+              <div class="chip-row">
+                <button class="btn-excel" onclick="downloadExcel('body3Trim', 'JL_3rd_Floor_Trimming')">Excel</button>
+                <button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming Only</button>
+              </div>
+            </div>
+            <div class="jl-report-title">JL Fashion's Limited</div>
+            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
+            <div class="jl-report-sub">Daily Production Report-Trimming</div>
+            <div class="jl-report-meta"><span id="meta3TrimDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div>
+            <div class="table-scroll" style="border:none;">
+              <table class="jl-fmt-table">
+                <thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>SMV</th><th>Production</th><th>Total Production</th><th>SAH</th><th>Total SAH</th><th>MP</th><th>Total W.H</th><th>Efficiency</th></tr></thead>
+                <tbody id="body3Trim"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 14: 2ND FLOOR DAILY REPORT (LINES 17–33) — LINKING & TRIMMING SEPARATE -->
+        <section id="tab-report2nd" class="tab-page hidden">
+          <div class="page-top no-print">
+            <div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Separate Linking & Trimming sheets with full-page print</p></div>
+            <div class="chip-row">
+              <input type="date" id="rep2Date" onchange="renderFloorDualReports('2ND')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #4f46e5;font-weight:700;" />
+              <button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking</button>
+              <button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming</button>
+              <button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button>
+            </div>
+          </div>
+
+          <div class="d03-card jl-report-sheet" id="sheet2Link">
+            <div class="sec-head-flex no-print">
+              <span class="sec-ribbon ribbon-indigo">2nd Floor — Linking</span>
+              <div class="chip-row">
+                <button class="btn-excel" onclick="downloadExcel('body2Link', 'JL_2nd_Floor_Linking')">Excel</button>
+                <button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking Only</button>
+              </div>
+            </div>
+            <div class="jl-report-title">JL Fashion's Limited</div>
+            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
+            <div class="jl-report-sub">Daily Production Report-Linking</div>
+            <div class="jl-report-meta"><span id="meta2LinkDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div>
+            <div class="table-scroll" style="border:none;">
+              <table class="jl-fmt-table">
+                <thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>SMV</th><th>Production</th><th>Total Production</th><th>SAH</th><th>Total SAH</th><th>MP</th><th>Total W.H</th><th>Efficiency</th></tr></thead>
+                <tbody id="body2Link"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="d03-card jl-report-sheet" id="sheet2Trim">
+            <div class="sec-head-flex no-print">
+              <span class="sec-ribbon ribbon-amber">2nd Floor — Trimming</span>
+              <div class="chip-row">
+                <button class="btn-excel" onclick="downloadExcel('body2Trim', 'JL_2nd_Floor_Trimming')">Excel</button>
+                <button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming Only</button>
+              </div>
+            </div>
+            <div class="jl-report-title">JL Fashion's Limited</div>
+            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
+            <div class="jl-report-sub">Daily Production Report-Trimming</div>
+            <div class="jl-report-meta"><span id="meta2TrimDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div>
+            <div class="table-scroll" style="border:none;">
+              <table class="jl-fmt-table">
+                <thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>SMV</th><th>Production</th><th>Total Production</th><th>SAH</th><th>Total SAH</th><th>MP</th><th>Total W.H</th><th>Efficiency</th></tr></thead>
+                <tbody id="body2Trim"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
     <nav class="mobile-bottom-nav">
       <button class="m-nav-item active" data-mtab="entry" onclick="switchTab('entry')">Entry</button>
       <button class="m-nav-item" data-mtab="rawLog" onclick="switchTab('rawLog')">Raw Log</button>
-      <button class="m-nav-item" data-mtab="styleSummary" onclick="switchTab('styleSummary')">WIP</button>
-      <button class="m-nav-item" data-mtab="effGraph" onclick="switchTab('effGraph')">Graph</button>
+      <button class="m-nav-item" data-mtab="report3rd" onclick="switchTab('report3rd')">3rd Rep</button>
+      <button class="m-nav-item" data-mtab="report2nd" onclick="switchTab('report2nd')">2nd Rep</button>
       <button class="m-nav-item" data-mtab="chat" id="mNavChatBtn" onclick="switchTab('chat')">Chat (<span class="m-online-num">1</span>)</button>
     </nav>
   </div>
 
-  <!-- RAW EDIT MODAL -->
+  <!-- RAW EDIT MODAL (WITH CASCADING BUYER, STYLE & COLOR DROPDOWNS) -->
   <div class="modal-backdrop hidden" id="rawEditModal">
     <div class="modal-card">
       <div class="modal-title">Edit Raw Entry</div>
       <div class="modal-sub" id="rawEditSub"></div>
-      <div class="grid-2" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="editRawDate" /></div><div class="input-box"><span class="pill-lbl lbl-cyan">Op</span><select id="editRawOp"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div></div>
-      <div class="grid-3" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-indigo">Line</span><select id="editRawLine"></select></div><div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><input type="text" id="editRawBuyer" /></div><div class="input-box"><span class="pill-lbl lbl-rose">Style</span><input type="text" id="editRawStyle" /></div></div>
-      <div class="grid-2" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-teal">Color</span><input type="text" id="editRawColor" /></div><div class="input-box"><span class="pill-lbl lbl-emerald">SMV</span><input type="number" step="0.01" id="editRawSMV" /></div></div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="editRawDate" /></div>
+        <div class="input-box"><span class="pill-lbl lbl-cyan">Op</span><select id="editRawOp" onchange="onEditRawStyleChange()"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div>
+      </div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-indigo">Line</span><select id="editRawLine"></select></div>
+        <div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><select id="editRawBuyer" onchange="onEditRawBuyerChange()"></select></div>
+        <div class="input-box"><span class="pill-lbl lbl-rose">Style</span><select id="editRawStyle" onchange="onEditRawStyleChange()"></select></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-teal">Color</span><select id="editRawColor"></select></div>
+        <div class="input-box"><span class="pill-lbl lbl-emerald">SMV</span><input type="number" step="0.01" id="editRawSMV" /></div>
+      </div>
       <div class="grid-3" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-cyan">Prod</span><input type="number" id="editRawProd" /></div><div class="input-box"><span class="pill-lbl lbl-yellow">MP</span><input type="number" id="editRawMP" /></div><div class="input-box"><span class="pill-lbl lbl-teal">W.H</span><input type="number" step="0.1" id="editRawWH" /></div></div>
       <div class="grid-2" style="margin-bottom:12px;"><div class="input-box"><span class="pill-lbl lbl-rose">Sub MP</span><input type="number" id="editRawSubMP" /></div><div class="input-box"><span class="pill-lbl lbl-indigo">Sub W.H</span><input type="number" step="0.1" id="editRawSubWH" /></div></div>
       <div class="btn-row"><button class="btn-mint-grad" onclick="saveRawEditModal()">Save Changes</button><button class="btn-ghost" onclick="closeRawEditModal()">Cancel</button></div>
@@ -432,12 +626,12 @@
     const _operatorPin = ["1","2","3","4"].join("");
     const _adminPin = ["2","0","2","6"].join("");
     const _masterPin = ["9","9","9","9"].join("");
-    const OPERATOR_ALLOWED_TABS = ["entry","rawLog","smvView","linkingPerf","trimmingPerf","styleSummary","effGraph","chat"];
+    const OPERATOR_ALLOWED_TABS = ["entry","rawLog","smvView","linkingPerf","trimmingPerf","styleSummary","effGraph","chat","report3rd","report2nd"];
     const REG_STORAGE_KEY = "jl_tracker_registered_profile_v2";
     const HIDDEN_STYLES_KEY = "jl_tracker_completed_styles_v1";
 
     let accessLevel = null, isMasterMode = false, hideChatForSession = false;
-    let currentUserName = "", chatTargetUser = "", adminDraftColors = [], hiddenStyleKeys = [], editingRawIndex = null;
+    let currentUserName = "", chatTargetUser = "", adminDraftColors = [], hiddenStyleKeys = [], deletedSmvStack = [], editingRawIndex = null;
     let pendingRawEdits = {}, lastSeenDmCounts = {}, isSyncingSheet = false;
     const LINES_01_TO_16 = Array.from({ length: 16 }, (_, i) => `Line-${String(i + 1).padStart(2, "0")}`);
     const LINES_17_TO_33 = Array.from({ length: 17 }, (_, i) => `Line-${String(i + 17).padStart(2, "0")}`);
@@ -452,7 +646,7 @@
     const escAttr = v => String(v || "").replace(/"/g,"&quot;");
     const showToast = msg => { const el = document.getElementById("toastEl"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2000); };
 
-    // Digital Clock Updater
+    // Live Digital Clock
     function updateCornerClock() {
       const now = new Date();
       let h = now.getHours();
@@ -474,7 +668,6 @@
       document.getElementById("loginSubLabel").textContent = hasReg ? `${reg.name} • Enter PIN to login` : "Register with Name, Web App PIN & Your Own PIN";
     }
 
-    // Forgot PIN -> Open Registration Page to Set Up New PIN
     function openForgotPinReset() {
       const reg = getRegisteredProfile();
       document.getElementById("directLoginBox").classList.add("hidden");
@@ -619,9 +812,33 @@
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${prefix}_${getTodayISO()}.xls`; a.click(); showToast("Excel downloaded");
     }
 
+    function printSingleReport(sheetId) {
+      const allSheets = document.querySelectorAll(".jl-report-sheet");
+      if (sheetId === "ALL") {
+        allSheets.forEach(s => s.classList.remove("print-hidden"));
+      } else {
+        allSheets.forEach(s => {
+          if (s.id === sheetId) s.classList.remove("print-hidden");
+          else s.classList.add("print-hidden");
+        });
+      }
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { allSheets.forEach(s => s.classList.remove("print-hidden")); }, 300);
+      }, 60);
+    }
+
     function loadCache() { try { const p = JSON.parse(localStorage.getItem("jl_tracker_v10") || "null"); if (p) { state = { ...state, ...p }; syncDropdowns(); renderAllReports(); } } catch (e) {} }
     function saveCache() { try { localStorage.setItem("jl_tracker_v10", JSON.stringify(state)); } catch (e) {} }
-    function renderAllReports() { renderRawLog(); renderSmvViewOnly(); renderAdminView(); renderOperationPerf("Linking"); renderOperationPerf("Trimming"); renderStyleSummary(); renderOverallKpi(); renderOperationDetails("Linking"); renderOperationDetails("Trimming"); renderEfficiencyGraph(); if (!hideChatForSession) renderChatView(); }
+    function renderAllReports() {
+      renderRawLog(); renderSmvViewOnly(); renderAdminView();
+      renderOperationPerf("Linking"); renderOperationPerf("Trimming");
+      renderStyleSummary(); renderOverallKpi();
+      renderOperationDetails("Linking"); renderOperationDetails("Trimming");
+      renderEfficiencyGraph();
+      renderFloorDualReports("3RD"); renderFloorDualReports("2ND");
+      if (!hideChatForSession) renderChatView();
+    }
 
     async function fetchSheetData(notify = false) {
       if (isSyncingSheet || editingRawIndex !== null || Object.keys(pendingRawEdits).length > 0) return;
@@ -672,13 +889,69 @@
       callAppsScript({ action: "addProduction", ...rec }).then(r => { if (r && r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); } }).catch(() => {});
     }
 
+    // Edit Raw Entry Modal: Cascading Buyer -> Style -> Color Dropdowns + Auto SMV
+    function onEditRawBuyerChange(keepStyle, keepColor) {
+      const b = editRawBuyer.value.trim().toLowerCase();
+      const list = b ? state.styles.filter(s => String(s.buyer || "").trim().toLowerCase() === b) : state.styles;
+      const styles = [...new Set(list.map(s => String(s.style || "").trim()).filter(Boolean))].sort();
+      if (keepStyle && !styles.some(x => x.toLowerCase() === keepStyle.toLowerCase())) styles.unshift(keepStyle);
+
+      editRawStyle.innerHTML = `<option value="">-- Select Style --</option>` + styles.map(st => `<option value="${escAttr(st)}">${escHtml(st)}</option>`).join("");
+      if (keepStyle) {
+        const match = styles.find(x => x.toLowerCase() === keepStyle.toLowerCase());
+        editRawStyle.value = match || keepStyle;
+      }
+      onEditRawStyleChange(keepColor);
+    }
+
+    function onEditRawStyleChange(keepColor) {
+      const b = editRawBuyer.value.trim().toLowerCase();
+      const st = editRawStyle.value.trim().toLowerCase();
+      const op = editRawOp.value;
+      const f = st ? state.styles.find(s => String(s.style || "").trim().toLowerCase() === st && (!b || String(s.buyer || "").trim().toLowerCase() === b)) : null;
+
+      const colors = (f && Array.isArray(f.colors)) ? [...f.colors] : [];
+      if (keepColor && !colors.some(c => c.toLowerCase() === keepColor.toLowerCase())) colors.unshift(keepColor);
+
+      editRawColor.innerHTML = `<option value="">-- Select Color --</option>` + colors.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join("");
+      if (keepColor) {
+        const matchCol = colors.find(c => c.toLowerCase() === keepColor.toLowerCase());
+        editRawColor.value = matchCol || keepColor;
+      }
+
+      if (f) {
+        const autoSmv = op === "Trimming" ? f.trimmingSmv : op === "2nd Linking" ? f.secondLinkingSmv : op === "2nd Trimming" ? f.secondTrimmingSmv : f.linkingSmv;
+        if (+autoSmv > 0) editRawSMV.value = (+autoSmv).toFixed(2);
+      }
+    }
+
     function openRawEditModal(i) {
-      const r = state.entries[i]; if (!r) return; editingRawIndex = i;
-      rawEditSub.textContent = `Row #${i+1} • ${r.line}`; editRawDate.value = r.date; editRawOp.value = r.operation; editRawLine.value = r.line;
-      editRawBuyer.value = r.buyer; editRawStyle.value = r.style; editRawColor.value = r.color; editRawSMV.value = r.smv;
-      editRawProd.value = r.totalProduction; editRawMP.value = r.ttlMP; editRawWH.value = r.wh; editRawSubMP.value = r.subMP; editRawSubWH.value = r.subWH;
+      const r = state.entries[i]; if (!r) return;
+      editingRawIndex = i;
+      rawEditSub.textContent = `Row #${i+1} • ${r.line}`;
+      editRawDate.value = r.date;
+      editRawOp.value = r.operation;
+      editRawLine.value = r.line;
+
+      const buyers = [...new Set(state.styles.map(s => String(s.buyer || "").trim()).filter(Boolean))].sort();
+      if (r.buyer && !buyers.some(x => x.toLowerCase() === String(r.buyer).trim().toLowerCase())) {
+        buyers.unshift(String(r.buyer).trim());
+      }
+      editRawBuyer.innerHTML = `<option value="">-- Select Buyer --</option>` + buyers.map(b => `<option value="${escAttr(b)}">${escHtml(b)}</option>`).join("");
+      const matchBuyer = buyers.find(x => x.toLowerCase() === String(r.buyer || "").trim().toLowerCase());
+      editRawBuyer.value = matchBuyer || (r.buyer || "");
+
+      onEditRawBuyerChange(r.style || "", r.color || "");
+
+      editRawSMV.value = r.smv;
+      editRawProd.value = r.totalProduction;
+      editRawMP.value = r.ttlMP;
+      editRawWH.value = r.wh;
+      editRawSubMP.value = r.subMP;
+      editRawSubWH.value = r.subWH;
       rawEditModal.classList.remove("hidden");
     }
+
     function closeRawEditModal() { editingRawIndex = null; rawEditModal.classList.add("hidden"); }
     function saveRawEditModal() {
       if (editingRawIndex === null) return; const prev = state.entries[editingRawIndex];
@@ -696,7 +969,17 @@
     }
 
     function renderRawLog() {
-      const list = state.entries.map((r, idx) => ({ r, idx })).filter(({ r }) => (!rawDate.value || r.date === rawDate.value) && (rawFloor.value === "ALL" || getFloorByLine(r.line) === rawFloor.value) && (rawLine.value === "ALL" || r.line === rawLine.value) && (rawOp.value === "ALL" || r.operation === rawOp.value) && (!rawSearch.value || `${r.buyer} ${r.style} ${r.color}`.toLowerCase().includes(rawSearch.value.toLowerCase())));
+      const list = state.entries
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) =>
+          (!rawDate.value || r.date === rawDate.value) &&
+          (rawFloor.value === "ALL" || getFloorByLine(r.line) === rawFloor.value) &&
+          (rawLine.value === "ALL" || getLineNumber(r.line) === getLineNumber(rawLine.value)) &&
+          (rawOp.value === "ALL" || r.operation === rawOp.value) &&
+          (!rawSearch.value || `${r.buyer} ${r.style} ${r.color}`.toLowerCase().includes(rawSearch.value.toLowerCase()))
+        )
+        .sort((a, b) => getLineNumber(a.r.line) - getLineNumber(b.r.line));
+
       rawCountBadge.textContent = `${list.length} Rows`;
       rawLogBody.innerHTML = list.map(({ r, idx }, i) => `<tr><td>${i+1}</td><td>${escHtml(r.date)}</td><td><span class="${getFloorByLine(r.line)==="2ND"?"floor-badge-2":"floor-badge-3"}">${getFloorLabel(r.line)}</span></td><td>${escHtml(r.operation)}</td><td><strong>${escHtml(r.line)}</strong></td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td>${escHtml(r.color)}</td><td>${(+r.smv||0).toFixed(2)}</td><td><strong>${+r.totalProduction||0}</strong></td><td>${(+r.totalSAH||0).toFixed(2)}</td><td>${(+r.totalWH||0).toFixed(2)}</td><td>${+r.ttlMP||0}</td><td>${(+r.wh||0).toFixed(1)}</td><td><strong>${(+r.efficiency||0).toFixed(2)}%</strong></td><td>${+r.subMP||0}</td><td>${(+r.subWH||0).toFixed(1)}</td><td><button class="btn-edit" onclick="openRawEditModal(${idx})">Edit</button><button class="btn-del" onclick="deleteRawRow(${idx})">Delete</button></td></tr>`).join("") || `<tr><td colspan="18">No rows</td></tr>`;
     }
@@ -710,6 +993,15 @@
 
     function renderAdminColorChips() { adminColorChipsWrap.innerHTML = adminDraftColors.map((c, i) => `<span class="admin-color-chip">${escHtml(c)} <button onclick="adminDraftColors.splice(${i},1);renderAdminColorChips()">×</button></span>`).join(""); }
     function addAdminColorTag() { adminNewColorInput.value.split(",").map(x => x.trim()).filter(Boolean).forEach(c => { if (!adminDraftColors.includes(c)) adminDraftColors.push(c); }); adminNewColorInput.value = ""; renderAdminColorChips(); }
+    function updateUndoSmvBtn() {
+      const btn = document.getElementById("btnUndoDeletedSmv");
+      if (!btn) return;
+      btn.classList.toggle("hidden", deletedSmvStack.length === 0);
+      if (deletedSmvStack.length > 0) {
+        const last = deletedSmvStack[deletedSmvStack.length - 1];
+        btn.textContent = `↩ Undo (${last.style})`;
+      }
+    }
     function saveAdminSMV() {
       if (adminNewColorInput.value.trim()) addAdminColorTag();
       const buyer = adminBuyer.value.trim(), style = adminStyle.value.trim(); if (!buyer || !style) return showToast("Buyer & Style required");
@@ -720,7 +1012,26 @@
       callAppsScript({ action: "saveSMV", ...item, colors: item.colors.join(", ") }).catch(() => {});
     }
     function editStyle(b, st) { const f = state.styles.find(s => s.buyer === b && s.style === st); if (!f) return; adminBuyer.value = f.buyer; adminStyle.value = f.style; adminLinkingSMV.value = f.linkingSmv; adminTrimmingSMV.value = f.trimmingSmv; admin2ndLinkingSMV.value = f.secondLinkingSmv; admin2ndTrimmingSMV.value = f.secondTrimmingSmv; adminDraftColors = [...(f.colors||[])]; renderAdminColorChips(); }
-    function deleteStyle(b, st) { if (!confirm(`Delete ${st}?`)) return; state.styles = state.styles.filter(s => !(s.buyer === b && s.style === st)); saveCache(); syncDropdowns(); renderAdminView(); callAppsScript({ action: "deleteSMV", buyer: b, style: st }).catch(() => {}); }
+    function deleteStyle(b, st) {
+      const target = state.styles.find(s => s.buyer === b && s.style === st);
+      if (!target || !confirm(`Delete ${st}?`)) return;
+      deletedSmvStack.push(JSON.parse(JSON.stringify(target)));
+      updateUndoSmvBtn();
+      state.styles = state.styles.filter(s => !(s.buyer === b && s.style === st));
+      saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly();
+      showToast(`Deleted ${st} — click Undo to restore`);
+      callAppsScript({ action: "deleteSMV", buyer: b, style: st }).catch(() => {});
+    }
+    function undoDeleteStyle() {
+      if (!deletedSmvStack.length) return showToast("Nothing to undo");
+      const item = deletedSmvStack.pop();
+      updateUndoSmvBtn();
+      const idx = state.styles.findIndex(s => s.buyer.toLowerCase() === item.buyer.toLowerCase() && s.style.toLowerCase() === item.style.toLowerCase());
+      if (idx >= 0) state.styles[idx] = item; else state.styles.push(item);
+      saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly();
+      showToast(`Restored ${item.style}!`);
+      callAppsScript({ action: "saveSMV", ...item, colors: (item.colors || []).join(", ") }).catch(() => {});
+    }
     function clearAdminForm() { adminBuyer.value = adminStyle.value = adminLinkingSMV.value = adminTrimmingSMV.value = admin2ndLinkingSMV.value = admin2ndTrimmingSMV.value = ""; adminDraftColors = []; renderAdminColorChips(); }
     function renderAdminView() {
       const buyers = [...new Set(state.styles.map(s => s.buyer))].sort();
@@ -792,8 +1103,8 @@
     function renderOperationDetails(op) {
       const fl = (op==="Linking"?linkDetailFloor:trimDetailFloor).value, ln = (op==="Linking"?linkDetailLine:trimDetailLine).value, f = (op==="Linking"?linkDetailFrom:trimDetailFrom).value, t = (op==="Linking"?linkDetailTo:trimDetailTo).value;
       const pri = op==="Linking"?"linking":"trimming", sec = op==="Linking"?"2nd linking":"2nd trimming", m = {};
-      state.entries.forEach(e => { const o = String(e.operation||"").toLowerCase(); if ((o!==pri && o!==sec) || (fl!=="ALL" && getFloorByLine(e.line)!==fl) || (ln!=="ALL" && e.line!==ln) || (f && e.date<f) || (t && e.date>t)) return; const k = `${e.date}|||${e.line}|||${e.style}`; if (!m[k]) m[k] = { d:e.date, l:e.line, s:e.style, p1:0, p2:0 }; if (o===pri) m[k].p1 += +e.totalProduction||0; else m[k].p2 += +e.totalProduction||0; });
-      document.getElementById(op==="Linking"?"linkingDetailsBody":"trimmingDetailsBody").innerHTML = Object.values(m).map(x => `<tr><td>${x.d}</td><td>${getFloorLabel(x.l)}</td><td>${x.l}</td><td>${escHtml(x.s)}</td><td>${x.p1}</td><td>${x.p2}</td></tr>`).join("") || `<tr><td colspan="6">No records</td></tr>`;
+      state.entries.forEach(e => { const o = String(e.operation||"").toLowerCase(); if ((o!==pri && o!==sec) || (fl!=="ALL" && getFloorByLine(e.line)!==fl) || (ln!=="ALL" && getLineNumber(e.line)!==getLineNumber(ln)) || (f && e.date<f) || (t && e.date>t)) return; const k = `${e.date}|||${e.line}|||${e.style}`; if (!m[k]) m[k] = { d:e.date, l:e.line, s:e.style, p1:0, p2:0 }; if (o===pri) m[k].p1 += +e.totalProduction||0; else m[k].p2 += +e.totalProduction||0; });
+      document.getElementById(op==="Linking"?"linkingDetailsBody":"trimmingDetailsBody").innerHTML = Object.values(m).sort((a,b) => a.d.localeCompare(b.d) || getLineNumber(a.l) - getLineNumber(b.l)).map(x => `<tr><td>${x.d}</td><td>${getFloorLabel(x.l)}</td><td>${x.l}</td><td>${escHtml(x.s)}</td><td>${x.p1}</td><td>${x.p2}</td></tr>`).join("") || `<tr><td colspan="6">No records</td></tr>`;
     }
     function resetDetailFilter(op) { if (op==="Linking") { linkDetailFloor.value = linkDetailLine.value = "ALL"; linkDetailFrom.value = linkDetailTo.value = ""; } else { trimDetailFloor.value = trimDetailLine.value = "ALL"; trimDetailFrom.value = trimDetailTo.value = ""; } renderOperationDetails(op); }
 
@@ -805,10 +1116,85 @@
     function renderEfficiencyGraph() { const o = graphOp.value.toLowerCase(); renderBars(LINES_01_TO_16, o, "2nd "+o, "graph3rdFloorBars"); renderBars(LINES_17_TO_33, o, "2nd "+o, "graph2ndFloorBars"); }
     function resetGraphFilter() { graphFrom.value = graphTo.value = ""; renderEfficiencyGraph(); }
 
+    function buildSingleDailyReportTable(dt, lines, floorText, opName, tbodyId, metaDateId) {
+      const pri = opName.toLowerCase();
+      const metaEl = document.getElementById(metaDateId);
+      if (metaEl) metaEl.textContent = `Date: ${dt}`;
+      let html = "";
+      let grandProd = 0, grandSAH = 0, grandMP = 0, grandWH = 0;
+
+      const sortedLines = [...lines].sort((a, b) => getLineNumber(a) - getLineNumber(b));
+
+      sortedLines.forEach(ln => {
+        const targetLineNo = getLineNumber(ln);
+        const rows = state.entries.filter(e =>
+          e.date === dt &&
+          getLineNumber(e.line) === targetLineNo &&
+          String(e.operation || "").trim().toLowerCase() === pri
+        );
+        const totalProd = rows.reduce((a, r) => a + (+r.totalProduction || 0), 0);
+        const totalSAH = rows.reduce((a, r) => a + (+r.totalSAH || 0), 0);
+        const totalMP = rows.reduce((a, r) => a + (+r.ttlMP || 0), 0);
+        const totalWH = rows.reduce((a, r) => a + (+r.totalWH || 0), 0);
+        const eff = totalWH > 0 ? (totalSAH / totalWH) * 100 : 0;
+
+        grandProd += totalProd; grandSAH += totalSAH; grandMP += totalMP; grandWH += totalWH;
+
+        const rowCount = Math.max(4, rows.length);
+        for (let i = 0; i < rowCount; i++) {
+          const item = rows[i];
+          const isLast = i === rowCount - 1;
+          html += `<tr class="${isLast ? "jl-block-end" : "jl-sub-row"}">`;
+          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${escHtml(ln)}</td>`;
+          html += `<td>${item ? escHtml(item.buyer) : "&nbsp;"}</td>`;
+          html += `<td>${item ? escHtml(item.style) : "&nbsp;"}</td>`;
+          html += `<td>${item ? (+item.smv || 0).toFixed(2) : "&nbsp;"}</td>`;
+          html += `<td>${item ? (+item.totalProduction || 0) : "&nbsp;"}</td>`;
+          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalProd ? totalProd.toLocaleString() : ""}</td>`;
+          html += `<td>${item ? (+item.totalSAH || 0).toFixed(2) : "&nbsp;"}</td>`;
+          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalSAH ? totalSAH.toFixed(2) : ""}</td>`;
+          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalMP ? totalMP : ""}</td>`;
+          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalWH ? totalWH.toFixed(2) : ""}</td>`;
+          if (i === 0) html += `<td class="jl-merged" rowspan="${rowCount}">${totalWH > 0 ? eff.toFixed(2) + "%" : ""}</td>`;
+          html += `</tr>`;
+        }
+      });
+
+      const grandEff = grandWH > 0 ? (grandSAH / grandWH) * 100 : 0;
+      html += `<tr class="jl-grand-row">
+        <td colspan="5">Grand Total (${escHtml(floorText)} — ${escHtml(opName)})</td>
+        <td>${grandProd.toLocaleString()}</td>
+        <td>-</td>
+        <td>${grandSAH.toFixed(2)}</td>
+        <td>${grandMP}</td>
+        <td>${grandWH.toFixed(2)}</td>
+        <td>${grandEff.toFixed(2)}%</td>
+      </tr>`;
+
+      const tbody = document.getElementById(tbodyId);
+      if (tbody) tbody.innerHTML = html;
+    }
+
+    function renderFloorDualReports(floorCode) {
+      if (floorCode === "3RD") {
+        const dt = document.getElementById("rep3Date")?.value || getTodayISO();
+        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Linking", "body3Link", "meta3LinkDate");
+        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Trimming", "body3Trim", "meta3TrimDate");
+      } else {
+        const dt = document.getElementById("rep2Date")?.value || getTodayISO();
+        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Linking", "body2Link", "meta2LinkDate");
+        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Trimming", "body2Trim", "meta2TrimDate");
+      }
+    }
+
     try { hiddenStyleKeys = JSON.parse(localStorage.getItem(HIDDEN_STYLES_KEY) || "[]"); } catch (e) {}
     if (hiddenStyleKeys.length) btnRestoreHiddenStyles.classList.remove("hidden");
-    initAuthScreen(); initLineDropdowns(); entryDate.value = rawDate.value = getTodayISO();
-    loadCache(); setInterval(() => { if (currentUserName && !hideChatForSession) pollChatInstant(); }, 1500); setInterval(() => { if (currentUserName) { fetchSheetData(false); sendHeartbeat(); } }, 6000);
+    initAuthScreen(); initLineDropdowns();
+    const tIso = getTodayISO();
+    entryDate.value = rawDate.value = rep3Date.value = rep2Date.value = tIso;
+    loadCache();
+    setInterval(() => { if (currentUserName && !hideChatForSession) pollChatInstant(); }, 1500);
+    setInterval(() => { if (currentUserName) { fetchSheetData(false); sendHeartbeat(); } }, 6000);
   </script>
 </body>
 </html>
