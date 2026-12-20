@@ -698,7 +698,7 @@
 
     let accessLevel = null, isMasterMode = false, hideChatForSession = false;
     let currentUserName = "", chatTargetUser = "", adminDraftColors = [], hiddenStyleKeys = [], deletedSmvStack = [], deletedRawStack = [], editingRawIndex = null;
-    let pendingRawEdits = {}, lastSeenDmCounts = {}, isSyncingSheet = false;
+    let pendingRawEdits = {}, pendingAdds = 0, lastSeenDmCounts = {}, isSyncingSheet = false;
     const LINES_01_TO_16 = Array.from({ length: 16 }, (_, i) => `Line-${String(i + 1).padStart(2, "0")}`);
     const LINES_17_TO_33 = Array.from({ length: 17 }, (_, i) => `Line-${String(i + 17).padStart(2, "0")}`);
     const getLineNumber = ln => { const m = String(ln || "").match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; };
@@ -907,11 +907,11 @@
     }
 
     async function fetchSheetData(notify = false) {
-      if (isSyncingSheet || editingRawIndex !== null || Object.keys(pendingRawEdits).length > 0) return;
+      if (isSyncingSheet || editingRawIndex !== null || Object.keys(pendingRawEdits).length > 0 || pendingAdds > 0) return;
       isSyncingSheet = true;
       try {
         const d = await callAppsScript({ action: "getAll", viewer: currentUserName });
-        if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0) {
+        if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0 && pendingAdds === 0) {
           state.styles = d.styles || [];
           // Normalize leading single-quote if Sheet returns plain-text date
           state.entries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
@@ -934,10 +934,19 @@
       entryStyle.innerHTML = `<option value="">-- Select Style --</option>` + list.map(s => `<option value="${escAttr(s.style)}">${escHtml(s.style)}</option>`).join("");
       if (list.some(s => s.style === prev)) entryStyle.value = prev; onStyleChange();
     }
+    // Preserves selected Color across auto-syncs so it doesn't reset before Save
     function getSelectedSMV() {
       const st = entryStyle.value.trim().toLowerCase(), bu = entryBuyer.value.trim().toLowerCase(), op = entryOperation.value;
+      const prevColor = entryColor.value;
       const f = st ? state.styles.find(s => s.style.toLowerCase() === st && (!bu || s.buyer.toLowerCase() === bu)) : null;
-      entryColor.innerHTML = (f && f.colors?.length) ? `<option value="">-- Select Color --</option>` + f.colors.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join("") : `<option value="">-- No Color --</option>`;
+      const colors = (f && Array.isArray(f.colors)) ? f.colors : [];
+      entryColor.innerHTML = colors.length
+        ? `<option value="">-- Select Color --</option>` + colors.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join("")
+        : `<option value="">-- No Color --</option>`;
+      if (prevColor && colors.some(c => c.toLowerCase() === prevColor.toLowerCase())) {
+        const match = colors.find(c => c.toLowerCase() === prevColor.toLowerCase());
+        entryColor.value = match || prevColor;
+      }
       if (!f) return 0;
       return op === "Trimming" ? f.trimmingSmv : op === "2nd Linking" ? f.secondLinkingSmv : op === "2nd Trimming" ? f.secondTrimmingSmv : f.linkingSmv;
     }
@@ -953,7 +962,7 @@
       calculateLive();
     }
 
-    // Back-date safe submission: sends exact selected date without timezone/auto-format shift
+    // Back-date safe submission + prevents auto-sync overwrite while saving
     function submitProductionEntry() {
       const selectedDate = String(entryDate.value || "").trim();
       if (!selectedDate) return showToast("Select a Date first");
@@ -962,10 +971,27 @@
       const sah = Number(((prod * smv) / 60).toFixed(2)), twh = Number(((mp * wh) + (smp * swh)).toFixed(2));
       const rec = { date: selectedDate, operation: entryOperation.value, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
       state.entries.push(rec); saveCache(); renderAllReports(); resetEntryForm(true);
-      showToast(`Saved for ${selectedDate}!`);
-      callAppsScript({ action: "addProduction", ...rec, dateText: "'" + selectedDate }).then(r => {
-        if (r && r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); }
-      }).catch(() => {});
+      pendingAdds++;
+      syncBadge.textContent = "Saving...";
+      showToast(`Saving for ${selectedDate}...`);
+      callAppsScript({ action: "addProduction", ...rec, dateText: "'" + selectedDate })
+        .then(r => {
+          if (r && r.status === "success") {
+            if (r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); }
+            syncBadge.textContent = "Sheet1 Live";
+            showToast(`Saved for ${selectedDate}!`);
+          } else {
+            syncBadge.textContent = "Save Error";
+            showToast("Sheet save failed: " + ((r && r.message) ? r.message : "Check Code.gs"));
+          }
+        })
+        .catch(() => {
+          syncBadge.textContent = "Offline / Retry";
+          showToast("Network error while saving to Sheet");
+        })
+        .finally(() => {
+          pendingAdds = Math.max(0, pendingAdds - 1);
+        });
     }
 
     // Edit Raw Entry Modal: Cascading Buyer -> Style -> Color Dropdowns + Auto SMV
@@ -1040,7 +1066,7 @@
       const upd = { ...prev, date: exactDate, operation: editRawOp.value, line: editRawLine.value, buyer: editRawBuyer.value, style: editRawStyle.value, color: editRawColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: eff, subMP: smp, subWH: swh };
       const key = prev.rowIndex ? `row_${prev.rowIndex}` : Date.now(); pendingRawEdits[key] = true;
       state.entries[editingRawIndex] = upd; saveCache(); renderAllReports(); closeRawEditModal(); showToast("Updating Sheet...");
-      callAppsScript({ action: "updateRawEntry", origDate: prev.date, origLine: prev.line, origStyle: prev.style, ...upd, dateText: "'" + exactDate }).then(r => { delete pendingRawEdits[key]; if (r && r.status === "success") { state.entries = r.entries || state.entries; saveCache(); renderAllReports(); showToast("Updated!"); } }).catch(() => {});
+      callAppsScript({ action: "updateRawEntry", origDate: prev.date, origLine: prev.line, origStyle: prev.style, ...upd, dateText: "'" + exactDate }).then(r => { delete pendingRawEdits[key]; if (r && r.status === "success") { state.entries = r.entries || state.entries; saveCache(); renderAllReports(); showToast("Updated!"); } }).catch(() => { delete pendingRawEdits[key]; });
     }
 
     // Daily Raw Entry Delete + Undo Option
@@ -1067,10 +1093,11 @@
       updateUndoRawBtn();
       state.entries.push(rec);
       saveCache(); renderAllReports();
+      pendingAdds++;
       showToast(`Restored ${rec.style} (${rec.totalProduction} Pcs)!`);
       callAppsScript({ action: "addProduction", ...rec, dateText: "'" + rec.date }).then(r => {
         if (r && r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); }
-      }).catch(() => {});
+      }).catch(() => {}).finally(() => { pendingAdds = Math.max(0, pendingAdds - 1); });
     }
 
     function renderRawLog() {
