@@ -88,9 +88,9 @@
       border: 1px solid transparent;
       background: rgba(240,253,250,0.85);
       color: #1e293b;
-      padding: 5.5px 10px;
+      padding: 5px 10px;
       border-radius: 9px;
-      font-size: 11.5px;
+      font-size: 11.2px;
       font-weight: 700;
       cursor: pointer;
       line-height: 1.2;
@@ -410,7 +410,8 @@
             <button class="nav-btn" data-tab="lineRanking" onclick="switchTab('lineRanking')">15. Ranking &amp; Top Performer</button>
             <button class="nav-btn" data-tab="buyerMonthly" onclick="switchTab('buyerMonthly')">16. Monthly Buyer Report</button>
             <button class="nav-btn" data-tab="subCon" onclick="switchTab('subCon')">17. Sub-Con Production</button>
-            <button class="nav-btn" data-tab="calculator" onclick="switchTab('calculator')">18. IE, SMV &amp; Calculator</button>
+            <button class="nav-btn" data-tab="calculator" onclick="switchTab('calculator')">18. Quick Calculator</button>
+            <button class="nav-btn" data-tab="auditReport" onclick="switchTab('auditReport')">19. Audit / Hour Report</button>
           </nav>
         </div>
         <div class="sidebar-footer">
@@ -810,85 +811,125 @@
           </div>
         </section>
 
-        <!-- PAGE 18 -->
+        <!-- PAGE 18: STANDARD CALCULATOR ONLY -->
         <section id="tab-calculator" class="tab-page hidden">
           <div class="page-top">
             <div>
-              <h1 class="page-title">IE, SMV &amp; Quick Calculator</h1>
-              <p class="page-sub">Standard Calculator • Efficiency / SAH / Target • SMV Calculation (Cycle Time, Rating %, Allowance %)</p>
+              <h1 class="page-title">Quick Calculator</h1>
+              <p class="page-sub">Standard Calculator for Fast Calculations</p>
             </div>
           </div>
 
-          <div class="grid-2" style="align-items:start;">
-            <div class="d03-card">
-              <div class="sec-ribbon ribbon-emerald">Standard Calculator</div>
-              <input type="text" id="stdCalcDisplay" readonly placeholder="0" style="width:100%;padding:12px;font-size:22px;font-weight:900;text-align:right;border-radius:12px;border:2px solid #10b981;background:#f0fdf4;color:#064e3b;margin-bottom:10px;" />
-              <div class="grid-4" style="gap:7px;">
-                <button class="btn-del" style="padding:12px;font-size:15px;" onclick="stdCalcClear()">C</button>
-                <button class="btn-ghost" style="padding:12px;font-size:15px;" onclick="stdCalcBack()">⌫</button>
-                <button class="btn-ghost" style="padding:12px;font-size:15px;" onclick="stdCalcAppend('%')">%</button>
-                <button class="btn-edit" style="padding:12px;font-size:16px;margin:0;" onclick="stdCalcAppend('/')">÷</button>
+          <div class="d03-card" style="max-width:420px;margin:0 auto;">
+            <div class="sec-ribbon ribbon-emerald">Standard Calculator</div>
+            <input type="text" id="stdCalcDisplay" readonly placeholder="0" style="width:100%;padding:14px;font-size:24px;font-weight:900;text-align:right;border-radius:12px;border:2px solid #10b981;background:#f0fdf4;color:#064e3b;margin-bottom:12px;" />
+            <div class="grid-4" style="gap:8px;">
+              <button class="btn-del" style="padding:14px;font-size:16px;" onclick="stdCalcClear()">C</button>
+              <button class="btn-ghost" style="padding:14px;font-size:16px;" onclick="stdCalcBack()">⌫</button>
+              <button class="btn-ghost" style="padding:14px;font-size:16px;" onclick="stdCalcAppend('%')">%</button>
+              <button class="btn-edit" style="padding:14px;font-size:17px;margin:0;" onclick="stdCalcAppend('/')">÷</button>
 
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('7')">7</button>
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('8')">8</button>
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('9')">9</button>
-                <button class="btn-edit" style="padding:12px;font-size:16px;margin:0;" onclick="stdCalcAppend('*')">×</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('7')">7</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('8')">8</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('9')">9</button>
+              <button class="btn-edit" style="padding:14px;font-size:17px;margin:0;" onclick="stdCalcAppend('*')">×</button>
 
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('4')">4</button>
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('5')">5</button>
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('6')">6</button>
-                <button class="btn-edit" style="padding:12px;font-size:16px;margin:0;" onclick="stdCalcAppend('-')">−</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('4')">4</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('5')">5</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('6')">6</button>
+              <button class="btn-edit" style="padding:14px;font-size:17px;margin:0;" onclick="stdCalcAppend('-')">−</button>
 
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('1')">1</button>
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('2')">2</button>
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('3')">3</button>
-                <button class="btn-edit" style="padding:12px;font-size:16px;margin:0;" onclick="stdCalcAppend('+')">+</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('1')">1</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('2')">2</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('3')">3</button>
+              <button class="btn-edit" style="padding:14px;font-size:17px;margin:0;" onclick="stdCalcAppend('+')">+</button>
 
-                <button class="btn-ghost" style="padding:12px;font-size:16px;grid-column:span 2;" onclick="stdCalcAppend('0')">0</button>
-                <button class="btn-ghost" style="padding:12px;font-size:16px;" onclick="stdCalcAppend('.')">.</button>
-                <button class="btn-mint-grad" style="padding:12px;font-size:16px;" onclick="stdCalcEval()">=</button>
-              </div>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;grid-column:span 2;" onclick="stdCalcAppend('0')">0</button>
+              <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('.')">.</button>
+              <button class="btn-mint-grad" style="padding:14px;font-size:17px;" onclick="stdCalcEval()">=</button>
             </div>
+          </div>
+        </section>
 
-            <div class="d03-card">
-              <div class="sec-ribbon ribbon-turquoise">IE / Efficiency Calculator</div>
-              <div class="grid-2" style="margin-bottom:10px;">
-                <div class="input-box"><span class="pill-lbl lbl-emerald">SMV (min)</span><input type="number" step="0.01" id="ieSmv" oninput="calcIeQuick()" placeholder="0.00" /></div>
-                <div class="input-box"><span class="pill-lbl lbl-cyan">Production (Pcs)</span><input type="number" id="ieProd" oninput="calcIeQuick()" placeholder="0" /></div>
-                <div class="input-box"><span class="pill-lbl lbl-indigo">Manpower (MP)</span><input type="number" id="ieMp" oninput="calcIeQuick()" placeholder="0" /></div>
-                <div class="input-box"><span class="pill-lbl lbl-yellow">Working Hrs (W.H)</span><input type="number" step="0.1" id="ieWh" oninput="calcIeQuick()" placeholder="8" /></div>
-              </div>
-              <div class="kpi-3-strip" style="margin-bottom:10px;">
-                <div class="glossy-kpi gk-emerald" style="padding:10px;"><div class="gk-lbl">SAH</div><div class="gk-val" style="font-size:20px;" id="ieResSah">0.00</div></div>
-                <div class="glossy-kpi gk-yellow" style="padding:10px;"><div class="gk-lbl">Total W.H</div><div class="gk-val" style="font-size:20px;" id="ieResWh">0.00</div></div>
-                <div class="glossy-kpi gk-turquoise" style="padding:10px;"><div class="gk-lbl">Eff %</div><div class="gk-val" style="font-size:20px;" id="ieResEff">0.00%</div></div>
-              </div>
-              <div class="subwh-box" style="margin-top:0;">
-                <div class="subwh-head"><span>Target Calculator</span><span>Formula: (MP × W.H × 60 × Eff%) ÷ SMV</span></div>
-                <div class="grid-2">
-                  <div class="input-box"><span class="pill-lbl lbl-rose">Target Eff %</span><input type="number" id="ieTargetEff" oninput="calcIeQuick()" value="75" /></div>
-                  <div class="input-box"><span class="pill-lbl lbl-teal">Target Output</span><input type="text" id="ieResTarget" readonly value="0 Pcs" style="font-weight:900;color:#065f46;background:#ecfdf5;" /></div>
-                </div>
-              </div>
-              <div class="btn-row"><button class="btn-ghost" onclick="resetIeCalc()">Clear IE Calculator</button></div>
+        <!-- PAGE 19: AUDIT / HOUR CONVERTER REPORT (3RD & 2ND FLOOR) -->
+        <section id="tab-auditReport" class="tab-page hidden">
+          <div class="page-top no-print">
+            <div>
+              <h1 class="page-title">Audit / Hour Converter Report</h1>
+              <p class="page-sub">Production &amp; Efficiency % ঠিক রেখে W.H ও SMV সমান অনুপাতে নির্ধারিত ঘণ্টায় কনভার্ট হবে (Google Sheet অপরিবর্তিত থাকবে)</p>
             </div>
           </div>
 
-          <div class="d03-card">
-            <div class="sec-ribbon ribbon-indigo">SMV Calculator (Standard Minute Value)</div>
-            <div class="grid-3" style="margin-bottom:12px;">
-              <div class="input-box"><span class="pill-lbl lbl-emerald">Observed Cycle Time (Seconds)</span><input type="number" step="0.01" id="smvCycleSec" oninput="calcSmvQuick()" placeholder="e.g. 45" /></div>
-              <div class="input-box"><span class="pill-lbl lbl-cyan">Performance Rating (%)</span><input type="number" step="1" id="smvRatingPct" oninput="calcSmvQuick()" value="100" /></div>
-              <div class="input-box"><span class="pill-lbl lbl-amber" style="background:#d97706;color:#fff;">Allowance (%)</span><input type="number" step="0.5" id="smvAllowancePct" oninput="calcSmvQuick()" value="15" /></div>
-            </div>
-            <div class="kpi-3-strip" style="margin-bottom:10px;">
-              <div class="glossy-kpi gk-teal" style="padding:12px;"><div class="gk-lbl">Basic Time (min)</div><div class="gk-val" style="font-size:22px;" id="smvResBasic">0.00</div><div class="gk-sub">(Cycle ÷ 60) × Rating %</div></div>
-              <div class="glossy-kpi gk-emerald" style="padding:12px;"><div class="gk-lbl">Final SMV (min)</div><div class="gk-val" style="font-size:22px;" id="smvResFinal">0.00</div><div class="gk-sub">Basic × (1 + Allowance %)</div></div>
-              <div class="glossy-kpi gk-yellow" style="padding:12px;"><div class="gk-lbl">100% Hourly Target</div><div class="gk-val" style="font-size:22px;" id="smvResTargetHr">0 Pcs</div><div class="gk-sub">60 ÷ Final SMV</div></div>
+          <div class="d03-card no-print">
+            <div class="grid-4">
+              <div class="input-box">
+                <span class="pill-lbl lbl-emerald">Date</span>
+                <input type="date" id="auditDate" onchange="renderAuditReport()" />
+              </div>
+              <div class="input-box">
+                <span class="pill-lbl lbl-indigo">Floor</span>
+                <select id="auditFloor" onchange="renderAuditReport()">
+                  <option value="3RD">3rd Floor (Lines 01–16)</option>
+                  <option value="2ND">2nd Floor (Lines 17–33)</option>
+                </select>
+              </div>
+              <div class="input-box">
+                <span class="pill-lbl lbl-cyan">Operation</span>
+                <select id="auditOp" onchange="renderAuditReport()">
+                  <option value="BOTH">Both (Linking &amp; Trimming)</option>
+                  <option value="Linking">Linking Only</option>
+                  <option value="Trimming">Trimming Only</option>
+                </select>
+              </div>
+              <div class="input-box">
+                <span class="pill-lbl lbl-rose">Target Max Hour (e.g. 10)</span>
+                <input type="number" step="0.5" min="1" max="24" id="auditTargetHour" value="10" oninput="renderAuditReport()" placeholder="10" />
+              </div>
             </div>
             <div class="btn-row">
-              <button class="btn-mint-grad" onclick="copySmvToIe()">Use SMV in IE Calculator ↑</button>
-              <button class="btn-ghost" onclick="resetSmvCalc()">Clear SMV Calculator</button>
+              <button class="btn-print" onclick="printSingleReport('sheetAuditLink')">Print Linking</button>
+              <button class="btn-print" onclick="printSingleReport('sheetAuditTrim')">Print Trimming</button>
+              <button class="btn-ghost" onclick="printSingleReport('ALL_AUDIT')">Print Both</button>
+            </div>
+          </div>
+
+          <div class="d03-card jl-report-sheet" id="sheetAuditLink">
+            <div class="sec-head-flex no-print">
+              <span class="sec-ribbon ribbon-emerald" id="auditLinkRibbon">Linking Report</span>
+              <div class="chip-row">
+                <button class="btn-excel" onclick="downloadExcel('bodyAuditLink', 'JL_Audit_Linking')">Excel</button>
+                <button class="btn-print" onclick="printSingleReport('sheetAuditLink')">Print Linking Only</button>
+              </div>
+            </div>
+            <div class="jl-report-title">JL Fashion's Limited</div>
+            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
+            <div class="jl-report-sub">Daily Production Report-Linking</div>
+            <div class="jl-report-meta"><span id="metaAuditLinkDate">Date: -</span><span id="metaAuditLinkFloor">Floor- 3rd Floor (Lines 01–16)</span></div>
+            <div class="table-scroll" style="border:none;">
+              <table class="jl-fmt-table">
+                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
+                <tbody id="bodyAuditLink"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="d03-card jl-report-sheet" id="sheetAuditTrim">
+            <div class="sec-head-flex no-print">
+              <span class="sec-ribbon ribbon-turquoise" id="auditTrimRibbon">Trimming Report</span>
+              <div class="chip-row">
+                <button class="btn-excel" onclick="downloadExcel('bodyAuditTrim', 'JL_Audit_Trimming')">Excel</button>
+                <button class="btn-print" onclick="printSingleReport('sheetAuditTrim')">Print Trimming Only</button>
+              </div>
+            </div>
+            <div class="jl-report-title">JL Fashion's Limited</div>
+            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
+            <div class="jl-report-sub">Daily Production Report-Trimming</div>
+            <div class="jl-report-meta"><span id="metaAuditTrimDate">Date: -</span><span id="metaAuditTrimFloor">Floor- 3rd Floor (Lines 01–16)</span></div>
+            <div class="table-scroll" style="border:none;">
+              <table class="jl-fmt-table">
+                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
+                <tbody id="bodyAuditTrim"></tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -935,7 +976,7 @@
     const _operatorPin = ["1","2","3","4"].join("");
     const _adminPin = ["2","0","2","6"].join("");
     const _masterPin = ["9","9","9","9"].join("");
-    const OPERATOR_ALLOWED_TABS = ["entry","rawLog","smvView","linkingPerf","trimmingPerf","styleSummary","effGraph","chat","report3rd","report2nd","lineRanking","buyerMonthly","subCon","calculator"];
+    const OPERATOR_ALLOWED_TABS = ["entry","rawLog","smvView","linkingPerf","trimmingPerf","styleSummary","effGraph","chat","report3rd","report2nd","lineRanking","buyerMonthly","subCon","calculator","auditReport"];
     const REG_STORAGE_KEY = "jl_tracker_registered_profile_v2";
     const HIDDEN_STYLES_KEY = "jl_tracker_completed_styles_v1";
     const WA_TARGET_NUMBER = "8801961090363";
@@ -1149,7 +1190,17 @@
     function printSingleReport(sheetId) {
       const allSheets = document.querySelectorAll(".jl-report-sheet");
       if (sheetId === "ALL") {
-        allSheets.forEach(s => s.classList.remove("print-hidden"));
+        allSheets.forEach(s => {
+          if (s.id.startsWith("sheetAudit")) s.classList.add("print-hidden");
+          else s.classList.remove("print-hidden");
+        });
+      } else if (sheetId === "ALL_AUDIT") {
+        const opSel = document.getElementById("auditOp")?.value || "BOTH";
+        allSheets.forEach(s => {
+          if (s.id === "sheetAuditLink" && (opSel === "BOTH" || opSel === "Linking")) s.classList.remove("print-hidden");
+          else if (s.id === "sheetAuditTrim" && (opSel === "BOTH" || opSel === "Trimming")) s.classList.remove("print-hidden");
+          else s.classList.add("print-hidden");
+        });
       } else {
         allSheets.forEach(s => {
           if (s.id === sheetId) s.classList.remove("print-hidden");
@@ -1171,6 +1222,7 @@
       renderOperationDetails("Linking"); renderOperationDetails("Trimming");
       renderEfficiencyGraph();
       renderFloorDualReports("3RD"); renderFloorDualReports("2ND");
+      if (document.getElementById("bodyAuditLink")) renderAuditReport();
       if (document.getElementById("lineRankingBody")) renderLineRanking();
       if (document.getElementById("buyerMonthlyBody")) renderBuyerMonthlyReport();
       if (document.getElementById("subConBody")) renderSubCon();
@@ -1555,7 +1607,7 @@
     function renderEfficiencyGraph() { const o = graphOp.value.toLowerCase(); renderBars(LINES_01_TO_16, o, "2nd "+o, "graph3rdFloorBars"); renderBars(LINES_17_TO_33, o, "2nd "+o, "graph2ndFloorBars"); }
     function resetGraphFilter() { graphFrom.value = graphTo.value = ""; renderEfficiencyGraph(); }
 
-    function buildSingleDailyReportTable(dt, lines, floorText, opName, tbodyId, metaDateId) {
+    function buildSingleDailyReportTable(dt, lines, floorText, opName, tbodyId, metaDateId, targetMaxHour = null) {
       const pri = opName.toLowerCase();
       const metaEl = document.getElementById(metaDateId);
       if (metaEl) metaEl.textContent = `Date: ${dt}`;
@@ -1565,23 +1617,44 @@
 
       const sortedLines = [...lines].sort((a, b) => getLineNumber(a) - getLineNumber(b));
 
+      const scaleLineEntries = (arr) => {
+        if (!targetMaxHour || targetMaxHour <= 0 || arr.length === 0) return arr;
+        const mpSum = arr.reduce((a, r) => a + (+r.ttlMP || 0), 0);
+        const whSum = arr.reduce((a, r) => a + (+r.totalWH || 0), 0);
+        const avgHr = mpSum > 0 ? whSum / mpSum : 0;
+        if (avgHr > targetMaxHour) {
+          const ratio = targetMaxHour / avgHr;
+          return arr.map(r => ({
+            ...r,
+            smv: (+r.smv || 0) * ratio,
+            totalSAH: (+r.totalSAH || 0) * ratio,
+            totalWH: (+r.totalWH || 0) * ratio
+          }));
+        }
+        return arr;
+      };
+
       sortedLines.forEach(ln => {
         const targetLineNo = getLineNumber(ln);
-        const rows = state.entries.filter(e =>
+        const rawRows = state.entries.filter(e =>
           e.date === dt &&
           getLineNumber(e.line) === targetLineNo &&
           String(e.operation || "").trim().toLowerCase() === pri
         );
-        const linkRows = state.entries.filter(e =>
+        const rawLinkRows = state.entries.filter(e =>
           e.date === dt &&
           getLineNumber(e.line) === targetLineNo &&
           String(e.operation || "").trim().toLowerCase() === "linking"
         );
-        const trimRows = state.entries.filter(e =>
+        const rawTrimRows = state.entries.filter(e =>
           e.date === dt &&
           getLineNumber(e.line) === targetLineNo &&
           String(e.operation || "").trim().toLowerCase() === "trimming"
         );
+
+        const rows = scaleLineEntries(rawRows);
+        const linkRows = scaleLineEntries(rawLinkRows);
+        const trimRows = scaleLineEntries(rawTrimRows);
 
         const totalProd = rows.reduce((a, r) => a + (+r.totalProduction || 0), 0);
         const totalSAH = rows.reduce((a, r) => a + (+r.totalSAH || 0), 0);
@@ -1655,13 +1728,38 @@
     function renderFloorDualReports(floorCode) {
       if (floorCode === "3RD") {
         const dt = document.getElementById("rep3Date")?.value || getYesterdayISO();
-        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Linking", "body3Link", "meta3LinkDate");
-        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Trimming", "body3Trim", "meta3TrimDate");
+        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Linking", "body3Link", "meta3LinkDate", null);
+        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Trimming", "body3Trim", "meta3TrimDate", null);
       } else {
         const dt = document.getElementById("rep2Date")?.value || getYesterdayISO();
-        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Linking", "body2Link", "meta2LinkDate");
-        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Trimming", "body2Trim", "meta2TrimDate");
+        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Linking", "body2Link", "meta2LinkDate", null);
+        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Trimming", "body2Trim", "meta2TrimDate", null);
       }
+    }
+
+    // ==== PAGE 19: AUDIT / HOUR CONVERTER REPORT ====
+    function renderAuditReport() {
+      const dt = document.getElementById("auditDate")?.value || getYesterdayISO();
+      const floorCode = document.getElementById("auditFloor")?.value || "3RD";
+      const opSel = document.getElementById("auditOp")?.value || "BOTH";
+      const maxHr = +document.getElementById("auditTargetHour")?.value || 10;
+
+      const lines = floorCode === "2ND" ? LINES_17_TO_33 : LINES_01_TO_16;
+      const floorText = floorCode === "2ND" ? "2nd Floor" : "3rd Floor";
+      const floorMeta = floorCode === "2ND" ? "Floor- 2nd Floor (Lines 17–33)" : "Floor- 3rd Floor (Lines 01–16)";
+
+      const linkCard = document.getElementById("sheetAuditLink");
+      const trimCard = document.getElementById("sheetAuditTrim");
+      if (linkCard) linkCard.classList.toggle("hidden", opSel === "Trimming");
+      if (trimCard) trimCard.classList.toggle("hidden", opSel === "Linking");
+
+      document.getElementById("metaAuditLinkFloor").textContent = floorMeta;
+      document.getElementById("metaAuditTrimFloor").textContent = floorMeta;
+      document.getElementById("auditLinkRibbon").textContent = `${floorText} — Linking (Max ${maxHr} Hrs)`;
+      document.getElementById("auditTrimRibbon").textContent = `${floorText} — Trimming (Max ${maxHr} Hrs)`;
+
+      buildSingleDailyReportTable(dt, lines, floorText, "Linking", "bodyAuditLink", "metaAuditLinkDate", maxHr);
+      buildSingleDailyReportTable(dt, lines, floorText, "Trimming", "bodyAuditTrim", "metaAuditTrimDate", maxHr);
     }
 
     function renderLineRanking() {
@@ -1798,6 +1896,7 @@
       subConBody.innerHTML = subConEntries.map((r, i) => `<tr><td>${i+1}</td><td>${escHtml(r.date)}</td><td>${escHtml(r.party)}</td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td>${escHtml(r.op)}</td><td><strong>${r.qty}</strong></td><td><button class="btn-del" onclick="deleteSubCon(${i})">Del</button></td></tr>`).join("") || `<tr><td colspan="8">No Sub-Con entries yet</td></tr>`;
     }
 
+    // Standard Calculator (Page 18)
     function stdCalcAppend(val) {
       const el = document.getElementById("stdCalcDisplay");
       if (el) el.value = (el.value || "") + val;
@@ -1820,54 +1919,6 @@
       } catch (e) {
         el.value = "Error";
       }
-    }
-    function calcIeQuick() {
-      const smv = +document.getElementById("ieSmv").value || 0;
-      const prod = +document.getElementById("ieProd").value || 0;
-      const mp = +document.getElementById("ieMp").value || 0;
-      const wh = +document.getElementById("ieWh").value || 0;
-      const tEff = +document.getElementById("ieTargetEff").value || 0;
-
-      const sah = (prod * smv) / 60;
-      const twh = mp * wh;
-      const eff = twh > 0 ? (sah / twh) * 100 : 0;
-      const targetPcs = smv > 0 ? (twh * 60 * (tEff / 100)) / smv : 0;
-
-      document.getElementById("ieResSah").textContent = sah.toFixed(2);
-      document.getElementById("ieResWh").textContent = twh.toFixed(2);
-      document.getElementById("ieResEff").textContent = eff.toFixed(2) + "%";
-      document.getElementById("ieResTarget").value = Math.round(targetPcs) + " Pcs";
-    }
-    function resetIeCalc() {
-      ["ieSmv","ieProd","ieMp","ieWh"].forEach(id => { document.getElementById(id).value = ""; });
-      document.getElementById("ieTargetEff").value = "75";
-      calcIeQuick();
-    }
-    function calcSmvQuick() {
-      const cycleSec = +document.getElementById("smvCycleSec").value || 0;
-      const ratingPct = +document.getElementById("smvRatingPct").value || 0;
-      const allowPct = +document.getElementById("smvAllowancePct").value || 0;
-
-      const basicMin = (cycleSec / 60) * (ratingPct / 100);
-      const finalSmv = basicMin * (1 + allowPct / 100);
-      const targetHr = finalSmv > 0 ? Math.round(60 / finalSmv) : 0;
-
-      document.getElementById("smvResBasic").textContent = basicMin.toFixed(3);
-      document.getElementById("smvResFinal").textContent = finalSmv.toFixed(3);
-      document.getElementById("smvResTargetHr").textContent = targetHr + " Pcs";
-    }
-    function copySmvToIe() {
-      const val = +document.getElementById("smvResFinal").textContent || 0;
-      if (val <= 0) return showToast("Calculate SMV first");
-      document.getElementById("ieSmv").value = val.toFixed(2);
-      calcIeQuick();
-      showToast("SMV copied to IE Calculator!");
-    }
-    function resetSmvCalc() {
-      document.getElementById("smvCycleSec").value = "";
-      document.getElementById("smvRatingPct").value = "100";
-      document.getElementById("smvAllowancePct").value = "15";
-      calcSmvQuick();
     }
 
     document.addEventListener("keydown", e => {
@@ -1910,11 +1961,11 @@
     entryDate.value = rawDate.value = scDate.value = tIso;
     rankMonth.value = buyerRepMonth.value = tIso.slice(0, 7);
 
-    // Automatically show Yesterday (Today - 1 day) on these 5 report pages only
+    // Automatically show Yesterday (Today - 1 day) on report pages
     linkFrom.value = linkTo.value = yIso;
     trimFrom.value = trimTo.value = yIso;
     kpiFrom.value  = kpiTo.value  = yIso;
-    rep3Date.value = rep2Date.value = yIso;
+    rep3Date.value = rep2Date.value = auditDate.value = yIso;
 
     loadCache();
     setInterval(() => { if (currentUserName && !hideChatForSession) pollChatInstant(); }, 1500);
