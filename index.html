@@ -363,6 +363,9 @@
             <button class="nav-btn" data-tab="chat" id="navChatBtn" onclick="switchTab('chat')">12. Private Chat (<span id="menuOnlineNum">1</span> Online)</button>
             <button class="nav-btn" data-tab="report3rd" onclick="switchTab('report3rd')">13. 3rd Floor Report (01–16)</button>
             <button class="nav-btn" data-tab="report2nd" onclick="switchTab('report2nd')">14. 2nd Floor Report (17–33)</button>
+            <button class="nav-btn" data-tab="lineRanking" onclick="switchTab('lineRanking')">15. Ranking &amp; Top Performer</button>
+            <button class="nav-btn" data-tab="buyerMonthly" onclick="switchTab('buyerMonthly')">16. Monthly Buyer Report</button>
+            <button class="nav-btn" data-tab="subCon" onclick="switchTab('subCon')">17. Sub-Con Production</button>
           </nav>
         </div>
         <div class="sidebar-footer">
@@ -374,7 +377,7 @@
       <main class="main-area">
         <!-- PAGE 1 -->
         <section id="tab-entry" class="tab-page">
-          <div class="page-top"><div><h1 class="page-title">Floor Production Entry</h1><p class="page-sub">Lines 01–16 (3rd Floor) • Lines 17–33 (2nd Floor)</p></div><div class="chip-row"><span class="chip-mint" id="smvSpeedBadge">SMV Sync: &lt; 1s</span><span class="chip-cyan" id="topOnlineChip">Online: 1</span></div></div>
+          <div class="page-top"><div><h1 class="page-title">Floor Production Entry</h1><p class="page-sub">Lines 01–16 (3rd Floor) • Lines 17–33 (2nd Floor) • Shortcuts: Enter, Ctrl+S, Ctrl+Q</p></div><div class="chip-row"><span class="chip-mint" id="smvSpeedBadge">SMV Sync: &lt; 1s</span><span class="chip-cyan" id="topOnlineChip">Online: 1</span></div></div>
           <div class="kpi-3-strip">
             <div class="glossy-kpi gk-emerald"><div class="gk-lbl">Total SAH</div><div class="gk-val" id="liveSAH">0.00</div><div class="gk-sub">Production × SMV ÷ 60</div></div>
             <div class="glossy-kpi gk-yellow"><div class="gk-lbl">Total W.H</div><div class="gk-val" id="liveTotalWH">0.00</div><div class="gk-sub" id="liveWHDetail">MP × W.H + Sub W.H</div></div>
@@ -649,6 +652,118 @@
             </div>
           </div>
         </section>
+
+        <!-- PAGE 15: LINE RANKING & MONTHLY TOP PERFORMER + WHATSAPP 11:00 AM PHOTO -->
+        <section id="tab-lineRanking" class="tab-page hidden">
+          <div class="page-top no-print">
+            <div>
+              <h1 class="page-title">Line Ranking &amp; Monthly Top Performer</h1>
+              <p class="page-sub">JL-LINE-RANK-2026 • Overall Efficiency Photo → WhatsApp: 01961090363 (Daily 11:00 AM)</p>
+            </div>
+            <div class="chip-row">
+              <input type="month" id="rankMonth" onchange="renderLineRanking()" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" />
+              <button class="btn-mint-grad" onclick="generateWaEfficiencyPhoto(true)">📲 WhatsApp Photo (01961090363)</button>
+              <button class="btn-print" onclick="downloadTopPerformerPoster()">🏆 Download Top Poster (.PNG)</button>
+            </div>
+          </div>
+
+          <div class="kpi-3-strip">
+            <div class="glossy-kpi gk-emerald">
+              <div class="gk-lbl">🥇 Best Linking Line</div>
+              <div class="gk-val" id="topLinkLine">-</div>
+              <div class="gk-sub" id="topLinkEff">0.00%</div>
+            </div>
+            <div class="glossy-kpi gk-turquoise">
+              <div class="gk-lbl">🥇 Best Trimming Line</div>
+              <div class="gk-val" id="topTrimLine">-</div>
+              <div class="gk-sub" id="topTrimEff">0.00%</div>
+            </div>
+            <div class="glossy-kpi gk-yellow">
+              <div class="gk-lbl">Overall Floor Eff %</div>
+              <div class="gk-val" id="rankOverallEff">0.00%</div>
+              <div class="gk-sub">Daily Reminder: 11:00 AM</div>
+            </div>
+          </div>
+
+          <div class="d03-card">
+            <div class="sec-head-flex">
+              <span class="sec-ribbon ribbon-emerald">Line-to-Line Efficiency Ranking (01–33)</span>
+              <button class="btn-excel" onclick="downloadExcel('lineRankingBody', 'JL_Line_Ranking')">Export .XLS</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Rank</th><th>Floor</th><th>Line</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>Total SAH</th><th>Total W.H</th><th>Efficiency %</th></tr></thead>
+                <tbody id="lineRankingBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <canvas id="waPhotoCanvas" width="900" height="520" class="hidden"></canvas>
+          <canvas id="posterCanvas" width="1000" height="650" class="hidden"></canvas>
+        </section>
+
+        <!-- PAGE 16: MONTHLY BUYER-WISE REPORT -->
+        <section id="tab-buyerMonthly" class="tab-page hidden">
+          <div class="page-top no-print">
+            <div>
+              <h1 class="page-title">Monthly Buyer-Wise Report</h1>
+              <p class="page-sub">JL-BUYER-MONTHLY-2026 • Month-wise Production, SAH &amp; Efficiency %</p>
+            </div>
+            <div class="chip-row">
+              <input type="month" id="buyerRepMonth" onchange="renderBuyerMonthlyReport()" style="padding:7px 10px;border-radius:10px;border:1.5px solid #0891b2;font-weight:700;" />
+              <button class="btn-excel" onclick="downloadExcel('buyerMonthlyBody', 'JL_Monthly_Buyer_Report')">Export .XLS</button>
+            </div>
+          </div>
+          <div class="d03-card">
+            <div class="sec-ribbon ribbon-turquoise">Buyer Performance Bar Graph</div>
+            <div class="chart-rows-list" id="buyerMonthlyBars"></div>
+          </div>
+          <div class="d03-card">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Buyer</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>Total SAH</th><th>Total W.H</th><th>Avg Eff %</th></tr></thead>
+                <tbody id="buyerMonthlyBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 17: SUB-CON PRODUCTION TRACKING -->
+        <section id="tab-subCon" class="tab-page hidden">
+          <div class="page-top">
+            <div>
+              <h1 class="page-title">Sub-Con Production Tracking</h1>
+              <p class="page-sub">In-House vs Sub-Con Comparison (Saved locally in browser)</p>
+            </div>
+            <div class="chip-row">
+              <button class="btn-excel" onclick="downloadExcel('subConBody', 'JL_SubCon_Report')">Export .XLS</button>
+            </div>
+          </div>
+          <div class="d03-card">
+            <div class="sec-ribbon ribbon-amber">Add Sub-Con Entry</div>
+            <div class="grid-6">
+              <div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="scDate" /></div>
+              <div class="input-box"><span class="pill-lbl lbl-cyan">Party Name</span><input type="text" id="scParty" placeholder="Party / Factory" /></div>
+              <div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><input type="text" id="scBuyer" list="buyerListData" placeholder="Buyer" /></div>
+              <div class="input-box"><span class="pill-lbl lbl-rose">Style</span><input type="text" id="scStyle" placeholder="Style" /></div>
+              <div class="input-box"><span class="pill-lbl lbl-indigo">Operation</span><select id="scOp"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div>
+              <div class="input-box"><span class="pill-lbl lbl-teal">Qty (Pcs)</span><input type="number" id="scQty" placeholder="0" /></div>
+            </div>
+            <div class="btn-row"><button class="btn-primary-grad" onclick="addSubConEntry()">+ Save Sub-Con Entry</button></div>
+          </div>
+          <div class="kpi-3-strip">
+            <div class="glossy-kpi gk-emerald"><div class="gk-lbl">Total In-House Pcs</div><div class="gk-val" id="scInHouseTotal">0</div></div>
+            <div class="glossy-kpi gk-amber"><div class="gk-lbl">Total Sub-Con Pcs</div><div class="gk-val" id="scSubConTotal">0</div></div>
+            <div class="glossy-kpi gk-turquoise"><div class="gk-lbl">Combined Total</div><div class="gk-val" id="scGrandTotal">0</div></div>
+          </div>
+          <div class="d03-card">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>#</th><th>Date</th><th>Party</th><th>Buyer</th><th>Style</th><th>Op</th><th>Qty (Pcs)</th><th>Action</th></tr></thead>
+                <tbody id="subConBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -692,13 +807,18 @@
     const _operatorPin = ["1","2","3","4"].join("");
     const _adminPin = ["2","0","2","6"].join("");
     const _masterPin = ["9","9","9","9"].join("");
-    const OPERATOR_ALLOWED_TABS = ["entry","rawLog","smvView","linkingPerf","trimmingPerf","styleSummary","effGraph","chat","report3rd","report2nd"];
+    const OPERATOR_ALLOWED_TABS = ["entry","rawLog","smvView","linkingPerf","trimmingPerf","styleSummary","effGraph","chat","report3rd","report2nd","lineRanking","buyerMonthly","subCon"];
     const REG_STORAGE_KEY = "jl_tracker_registered_profile_v2";
     const HIDDEN_STYLES_KEY = "jl_tracker_completed_styles_v1";
+    const WA_TARGET_NUMBER = "8801961090363";
+    const SUBCON_KEY = "jl_tracker_subcon_v1";
 
     let accessLevel = null, isMasterMode = false, hideChatForSession = false;
     let currentUserName = "", chatTargetUser = "", adminDraftColors = [], hiddenStyleKeys = [], deletedSmvStack = [], deletedRawStack = [], editingRawIndex = null;
     let pendingRawEdits = {}, pendingAdds = 0, lastSeenDmCounts = {}, isSyncingSheet = false;
+    let subConEntries = [];
+    try { subConEntries = JSON.parse(localStorage.getItem(SUBCON_KEY) || "[]"); } catch (e) {}
+
     const LINES_01_TO_16 = Array.from({ length: 16 }, (_, i) => `Line-${String(i + 1).padStart(2, "0")}`);
     const LINES_17_TO_33 = Array.from({ length: 17 }, (_, i) => `Line-${String(i + 17).padStart(2, "0")}`);
     const getLineNumber = ln => { const m = String(ln || "").match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; };
@@ -903,6 +1023,9 @@
       renderOperationDetails("Linking"); renderOperationDetails("Trimming");
       renderEfficiencyGraph();
       renderFloorDualReports("3RD"); renderFloorDualReports("2ND");
+      if (document.getElementById("lineRankingBody")) renderLineRanking();
+      if (document.getElementById("buyerMonthlyBody")) renderBuyerMonthlyReport();
+      if (document.getElementById("subConBody")) renderSubCon();
       if (!hideChatForSession) renderChatView();
     }
 
@@ -913,7 +1036,6 @@
         const d = await callAppsScript({ action: "getAll", viewer: currentUserName });
         if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0 && pendingAdds === 0) {
           state.styles = d.styles || [];
-          // Normalize leading single-quote if Sheet returns plain-text date
           state.entries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
           applyChatPayload(d); saveCache(); syncDropdowns(); renderAllReports();
           syncBadge.textContent = "Sheet1 Live"; if (notify) showToast("Synced!");
@@ -1348,7 +1470,6 @@
 
         grandProd += totalProd; grandSAH += totalSAH; grandMP += totalMP; grandWH += totalWH;
 
-        // Minimum 4 rows per line; automatically expands if more than 4 styles exist
         const rowCount = Math.max(4, rows.length);
         for (let i = 0; i < rowCount; i++) {
           const item = rows[i];
@@ -1401,11 +1522,171 @@
       }
     }
 
+    // ==== NEW FEATURES: RANKING, MONTHLY BUYER, TOP PERFORMER, SUB-CON, WHATSAPP PHOTO, KEYBOARD SHORTCUTS ====
+    function renderLineRanking() {
+      const m = rankMonth.value || getTodayISO().slice(0, 7);
+      const map = {}, linkMap = {}, trimMap = {};
+      let totS = 0, totW = 0;
+
+      state.entries.forEach(e => {
+        if (!String(e.date || "").startsWith(m)) return;
+        const ln = e.line, op = String(e.operation || "").toLowerCase();
+        const s = +e.totalSAH || 0, w = +e.totalWH || 0, p = +e.totalProduction || 0;
+        totS += s; totW += w;
+        if (!map[ln]) map[ln] = { line: ln, l: 0, t: 0, s: 0, w: 0 };
+        map[ln].s += s; map[ln].w += w;
+        if (op === "linking" || op === "2nd linking") {
+          map[ln].l += p;
+          if (!linkMap[ln]) linkMap[ln] = { s: 0, w: 0 };
+          linkMap[ln].s += s; linkMap[ln].w += w;
+        }
+        if (op === "trimming" || op === "2nd trimming") {
+          map[ln].t += p;
+          if (!trimMap[ln]) trimMap[ln] = { s: 0, w: 0 };
+          trimMap[ln].s += s; trimMap[ln].w += w;
+        }
+      });
+
+      const list = Object.values(map).map(x => ({ ...x, eff: x.w > 0 ? (x.s / x.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff);
+      lineRankingBody.innerHTML = list.map((x, i) => `
+        <tr>
+          <td><strong>${i === 0 ? "🥇 " : i === 1 ? "🥈 " : i === 2 ? "🥉 " : ""}${i + 1}</strong></td>
+          <td>${getFloorLabel(x.line)}</td>
+          <td><strong>${escHtml(x.line)}</strong></td>
+          <td>${x.l}</td><td>${x.t}</td>
+          <td>${x.s.toFixed(2)}</td><td>${x.w.toFixed(2)}</td>
+          <td><strong>${x.eff.toFixed(2)}%</strong></td>
+        </tr>
+      `).join("") || `<tr><td colspan="8">No data for ${m}</td></tr>`;
+
+      const bestL = Object.entries(linkMap).map(([l, v]) => ({ l, eff: v.w > 0 ? (v.s / v.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff)[0];
+      const bestT = Object.entries(trimMap).map(([l, v]) => ({ l, eff: v.w > 0 ? (v.s / v.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff)[0];
+      topLinkLine.textContent = bestL ? bestL.l : "-";
+      topLinkEff.textContent = bestL ? bestL.eff.toFixed(2) + "%" : "0.00%";
+      topTrimLine.textContent = bestT ? bestT.l : "-";
+      topTrimEff.textContent = bestT ? bestT.eff.toFixed(2) + "%" : "0.00%";
+      rankOverallEff.textContent = (totW > 0 ? (totS / totW) * 100 : 0).toFixed(2) + "%";
+    }
+
+    function renderBuyerMonthlyReport() {
+      const m = buyerRepMonth.value || getTodayISO().slice(0, 7);
+      const map = {};
+      state.entries.forEach(e => {
+        if (!String(e.date || "").startsWith(m)) return;
+        const b = e.buyer || "Unknown", op = String(e.operation || "").toLowerCase();
+        if (!map[b]) map[b] = { b, l: 0, t: 0, s: 0, w: 0 };
+        map[b].s += +e.totalSAH || 0;
+        map[b].w += +e.totalWH || 0;
+        if (op === "linking" || op === "2nd linking") map[b].l += +e.totalProduction || 0;
+        if (op === "trimming" || op === "2nd trimming") map[b].t += +e.totalProduction || 0;
+      });
+      const list = Object.values(map).map(x => ({ ...x, eff: x.w > 0 ? (x.s / x.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff);
+      buyerMonthlyBody.innerHTML = list.map(x => `<tr><td><strong>${escHtml(x.b)}</strong></td><td>${x.l}</td><td>${x.t}</td><td>${x.s.toFixed(2)}</td><td>${x.w.toFixed(2)}</td><td><strong>${x.eff.toFixed(2)}%</strong></td></tr>`).join("") || `<tr><td colspan="6">No data for ${m}</td></tr>`;
+      buyerMonthlyBars.innerHTML = list.map(x => `<div class="eff-bar-item"><div class="eff-bar-label">${escHtml(x.b)}</div><div class="eff-bar-track"><div class="eff-bar-fill ${x.eff>=75?"bar-good":x.eff>=50?"bar-mid":"bar-low"}" style="width:${Math.min(100,x.eff).toFixed(1)}%"></div></div><div class="eff-bar-val">${x.eff.toFixed(1)}%</div></div>`).join("");
+    }
+
+    function downloadTopPerformerPoster() {
+      const c = document.getElementById("posterCanvas"), ctx = c.getContext("2d");
+      const m = rankMonth.value || getTodayISO().slice(0, 7);
+      const g = ctx.createLinearGradient(0, 0, 1000, 650);
+      g.addColorStop(0, "#064e3b"); g.addColorStop(1, "#0e7490");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 650);
+      ctx.strokeStyle = "#fde047"; ctx.lineWidth = 10; ctx.strokeRect(25, 25, 950, 600);
+      ctx.fillStyle = "#fde047"; ctx.textAlign = "center";
+      ctx.font = "bold 36px Segoe UI"; ctx.fillText("JL FASHION'S LIMITED", 500, 105);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px Segoe UI"; ctx.fillText(`MONTHLY TOP PERFORMERS — ${m}`, 500, 160);
+      ctx.fillStyle = "#a7f3d0"; ctx.font = "bold 32px Segoe UI";
+      ctx.fillText(`🥇 Best Linking Line: ${topLinkLine.textContent} (${topLinkEff.textContent})`, 500, 300);
+      ctx.fillText(`🥇 Best Trimming Line: ${topTrimLine.textContent} (${topTrimEff.textContent})`, 500, 380);
+      ctx.fillStyle = "#fef08a"; ctx.font = "bold 26px Segoe UI";
+      ctx.fillText(`Overall Floor Efficiency: ${rankOverallEff.textContent}`, 500, 480);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "20px Segoe UI"; ctx.fillText("Keep up the great teamwork!", 500, 560);
+      const a = document.createElement("a"); a.download = `JL_Top_Performers_${m}.png`; a.href = c.toDataURL("image/png"); a.click();
+      showToast("Top Performer Poster downloaded!");
+    }
+
+    function generateWaEfficiencyPhoto(openWa = true) {
+      const dt = entryDate.value || getTodayISO();
+      const dayRows = state.entries.filter(e => e.date === dt);
+      const lP = dayRows.filter(e => String(e.operation||"").toLowerCase().includes("linking")).reduce((a,r)=>a+(+r.totalProduction||0),0);
+      const tP = dayRows.filter(e => String(e.operation||"").toLowerCase().includes("trimming")).reduce((a,r)=>a+(+r.totalProduction||0),0);
+      const totS = dayRows.reduce((a,r)=>a+(+r.totalSAH||0),0);
+      const totW = dayRows.reduce((a,r)=>a+(+r.totalWH||0),0);
+      const ovEff = totW > 0 ? (totS / totW) * 100 : 0;
+
+      const c = document.getElementById("waPhotoCanvas"), ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 900, 520);
+      g.addColorStop(0, "#065f46"); g.addColorStop(1, "#0284c7");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 520);
+      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+      ctx.font = "bold 34px Segoe UI"; ctx.fillText("JL Fashion's Limited — Overall Efficiency", 450, 80);
+      ctx.fillStyle = "#fde047"; ctx.font = "bold 24px Segoe UI"; ctx.fillText(`Date: ${dt}  |  Generated at 11:00 AM Report`, 450, 125);
+      ctx.fillStyle = "#ecfdf5"; ctx.font = "bold 64px Segoe UI"; ctx.fillText(`${ovEff.toFixed(2)}%`, 450, 240);
+      ctx.font = "bold 24px Segoe UI"; ctx.fillText("OVERALL EFFICIENCY", 450, 280);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px Segoe UI";
+      ctx.fillText(`Linking: ${lP} Pcs   |   Trimming: ${tP} Pcs`, 450, 360);
+      ctx.fillText(`Total SAH: ${totS.toFixed(2)}   |   Total W.H: ${totW.toFixed(2)}`, 450, 410);
+      const a = document.createElement("a"); a.download = `JL_Overall_Eff_${dt}.png`; a.href = c.toDataURL("image/png"); a.click();
+      showToast("Photo downloaded! Attach it in WhatsApp.");
+      if (openWa) {
+        const msg = encodeURIComponent(`JL Fashion's Limited (${dt})\nOverall Efficiency: ${ovEff.toFixed(2)}%\nLinking: ${lP} Pcs | Trimming: ${tP} Pcs\n(Attached Overall Efficiency Photo)`);
+        window.open(`https://wa.me/${WA_TARGET_NUMBER}?text=${msg}`, "_blank");
+      }
+    }
+
+    let lastWaRemindDate = "";
+    setInterval(() => {
+      const now = new Date();
+      const today = getTodayISO();
+      if (now.getHours() === 11 && now.getMinutes() === 0 && lastWaRemindDate !== today) {
+        lastWaRemindDate = today;
+        if (confirm("সকাল ১১:০০টা বেজেছে! 01961090363 নম্বরে আজকের Overall Efficiency-এর ফটো WhatsApp-এ পাঠাবেন?")) {
+          generateWaEfficiencyPhoto(true);
+        }
+      }
+    }, 30000);
+
+    function addSubConEntry() {
+      const d = scDate.value, party = scParty.value.trim(), buyer = scBuyer.value.trim(), style = scStyle.value.trim(), op = scOp.value, qty = +scQty.value || 0;
+      if (!d || !party || !style || qty <= 0) return showToast("Fill Party, Style & Qty");
+      subConEntries.push({ date: d, party, buyer, style, op, qty });
+      localStorage.setItem(SUBCON_KEY, JSON.stringify(subConEntries));
+      scParty.value = scStyle.value = scQty.value = "";
+      renderSubCon();
+      showToast("Sub-Con entry saved!");
+    }
+    function deleteSubCon(i) {
+      subConEntries.splice(i, 1);
+      localStorage.setItem(SUBCON_KEY, JSON.stringify(subConEntries));
+      renderSubCon();
+    }
+    function renderSubCon() {
+      const inH = state.entries.reduce((a, r) => a + (+r.totalProduction || 0), 0);
+      const subT = subConEntries.reduce((a, r) => a + (+r.qty || 0), 0);
+      scInHouseTotal.textContent = inH.toLocaleString();
+      scSubConTotal.textContent = subT.toLocaleString();
+      scGrandTotal.textContent = (inH + subT).toLocaleString();
+      subConBody.innerHTML = subConEntries.map((r, i) => `<tr><td>${i+1}</td><td>${escHtml(r.date)}</td><td>${escHtml(r.party)}</td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td>${escHtml(r.op)}</td><td><strong>${r.qty}</strong></td><td><button class="btn-del" onclick="deleteSubCon(${i})">Del</button></td></tr>`).join("") || `<tr><td colspan="8">No Sub-Con entries yet</td></tr>`;
+    }
+
+    document.addEventListener("keydown", e => {
+      const entryTabVisible = !document.getElementById("tab-entry")?.classList.contains("hidden");
+      if (!entryTabVisible) return;
+      if (e.ctrlKey && e.key.toLowerCase() === "s") { e.preventDefault(); submitProductionEntry(); }
+      if (e.ctrlKey && e.key.toLowerCase() === "q") { e.preventDefault(); resetEntryForm(true); showToast("Form cleared (Ctrl+Q)"); }
+      if (e.key === "Enter" && ["INPUT", "SELECT"].includes(e.target.tagName)) {
+        const fields = Array.from(document.querySelectorAll("#tab-entry input, #tab-entry select"));
+        const idx = fields.indexOf(e.target);
+        if (idx >= 0 && idx < fields.length - 1) { e.preventDefault(); fields[idx + 1].focus(); }
+      }
+    });
+
     try { hiddenStyleKeys = JSON.parse(localStorage.getItem(HIDDEN_STYLES_KEY) || "[]"); } catch (e) {}
     if (hiddenStyleKeys.length) btnRestoreHiddenStyles.classList.remove("hidden");
     initAuthScreen(); initLineDropdowns();
     const tIso = getTodayISO();
-    entryDate.value = rawDate.value = rep3Date.value = rep2Date.value = tIso;
+    entryDate.value = rawDate.value = rep3Date.value = rep2Date.value = scDate.value = tIso;
+    rankMonth.value = buyerRepMonth.value = tIso.slice(0, 7);
     loadCache();
     setInterval(() => { if (currentUserName && !hideChatForSession) pollChatInstant(); }, 1500);
     setInterval(() => { if (currentUserName) { fetchSheetData(false); sendHeartbeat(); } }, 6000);
