@@ -25,38 +25,10 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
     html, body { width: 100%; max-width: 100vw; overflow-x: hidden; background: var(--aurora-bg); background-attachment: fixed; color: var(--text-main); min-height: 100dvh; }
-
-    /* Clean, Fast Page Switch (No Wave / No Blur) */
-    .tab-page.page-enter-anim {
-      animation: cleanPageIn 0.18s ease-out both;
-    }
-    @keyframes cleanPageIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    /* Live Digital Clock in Top-Right Corner on All Pages */
-    .corner-clock {
-      position: fixed;
-      top: 12px;
-      right: 14px;
-      z-index: 900;
-      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
-      color: #ffffff;
-      border: 1.5px solid #6ee7b7;
-      border-radius: 12px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
-      font-variant-numeric: tabular-nums;
-      pointer-events: none;
-    }
-    @media (max-width: 820px) {
-      .corner-clock { top: 54px; right: 10px; font-size: 11px; padding: 4px 9px; }
-    }
-
+    .tab-page.page-enter-anim { animation: cleanPageIn 0.18s ease-out both; }
+    @keyframes cleanPageIn { from { opacity: 0; } to { opacity: 1; } }
+    .corner-clock { position: fixed; top: 12px; right: 14px; z-index: 900; background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%); color: #ffffff; border: 1.5px solid #6ee7b7; border-radius: 12px; padding: 6px 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.8px; box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28); font-variant-numeric: tabular-nums; pointer-events: none; }
+    @media (max-width: 820px) { .corner-clock { top: 54px; right: 10px; font-size: 11px; padding: 4px 9px; } }
     .birds-sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
     .bird-wrap { position: absolute; left: -90px; animation: flyAcross linear infinite; }
     .bird-1 { top: 13%; animation-duration: 13s; } .bird-2 { top: 23%; animation-duration: 16s; animation-delay: 3.5s; transform: scale(0.84); } .bird-3 { top: 18%; animation-duration: 14.5s; animation-delay: 7s; transform: scale(0.72); }
@@ -80,47 +52,13 @@
     .online-pill { background: #ecfeff; color: #0e7490; border: 1px solid #67e8f9; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; }
     .sidebar-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #047857; padding: 0 6px 4px; }
     .nav-stack { display: flex; flex-direction: column; gap: 2px; }
-
-    /* Sidebar Page List Click Animation (Clean Ripple + Soft Press + Active Glow) */
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      border: 1px solid transparent;
-      background: rgba(240,253,250,0.85);
-      color: #1e293b;
-      padding: 5px 10px;
-      border-radius: 9px;
-      font-size: 11.2px;
-      font-weight: 700;
-      cursor: pointer;
-      line-height: 1.2;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.22s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.22s ease;
-    }
+    .nav-btn { width: 100%; text-align: left; border: 1px solid transparent; background: rgba(240,253,250,0.85); color: #1e293b; padding: 5px 10px; border-radius: 9px; font-size: 11.2px; font-weight: 700; cursor: pointer; line-height: 1.2; position: relative; overflow: hidden; transition: background 0.22s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.22s ease; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .nav-btn:hover { transform: translateX(3px); }
     .nav-btn:active { transform: scale(0.96); }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #059669, #0d9488, #06b6d4);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
-      transform: translateX(3px);
-    }
-    .nav-ripple {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
-      transform: scale(0);
-      animation: navRippleAnim 0.45s ease-out forwards;
-      pointer-events: none;
-    }
-    @keyframes navRippleAnim {
-      to {
-        transform: scale(3.2);
-        opacity: 0;
-      }
-    }
-
+    .nav-btn.active { background: linear-gradient(135deg, #059669, #0d9488, #06b6d4); color: #fff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); transform: translateX(3px); }
+    .nav-ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.55); transform: scale(0); animation: navRippleAnim 0.45s ease-out forwards; pointer-events: none; }
+    @keyframes navRippleAnim { to { transform: scale(3.2); opacity: 0; } }
+    .unread-badge { background: #e11d48; color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 10px; font-weight: 900; line-height: 1.2; }
     .sidebar-footer { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 6px; }
     .sync-pill-box { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: #047857; }
     .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
@@ -218,141 +156,46 @@
     .chat-bubble.other { align-self: flex-start; background: #fff; border: 1.5px solid #67e8f9; }
     .chat-bubble audio { max-width: 220px; height: 34px; margin-top: 4px; border-radius: 8px; }
     .chat-meta { font-size: 10px; opacity: 0.85; margin-bottom: 2px; font-weight: 700; }
+    .chat-seen-tag { font-size: 10px; opacity: 0.88; margin-top: 3px; text-align: right; font-weight: 700; }
     .chat-send-row { display: flex; gap: 8px; align-items: center; } .chat-send-row input { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; outline: none; }
     .btn-voice { background: linear-gradient(135deg, #0891b2, #0d9488); color: #fff; border: none; border-radius: 12px; padding: 10px 13px; font-size: 15px; font-weight: 800; cursor: pointer; transition: all 0.2s ease; }
     .btn-voice.recording { background: linear-gradient(135deg, #e11d48, #ef4444); animation: recPulse 1s infinite; }
     @keyframes recPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-
     #tab-admin .split-grid { grid-template-columns: 1fr; }
-    #adminStyleBody td, #smvViewBody td {
-      white-space: normal !important;
-      word-break: break-word;
-      vertical-align: middle;
-    }
-    #adminStyleBody td:nth-child(3), #smvViewBody td:nth-child(4) {
-      max-width: 240px;
-      min-width: 120px;
-      line-height: 1.35;
-    }
-    #tab-admin table th:last-child,
-    #tab-admin table td:last-child {
-      position: sticky;
-      right: 0;
-      z-index: 3;
-      background: #f0fdf4 !important;
-      border-left: 2px solid #6ee7b7;
-      box-shadow: -4px 0 8px rgba(15, 23, 42, 0.08);
-      white-space: nowrap !important;
-    }
-    #tab-admin table th:last-child {
-      background: linear-gradient(90deg, #0d9488, #06b6d4) !important;
-      color: #ffffff !important;
-      z-index: 4;
-    }
-
-    .smv-compact-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    @media (max-width: 720px) {
-      .smv-compact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
+    #adminStyleBody td, #smvViewBody td { white-space: normal !important; word-break: break-word; vertical-align: middle; }
+    #adminStyleBody td:nth-child(3), #smvViewBody td:nth-child(4) { max-width: 240px; min-width: 120px; line-height: 1.35; }
+    #tab-admin table th:last-child, #tab-admin table td:last-child { position: sticky; right: 0; z-index: 3; background: #f0fdf4 !important; border-left: 2px solid #6ee7b7; box-shadow: -4px 0 8px rgba(15, 23, 42, 0.08); white-space: nowrap !important; }
+    #tab-admin table th:last-child { background: linear-gradient(90deg, #0d9488, #06b6d4) !important; color: #ffffff !important; z-index: 4; }
+    .smv-compact-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 720px) { .smv-compact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .jl-report-sheet { background: #fff; padding: 14px; border-radius: 14px; border: 1px solid #93c5fd; text-align: center; }
     .jl-report-title { font-size: 19px; font-weight: 900; color: #1e3a8a; }
     .jl-report-addr { font-size: 11.5px; font-weight: 700; color: #1e40af; margin: 2px 0; }
     .jl-report-sub { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
     .jl-report-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #1e3a8a; padding: 0 4px 6px; }
-    .jl-fmt-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      border: 2px solid #1e3a8a;
-      font-size: 11.5px;
-    }
-    .jl-fmt-table th {
-      background: #dbeafe !important;
-      color: #1e3a8a !important;
-      border: 1px solid #1e3a8a;
-      padding: 6px 4px;
-      font-weight: 800;
-      white-space: normal !important;
-      word-break: break-word;
-      line-height: 1.25;
-      vertical-align: middle;
-    }
-    .jl-fmt-table td {
-      border-left: 1px solid #1e3a8a;
-      border-right: 1px solid #1e3a8a;
-      padding: 4px 4px;
-      background: #ffffff !important;
-      color: #0f172a;
-      white-space: normal;
-      word-break: break-word;
-      line-height: 1.25;
-    }
+    .jl-fmt-table { width: 100%; border-collapse: collapse; table-layout: fixed; border: 2px solid #1e3a8a; font-size: 11.5px; }
+    .jl-fmt-table th { background: #dbeafe !important; color: #1e3a8a !important; border: 1px solid #1e3a8a; padding: 6px 4px; font-weight: 800; white-space: normal !important; word-break: break-word; line-height: 1.25; vertical-align: middle; }
+    .jl-fmt-table td { border-left: 1px solid #1e3a8a; border-right: 1px solid #1e3a8a; padding: 4px 4px; background: #ffffff !important; color: #0f172a; white-space: normal; word-break: break-word; line-height: 1.25; }
     .jl-fmt-table tr.jl-sub-row td { border-bottom: 1px dotted #3b82f6; }
     .jl-fmt-table tr.jl-block-end td { border-bottom: 1.5px solid #1e3a8a !important; }
     .jl-fmt-table td.jl-merged { border-bottom: 1.5px solid #1e3a8a !important; font-weight: 800; vertical-align: middle; }
     .jl-fmt-table tr.jl-grand-row td { background: #dbeafe !important; color: #1e3a8a !important; font-weight: 900; border: 1.5px solid #1e3a8a !important; padding: 6px 4px; }
     .jl-fmt-table td.jl-overall-eff { background: #e0f2fe !important; color: #0369a1 !important; font-weight: 900; border-bottom: 1.5px solid #1e3a8a !important; vertical-align: middle; }
-
-    .jl-fmt-table th.col-line,  .jl-fmt-table td.col-line  { width: 7%; }
-    .jl-fmt-table th.col-buyer, .jl-fmt-table td.col-buyer { width: 10%; }
-    .jl-fmt-table th.col-style, .jl-fmt-table td.col-style { width: 15%; }
-    .jl-fmt-table th.col-smv,   .jl-fmt-table td.col-smv   { width: 5.5%; }
-    .jl-fmt-table th.col-prod,  .jl-fmt-table td.col-prod  { width: 7%; }
-    .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { width: 7.5%; }
-    .jl-fmt-table th.col-sah,   .jl-fmt-table td.col-sah   { width: 6%; }
-    .jl-fmt-table th.col-tsah,  .jl-fmt-table td.col-tsah  { width: 6.5%; }
-    .jl-fmt-table th.col-mp,    .jl-fmt-table td.col-mp    { width: 5%; }
-    .jl-fmt-table th.col-twh,   .jl-fmt-table td.col-twh   { width: 6.5%; }
-    .jl-fmt-table th.col-eff,   .jl-fmt-table td.col-eff   { width: 7%; }
-    .jl-fmt-table th.col-oeff,  .jl-fmt-table td.col-oeff  { width: 7%; }
-    .jl-fmt-table th.col-rem,   .jl-fmt-table td.col-rem   { width: 10%; }
-
+    .jl-fmt-table th.col-line, .jl-fmt-table td.col-line { width: 7%; } .jl-fmt-table th.col-buyer, .jl-fmt-table td.col-buyer { width: 10%; } .jl-fmt-table th.col-style, .jl-fmt-table td.col-style { width: 15%; } .jl-fmt-table th.col-smv, .jl-fmt-table td.col-smv { width: 5.5%; } .jl-fmt-table th.col-prod, .jl-fmt-table td.col-prod { width: 7%; } .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { width: 7.5%; } .jl-fmt-table th.col-sah, .jl-fmt-table td.col-sah { width: 6%; } .jl-fmt-table th.col-tsah, .jl-fmt-table td.col-tsah { width: 6.5%; } .jl-fmt-table th.col-mp, .jl-fmt-table td.col-mp { width: 5%; } .jl-fmt-table th.col-twh, .jl-fmt-table td.col-twh { width: 6.5%; } .jl-fmt-table th.col-eff, .jl-fmt-table td.col-eff { width: 7%; } .jl-fmt-table th.col-oeff, .jl-fmt-table td.col-oeff { width: 7%; } .jl-fmt-table th.col-rem, .jl-fmt-table td.col-rem { width: 10%; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 950; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { width: 100%; max-width: 460px; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid #10b981; text-align: center; }
     .modal-title { font-size: 16px; font-weight: 900; color: #064e3b; } .modal-sub { font-size: 12px; color: #475569; margin: 4px 0 14px; }
     .hidden { display: none !important; }
     .toast { position: fixed; bottom: 72px; right: 16px; left: 16px; max-width: 380px; margin-left: auto; background: var(--grad-emerald); color: #fff; padding: 12px 16px; border-radius: 13px; font-size: 13px; font-weight: 700; text-align: center; z-index: 999; opacity: 0; transform: translateY(10px); transition: all 0.22s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
-
     @media (max-width: 1200px) { .split-grid, .chat-layout { grid-template-columns: 1fr; } .grid-6, .grid-5, .kpi-5-strip { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 820px) {
-      .workspace-layout { flex-direction: column; } .mobile-bar { display: flex; } .mobile-bottom-nav { display: grid; }
-      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-105%); transition: transform 0.24s ease; }
-      .sidebar.open { transform: translateX(0); } .sidebar-backdrop.open { display: block; }
-      .main-area { padding: 44px 10px 84px; } .kpi-3-strip { grid-template-columns: repeat(3, 1fr); gap: 7px; }
-      .grid-6, .grid-5, .grid-4, .grid-3, .kpi-5-strip, .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .eff-bar-item { grid-template-columns: 82px 1fr 62px; gap: 6px; }
-    }
-
+    @media (max-width: 820px) { .workspace-layout { flex-direction: column; } .mobile-bar { display: flex; } .mobile-bottom-nav { display: grid; } .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-105%); transition: transform 0.24s ease; } .sidebar.open { transform: translateX(0); } .sidebar-backdrop.open { display: block; } .main-area { padding: 44px 10px 84px; } .kpi-3-strip { grid-template-columns: repeat(3, 1fr); gap: 7px; } .grid-6, .grid-5, .grid-4, .grid-3, .kpi-5-strip, .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .eff-bar-item { grid-template-columns: 82px 1fr 62px; gap: 6px; } }
     @page { size: A4 portrait; margin: 6mm; }
-    @media print {
-      html, body { background: #ffffff !important; width: 100% !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .sidebar, .mobile-bar, .mobile-bottom-nav, .corner-clock, .birds-sky, .no-print, .print-hidden { display: none !important; }
-      .workspace-layout, .main-area { display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
-      .d03-card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
-      .jl-report-sheet { border: none !important; padding: 0 !important; width: 100% !important; page-break-after: always; }
-      .jl-report-sheet:last-of-type { page-break-after: auto; }
-      .table-scroll { overflow: visible !important; border: none !important; }
-      .jl-fmt-table { min-width: 100% !important; width: 100% !important; font-size: 7.5px !important; table-layout: fixed; }
-      .jl-fmt-table th { padding: 3px 2px !important; font-size: 7px !important; white-space: normal !important; line-height: 1.15; }
-      .jl-fmt-table td { padding: 2px 2px !important; font-size: 7px !important; word-break: break-word; line-height: 1.15; }
-      .jl-report-title { font-size: 14px !important; }
-      .jl-report-addr { font-size: 9px !important; }
-      .jl-report-sub { font-size: 10px !important; margin-bottom: 3px !important; }
-      .jl-report-meta { font-size: 9.5px !important; padding-bottom: 3px !important; }
-    }
+    @media print { html, body { background: #ffffff !important; width: 100% !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .sidebar, .mobile-bar, .mobile-bottom-nav, .corner-clock, .birds-sky, .no-print, .print-hidden { display: none !important; } .workspace-layout, .main-area { display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important; } .d03-card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; } .jl-report-sheet { border: none !important; padding: 0 !important; width: 100% !important; page-break-after: always; } .jl-report-sheet:last-of-type { page-break-after: auto; } .table-scroll { overflow: visible !important; border: none !important; } .jl-fmt-table { min-width: 100% !important; width: 100% !important; font-size: 7.5px !important; table-layout: fixed; } .jl-fmt-table th { padding: 3px 2px !important; font-size: 7px !important; white-space: normal !important; line-height: 1.15; } .jl-fmt-table td { padding: 2px 2px !important; font-size: 7px !important; word-break: break-word; line-height: 1.15; } .jl-report-title { font-size: 14px !important; } .jl-report-addr { font-size: 9px !important; } .jl-report-sub { font-size: 10px !important; margin-bottom: 3px !important; } .jl-report-meta { font-size: 9.5px !important; padding-bottom: 3px !important; } }
   </style>
 </head>
 <body>
-  <!-- Live Digital Clock (All Pages Corner) -->
   <div class="corner-clock" id="cornerClock">00:00:00 AM</div>
-
   <div class="birds-sky">
     <div class="bird-wrap bird-1"><svg width="54" height="36" viewBox="0 0 54 36" fill="none"><path d="M24 20 C16 7, 6 7, 2 14 C10 14, 17 17, 24 20 Z" fill="#059669"/><path d="M24 20 C32 6, 44 6, 50 13 C41 13, 33 17, 24 20 Z" fill="#10b981"/><ellipse cx="25" cy="21" rx="7" ry="3.2" fill="#064e3b"/></svg></div>
     <div class="bird-wrap bird-2"><svg width="54" height="36" viewBox="0 0 54 36" fill="none"><path d="M24 20 C16 7, 6 7, 2 14 C10 14, 17 17, 24 20 Z" fill="#0891b2"/><path d="M24 20 C32 6, 44 6, 50 13 C41 13, 33 17, 24 20 Z" fill="#22d3ee"/><ellipse cx="25" cy="21" rx="7" ry="3.2" fill="#155e75"/></svg></div>
@@ -408,7 +251,7 @@
             <button class="nav-btn" data-tab="linkingDetails" onclick="switchTab('linkingDetails')">9. Linking Production Details</button>
             <button class="nav-btn" data-tab="trimmingDetails" onclick="switchTab('trimmingDetails')">10. Trimming Production Details</button>
             <button class="nav-btn" data-tab="effGraph" onclick="switchTab('effGraph')">11. Efficiency Graph</button>
-            <button class="nav-btn" data-tab="chat" id="navChatBtn" onclick="switchTab('chat')">12. Group &amp; Private Chat (<span id="menuOnlineNum">1</span> Online)</button>
+            <button class="nav-btn" data-tab="chat" id="navChatBtn" onclick="switchTab('chat')"><span>12. Group &amp; Private Chat (<span id="menuOnlineNum">1</span> Online)</span><span class="unread-badge hidden" id="navUnreadBadge">0</span></button>
             <button class="nav-btn" data-tab="report3rd" onclick="switchTab('report3rd')">13. 3rd Floor Report (01–16)</button>
             <button class="nav-btn" data-tab="report2nd" onclick="switchTab('report2nd')">14. 2nd Floor Report (17–33)</button>
             <button class="nav-btn" data-tab="lineRanking" onclick="switchTab('lineRanking')">15. Ranking &amp; Top Performer</button>
@@ -459,14 +302,7 @@
 
         <!-- PAGE 2 -->
         <section id="tab-rawLog" class="tab-page hidden">
-          <div class="page-top">
-            <div><h1 class="page-title">Daily Raw Entry Log</h1><p class="page-sub">Edit or Delete any entry • Auto-syncs to Google Sheet</p></div>
-            <div class="chip-row">
-              <span class="chip-cyan" id="rawCountBadge">0 Rows</span>
-              <button type="button" class="btn-undo hidden" id="btnUndoDeletedRaw" onclick="undoDeleteRawRow()">↩ Undo Delete</button>
-              <button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Download Excel</button>
-            </div>
-          </div>
+          <div class="page-top"><div><h1 class="page-title">Daily Raw Entry Log</h1><p class="page-sub">Edit or Delete any entry • Auto-syncs to Google Sheet</p></div><div class="chip-row"><span class="chip-cyan" id="rawCountBadge">0 Rows</span><button type="button" class="btn-undo hidden" id="btnUndoDeletedRaw" onclick="undoDeleteRawRow()">↩ Undo Delete</button><button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Download Excel</button></div></div>
           <div class="d03-card"><div class="grid-6"><div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="rawDate" onchange="renderRawLog()" /></div><div class="input-box"><span class="pill-lbl lbl-teal">Floor</span><select id="rawFloor" onchange="renderRawLog()"><option value="ALL">All Floors</option><option value="3RD">3rd Floor (01–16)</option><option value="2ND">2nd Floor (17–33)</option></select></div><div class="input-box"><span class="pill-lbl lbl-indigo">Line</span><select id="rawLine" onchange="renderRawLog()"></select></div><div class="input-box"><span class="pill-lbl lbl-cyan">Operation</span><select id="rawOp" onchange="renderRawLog()"><option value="ALL">All Ops</option><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div><div class="input-box"><span class="pill-lbl lbl-yellow">Search</span><input type="text" id="rawSearch" oninput="renderRawLog()" placeholder="Search..." /></div><div class="input-box" style="justify-content:end;"><button class="btn-ghost" onclick="resetRawLogFilter()">Reset</button></div></div></div>
           <div class="d03-card"><div class="table-scroll"><table><thead><tr><th>#</th><th>Date</th><th>Floor</th><th>Op</th><th>Line</th><th>Buyer</th><th>Style</th><th>Color</th><th>SMV</th><th>Prod</th><th>SAH</th><th>Total W.H</th><th>MP</th><th>W.H</th><th>Eff %</th><th>Sub MP</th><th>Sub W.H</th><th>Action</th></tr></thead><tbody id="rawLogBody"></tbody></table></div></div>
         </section>
@@ -529,13 +365,7 @@
               <div class="btn-row"><button class="btn-mint-grad" onclick="saveAdminSMV()">Save SMV</button><button class="btn-ghost" onclick="clearAdminForm()">Clear</button></div>
             </div>
             <div class="d03-card">
-              <div class="sec-head-flex">
-                <input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search..." style="padding:8px;border-radius:10px;border:1.5px solid #cbd5e1;" />
-                <div class="chip-row">
-                  <button type="button" class="btn-undo hidden" id="btnUndoDeletedSmv" onclick="undoDeleteStyle()">↩ Undo Delete</button>
-                  <button class="btn-excel" onclick="downloadExcel('adminStyleBody', 'JL_SMV_Database')">Excel</button>
-                </div>
-              </div>
+              <div class="sec-head-flex"><input type="text" id="adminSearch" oninput="renderAdminView()" placeholder="Search..." style="padding:8px;border-radius:10px;border:1.5px solid #cbd5e1;" /><div class="chip-row"><button type="button" class="btn-undo hidden" id="btnUndoDeletedSmv" onclick="undoDeleteStyle()">↩ Undo Delete</button><button class="btn-excel" onclick="downloadExcel('adminStyleBody', 'JL_SMV_Database')">Excel</button></div></div>
               <div class="folder-grid" id="adminFoldersGrid"></div>
               <div id="adminFolderHeading" style="font-weight:800;margin-bottom:8px;">All Buyer Styles</div>
               <div class="table-scroll"><table><thead><tr><th>Buyer</th><th>Style</th><th>Colors</th><th>Link</th><th>Trim</th><th>2nd L</th><th>2nd T</th><th>Updated</th><th>Action</th></tr></thead><tbody id="adminStyleBody"></tbody></table></div>
@@ -580,16 +410,17 @@
         <!-- PAGE 12: GROUP CHAT + PRIVATE CHAT + VOICE MESSAGE + NOTIFICATION -->
         <section id="tab-chat" class="tab-page hidden">
           <div class="page-top">
-            <div><h1 class="page-title">Group &amp; Private Chat</h1><p class="page-sub">Public Group Chat • 1-to-1 Private Chat • Voice Message • Phone Notification</p></div>
+            <div><h1 class="page-title">Group &amp; Private Chat</h1><p class="page-sub">Public Group Chat • 1-to-1 Private Chat • Voice Message • Seen Receipts • Phone Notification</p></div>
             <div class="chip-row">
               <button class="btn-ghost" id="btnEnableNotif" onclick="requestChatNotificationPermission()" style="padding:5px 11px;font-size:11.5px;">🔔 Enable Notifications</button>
+              <span class="chip-yellow" id="chatUnreadBadge">Unread: 0</span>
               <span class="chip-cyan" id="chatOnlineBadge">Online: 1</span>
               <span class="chip-mint" id="chatTargetBadge">🌐 Public Group Chat</span>
             </div>
           </div>
           <div class="d03-card">
             <div class="chat-layout">
-              <div class="chat-users-panel"><strong style="display:block;font-size:13px;color:#064e3b;margin-bottom:8px;">Groups &amp; Contacts</strong><div id="chatUsersList"></div></div>
+              <div class="chat-users-panel"><strong style="display:block;font-size:13px;color:#064e3b;margin-bottom:8px;">Groups &amp; Contacts (Online First)</strong><div id="chatUsersList"></div></div>
               <div class="chat-box-panel">
                 <div class="quick-chips-bar">
                   <button class="q-chip-btn" onclick="sendQuickChat('Entry Done!')">Entry Done!</button>
@@ -610,231 +441,45 @@
 
         <!-- PAGE 13 -->
         <section id="tab-report3rd" class="tab-page hidden">
-          <div class="page-top no-print">
-            <div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff % • Remarks</p></div>
-            <div class="chip-row">
-              <input type="date" id="rep3Date" onchange="renderFloorDualReports('3RD')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" />
-              <button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking</button>
-              <button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming</button>
-              <button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button>
-            </div>
-          </div>
-
-          <div class="d03-card jl-report-sheet" id="sheet3Link">
-            <div class="sec-head-flex no-print">
-              <span class="sec-ribbon ribbon-emerald">3rd Floor — Linking</span>
-              <div class="chip-row">
-                <button class="btn-excel" onclick="downloadExcel('body3Link', 'JL_3rd_Floor_Linking')">Excel</button>
-                <button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking Only</button>
-              </div>
-            </div>
-            <div class="jl-report-title">JL Fashion's Limited</div>
-            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
-            <div class="jl-report-sub">Daily Production Report-Linking</div>
-            <div class="jl-report-meta"><span id="meta3LinkDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div>
-            <div class="table-scroll" style="border:none;">
-              <table class="jl-fmt-table">
-                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
-                <tbody id="body3Link"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="d03-card jl-report-sheet" id="sheet3Trim">
-            <div class="sec-head-flex no-print">
-              <span class="sec-ribbon ribbon-turquoise">3rd Floor — Trimming</span>
-              <div class="chip-row">
-                <button class="btn-excel" onclick="downloadExcel('body3Trim', 'JL_3rd_Floor_Trimming')">Excel</button>
-                <button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming Only</button>
-              </div>
-            </div>
-            <div class="jl-report-title">JL Fashion's Limited</div>
-            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
-            <div class="jl-report-sub">Daily Production Report-Trimming</div>
-            <div class="jl-report-meta"><span id="meta3TrimDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div>
-            <div class="table-scroll" style="border:none;">
-              <table class="jl-fmt-table">
-                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
-                <tbody id="body3Trim"></tbody>
-              </table>
-            </div>
-          </div>
+          <div class="page-top no-print"><div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff % • Remarks</p></div><div class="chip-row"><input type="date" id="rep3Date" onchange="renderFloorDualReports('3RD')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" /><button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking</button><button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming</button><button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
+          <div class="d03-card jl-report-sheet" id="sheet3Link"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-emerald">3rd Floor — Linking</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('body3Link', 'JL_3rd_Floor_Linking')">Excel</button><button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="meta3LinkDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body3Link"></tbody></table></div></div>
+          <div class="d03-card jl-report-sheet" id="sheet3Trim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-turquoise">3rd Floor — Trimming</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('body3Trim', 'JL_3rd_Floor_Trimming')">Excel</button><button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="meta3TrimDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body3Trim"></tbody></table></div></div>
         </section>
 
         <!-- PAGE 14 -->
         <section id="tab-report2nd" class="tab-page hidden">
-          <div class="page-top no-print">
-            <div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff % • Remarks</p></div>
-            <div class="chip-row">
-              <input type="date" id="rep2Date" onchange="renderFloorDualReports('2ND')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #4f46e5;font-weight:700;" />
-              <button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking</button>
-              <button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming</button>
-              <button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button>
-            </div>
-          </div>
-
-          <div class="d03-card jl-report-sheet" id="sheet2Link">
-            <div class="sec-head-flex no-print">
-              <span class="sec-ribbon ribbon-indigo">2nd Floor — Linking</span>
-              <div class="chip-row">
-                <button class="btn-excel" onclick="downloadExcel('body2Link', 'JL_2nd_Floor_Linking')">Excel</button>
-                <button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking Only</button>
-              </div>
-            </div>
-            <div class="jl-report-title">JL Fashion's Limited</div>
-            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
-            <div class="jl-report-sub">Daily Production Report-Linking</div>
-            <div class="jl-report-meta"><span id="meta2LinkDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div>
-            <div class="table-scroll" style="border:none;">
-              <table class="jl-fmt-table">
-                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
-                <tbody id="body2Link"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="d03-card jl-report-sheet" id="sheet2Trim">
-            <div class="sec-head-flex no-print">
-              <span class="sec-ribbon ribbon-amber">2nd Floor — Trimming</span>
-              <div class="chip-row">
-                <button class="btn-excel" onclick="downloadExcel('body2Trim', 'JL_2nd_Floor_Trimming')">Excel</button>
-                <button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming Only</button>
-              </div>
-            </div>
-            <div class="jl-report-title">JL Fashion's Limited</div>
-            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
-            <div class="jl-report-sub">Daily Production Report-Trimming</div>
-            <div class="jl-report-meta"><span id="meta2TrimDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div>
-            <div class="table-scroll" style="border:none;">
-              <table class="jl-fmt-table">
-                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
-                <tbody id="body2Trim"></tbody>
-              </table>
-            </div>
-          </div>
+          <div class="page-top no-print"><div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff % • Remarks</p></div><div class="chip-row"><input type="date" id="rep2Date" onchange="renderFloorDualReports('2ND')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #4f46e5;font-weight:700;" /><button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking</button><button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming</button><button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
+          <div class="d03-card jl-report-sheet" id="sheet2Link"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-indigo">2nd Floor — Linking</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('body2Link', 'JL_2nd_Floor_Linking')">Excel</button><button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="meta2LinkDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body2Link"></tbody></table></div></div>
+          <div class="d03-card jl-report-sheet" id="sheet2Trim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-amber">2nd Floor — Trimming</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('body2Trim', 'JL_2nd_Floor_Trimming')">Excel</button><button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="meta2TrimDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body2Trim"></tbody></table></div></div>
         </section>
 
         <!-- PAGE 15 -->
         <section id="tab-lineRanking" class="tab-page hidden">
-          <div class="page-top no-print">
-            <div>
-              <h1 class="page-title">Line Ranking &amp; Monthly Top Performer</h1>
-              <p class="page-sub">JL-LINE-RANK-2026 • Manual Efficiency Photo &amp; Top Performer Poster</p>
-            </div>
-            <div class="chip-row">
-              <input type="month" id="rankMonth" onchange="renderLineRanking()" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" />
-              <button class="btn-mint-grad" onclick="generateWaEfficiencyPhoto(true)">📲 WhatsApp Photo (01961090363)</button>
-              <button class="btn-print" onclick="downloadTopPerformerPoster()">🏆 Download Top Poster (.PNG)</button>
-            </div>
-          </div>
-
-          <div class="kpi-3-strip">
-            <div class="glossy-kpi gk-emerald">
-              <div class="gk-lbl">🥇 Best Linking Line</div>
-              <div class="gk-val" id="topLinkLine">-</div>
-              <div class="gk-sub" id="topLinkEff">0.00%</div>
-            </div>
-            <div class="glossy-kpi gk-turquoise">
-              <div class="gk-lbl">🥇 Best Trimming Line</div>
-              <div class="gk-val" id="topTrimLine">-</div>
-              <div class="gk-sub" id="topTrimEff">0.00%</div>
-            </div>
-            <div class="glossy-kpi gk-yellow">
-              <div class="gk-lbl">Overall Floor Eff %</div>
-              <div class="gk-val" id="rankOverallEff">0.00%</div>
-              <div class="gk-sub">Selected Month</div>
-            </div>
-          </div>
-
-          <div class="d03-card">
-            <div class="sec-head-flex">
-              <span class="sec-ribbon ribbon-emerald">Line-to-Line Efficiency Ranking (01–33)</span>
-              <button class="btn-excel" onclick="downloadExcel('lineRankingBody', 'JL_Line_Ranking')">Export .XLS</button>
-            </div>
-            <div class="table-scroll">
-              <table>
-                <thead><tr><th>Rank</th><th>Floor</th><th>Line</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>Total SAH</th><th>Total W.H</th><th>Efficiency %</th></tr></thead>
-                <tbody id="lineRankingBody"></tbody>
-              </table>
-            </div>
-          </div>
+          <div class="page-top no-print"><div><h1 class="page-title">Line Ranking &amp; Monthly Top Performer</h1><p class="page-sub">JL-LINE-RANK-2026 • Manual Efficiency Photo &amp; Top Performer Poster</p></div><div class="chip-row"><input type="month" id="rankMonth" onchange="renderLineRanking()" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" /><button class="btn-mint-grad" onclick="generateWaEfficiencyPhoto(true)">📲 WhatsApp Photo (01961090363)</button><button class="btn-print" onclick="downloadTopPerformerPoster()">🏆 Download Top Poster (.PNG)</button></div></div>
+          <div class="kpi-3-strip"><div class="glossy-kpi gk-emerald"><div class="gk-lbl">🥇 Best Linking Line</div><div class="gk-val" id="topLinkLine">-</div><div class="gk-sub" id="topLinkEff">0.00%</div></div><div class="glossy-kpi gk-turquoise"><div class="gk-lbl">🥇 Best Trimming Line</div><div class="gk-val" id="topTrimLine">-</div><div class="gk-sub" id="topTrimEff">0.00%</div></div><div class="glossy-kpi gk-yellow"><div class="gk-lbl">Overall Floor Eff %</div><div class="gk-val" id="rankOverallEff">0.00%</div><div class="gk-sub">Selected Month</div></div></div>
+          <div class="d03-card"><div class="sec-head-flex"><span class="sec-ribbon ribbon-emerald">Line-to-Line Efficiency Ranking (01–33)</span><button class="btn-excel" onclick="downloadExcel('lineRankingBody', 'JL_Line_Ranking')">Export .XLS</button></div><div class="table-scroll"><table><thead><tr><th>Rank</th><th>Floor</th><th>Line</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>Total SAH</th><th>Total W.H</th><th>Efficiency %</th></tr></thead><tbody id="lineRankingBody"></tbody></table></div></div>
           <canvas id="waPhotoCanvas" width="900" height="520" class="hidden"></canvas>
           <canvas id="posterCanvas" width="1000" height="650" class="hidden"></canvas>
         </section>
 
         <!-- PAGE 16 -->
         <section id="tab-buyerMonthly" class="tab-page hidden">
-          <div class="page-top no-print">
-            <div>
-              <h1 class="page-title">Monthly Buyer-Wise Report</h1>
-              <p class="page-sub">JL-BUYER-MONTHLY-2026 • Month-wise Production, SAH &amp; Efficiency %</p>
-            </div>
-            <div class="chip-row">
-              <input type="month" id="buyerRepMonth" onchange="renderBuyerMonthlyReport()" style="padding:7px 10px;border-radius:10px;border:1.5px solid #0891b2;font-weight:700;" />
-              <button class="btn-excel" onclick="downloadExcel('buyerMonthlyBody', 'JL_Monthly_Buyer_Report')">Export .XLS</button>
-            </div>
-          </div>
-          <div class="d03-card">
-            <div class="sec-ribbon ribbon-turquoise">Buyer Performance Bar Graph</div>
-            <div class="chart-rows-list" id="buyerMonthlyBars"></div>
-          </div>
-          <div class="d03-card">
-            <div class="table-scroll">
-              <table>
-                <thead><tr><th>Buyer</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>Total SAH</th><th>Total W.H</th><th>Avg Eff %</th></tr></thead>
-                <tbody id="buyerMonthlyBody"></tbody>
-              </table>
-            </div>
-          </div>
+          <div class="page-top no-print"><div><h1 class="page-title">Monthly Buyer-Wise Report</h1><p class="page-sub">JL-BUYER-MONTHLY-2026 • Month-wise Production, SAH &amp; Efficiency %</p></div><div class="chip-row"><input type="month" id="buyerRepMonth" onchange="renderBuyerMonthlyReport()" style="padding:7px 10px;border-radius:10px;border:1.5px solid #0891b2;font-weight:700;" /><button class="btn-excel" onclick="downloadExcel('buyerMonthlyBody', 'JL_Monthly_Buyer_Report')">Export .XLS</button></div></div>
+          <div class="d03-card"><div class="sec-ribbon ribbon-turquoise">Buyer Performance Bar Graph</div><div class="chart-rows-list" id="buyerMonthlyBars"></div></div>
+          <div class="d03-card"><div class="table-scroll"><table><thead><tr><th>Buyer</th><th>Linking Pcs</th><th>Trimming Pcs</th><th>Total SAH</th><th>Total W.H</th><th>Avg Eff %</th></tr></thead><tbody id="buyerMonthlyBody"></tbody></table></div></div>
         </section>
 
         <!-- PAGE 17 -->
         <section id="tab-subCon" class="tab-page hidden">
-          <div class="page-top">
-            <div>
-              <h1 class="page-title">Sub-Con Production Tracking</h1>
-              <p class="page-sub">In-House vs Sub-Con Comparison (Saved locally in browser)</p>
-            </div>
-            <div class="chip-row">
-              <button class="btn-excel" onclick="downloadExcel('subConBody', 'JL_SubCon_Report')">Export .XLS</button>
-            </div>
-          </div>
-          <div class="d03-card">
-            <div class="sec-ribbon ribbon-amber">Add Sub-Con Entry</div>
-            <div class="grid-6">
-              <div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="scDate" /></div>
-              <div class="input-box"><span class="pill-lbl lbl-cyan">Party Name</span><input type="text" id="scParty" placeholder="Party / Factory" /></div>
-              <div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><input type="text" id="scBuyer" list="buyerListData" placeholder="Buyer" /></div>
-              <div class="input-box"><span class="pill-lbl lbl-rose">Style</span><input type="text" id="scStyle" placeholder="Style" /></div>
-              <div class="input-box"><span class="pill-lbl lbl-indigo">Operation</span><select id="scOp"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div>
-              <div class="input-box"><span class="pill-lbl lbl-teal">Qty (Pcs)</span><input type="number" id="scQty" placeholder="0" /></div>
-            </div>
-            <div class="btn-row"><button class="btn-primary-grad" onclick="addSubConEntry()">+ Save Sub-Con Entry</button></div>
-          </div>
-          <div class="kpi-3-strip">
-            <div class="glossy-kpi gk-emerald"><div class="gk-lbl">Total In-House Pcs</div><div class="gk-val" id="scInHouseTotal">0</div></div>
-            <div class="glossy-kpi gk-amber"><div class="gk-lbl">Total Sub-Con Pcs</div><div class="gk-val" id="scSubConTotal">0</div></div>
-            <div class="glossy-kpi gk-turquoise"><div class="gk-lbl">Combined Total</div><div class="gk-val" id="scGrandTotal">0</div></div>
-          </div>
-          <div class="d03-card">
-            <div class="table-scroll">
-              <table>
-                <thead><tr><th>#</th><th>Date</th><th>Party</th><th>Buyer</th><th>Style</th><th>Op</th><th>Qty (Pcs)</th><th>Action</th></tr></thead>
-                <tbody id="subConBody"></tbody>
-              </table>
-            </div>
-          </div>
+          <div class="page-top"><div><h1 class="page-title">Sub-Con Production Tracking</h1><p class="page-sub">In-House vs Sub-Con Comparison (Saved locally in browser)</p></div><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('subConBody', 'JL_SubCon_Report')">Export .XLS</button></div></div>
+          <div class="d03-card"><div class="sec-ribbon ribbon-amber">Add Sub-Con Entry</div><div class="grid-6"><div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="scDate" /></div><div class="input-box"><span class="pill-lbl lbl-cyan">Party Name</span><input type="text" id="scParty" placeholder="Party / Factory" /></div><div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><input type="text" id="scBuyer" list="buyerListData" placeholder="Buyer" /></div><div class="input-box"><span class="pill-lbl lbl-rose">Style</span><input type="text" id="scStyle" placeholder="Style" /></div><div class="input-box"><span class="pill-lbl lbl-indigo">Operation</span><select id="scOp"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div><div class="input-box"><span class="pill-lbl lbl-teal">Qty (Pcs)</span><input type="number" id="scQty" placeholder="0" /></div></div><div class="btn-row"><button class="btn-primary-grad" onclick="addSubConEntry()">+ Save Sub-Con Entry</button></div></div>
+          <div class="kpi-3-strip"><div class="glossy-kpi gk-emerald"><div class="gk-lbl">Total In-House Pcs</div><div class="gk-val" id="scInHouseTotal">0</div></div><div class="glossy-kpi gk-amber"><div class="gk-lbl">Total Sub-Con Pcs</div><div class="gk-val" id="scSubConTotal">0</div></div><div class="glossy-kpi gk-turquoise"><div class="gk-lbl">Combined Total</div><div class="gk-val" id="scGrandTotal">0</div></div></div>
+          <div class="d03-card"><div class="table-scroll"><table><thead><tr><th>#</th><th>Date</th><th>Party</th><th>Buyer</th><th>Style</th><th>Op</th><th>Qty (Pcs)</th><th>Action</th></tr></thead><tbody id="subConBody"></tbody></table></div></div>
         </section>
 
-        <!-- PAGE 18: STANDARD CALCULATOR ONLY -->
+        <!-- PAGE 18 -->
         <section id="tab-calculator" class="tab-page hidden">
-          <div class="page-top">
-            <div>
-              <h1 class="page-title">Quick Calculator</h1>
-              <p class="page-sub">Standard Calculator for Fast Calculations</p>
-            </div>
-          </div>
-
+          <div class="page-top"><div><h1 class="page-title">Quick Calculator</h1><p class="page-sub">Standard Calculator for Fast Calculations</p></div></div>
           <div class="d03-card" style="max-width:420px;margin:0 auto;">
             <div class="sec-ribbon ribbon-emerald">Standard Calculator</div>
             <input type="text" id="stdCalcDisplay" readonly placeholder="0" style="width:100%;padding:14px;font-size:24px;font-weight:900;text-align:right;border-radius:12px;border:2px solid #10b981;background:#f0fdf4;color:#064e3b;margin-bottom:12px;" />
@@ -843,22 +488,18 @@
               <button class="btn-ghost" style="padding:14px;font-size:16px;" onclick="stdCalcBack()">⌫</button>
               <button class="btn-ghost" style="padding:14px;font-size:16px;" onclick="stdCalcAppend('%')">%</button>
               <button class="btn-edit" style="padding:14px;font-size:17px;margin:0;" onclick="stdCalcAppend('/')">÷</button>
-
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('7')">7</button>
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('8')">8</button>
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('9')">9</button>
               <button class="btn-edit" style="padding:14px;font-size:17px;margin:0;" onclick="stdCalcAppend('*')">×</button>
-
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('4')">4</button>
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('5')">5</button>
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('6')">6</button>
               <button class="btn-edit" style="padding:14px;font-size:17px;margin:0;" onclick="stdCalcAppend('-')">−</button>
-
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('1')">1</button>
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('2')">2</button>
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('3')">3</button>
               <button class="btn-edit" style="padding:14px;font-size:17px;margin:0;" onclick="stdCalcAppend('+')">+</button>
-
               <button class="btn-ghost" style="padding:14px;font-size:17px;grid-column:span 2;" onclick="stdCalcAppend('0')">0</button>
               <button class="btn-ghost" style="padding:14px;font-size:17px;" onclick="stdCalcAppend('.')">.</button>
               <button class="btn-mint-grad" style="padding:14px;font-size:17px;" onclick="stdCalcEval()">=</button>
@@ -866,87 +507,20 @@
           </div>
         </section>
 
-        <!-- PAGE 19: AUDIT / HOUR CONVERTER REPORT (3RD & 2ND FLOOR) -->
+        <!-- PAGE 19 -->
         <section id="tab-auditReport" class="tab-page hidden">
-          <div class="page-top no-print">
-            <div>
-              <h1 class="page-title">Audit / Hour Converter Report</h1>
-              <p class="page-sub">যে লাইনগুলো ১০ ঘণ্টার বেশি চলেছে শুধু সেগুলোই কনভার্ট হবে; যেগুলো কম আছে সেগুলো একদম অপরিবর্তিত থাকবে।</p>
-            </div>
-          </div>
-
+          <div class="page-top no-print"><div><h1 class="page-title">Audit / Hour Converter Report</h1><p class="page-sub">যে লাইনগুলো ১০ ঘণ্টার বেশি চলেছে শুধু সেগুলোই কনভার্ট হবে; যেগুলো কম আছে সেগুলো একদম অপরিবর্তিত থাকবে।</p></div></div>
           <div class="d03-card no-print">
             <div class="grid-4">
-              <div class="input-box">
-                <span class="pill-lbl lbl-emerald">Date</span>
-                <input type="date" id="auditDate" onchange="renderAuditReport()" />
-              </div>
-              <div class="input-box">
-                <span class="pill-lbl lbl-indigo">Floor</span>
-                <select id="auditFloor" onchange="renderAuditReport()">
-                  <option value="3RD">3rd Floor (Lines 01–16)</option>
-                  <option value="2ND">2nd Floor (Lines 17–33)</option>
-                </select>
-              </div>
-              <div class="input-box">
-                <span class="pill-lbl lbl-cyan">Operation</span>
-                <select id="auditOp" onchange="renderAuditReport()">
-                  <option value="BOTH">Both (Linking &amp; Trimming)</option>
-                  <option value="Linking">Linking Only</option>
-                  <option value="Trimming">Trimming Only</option>
-                </select>
-              </div>
-              <div class="input-box">
-                <span class="pill-lbl lbl-rose">Target Max Hour (e.g. 10)</span>
-                <input type="number" step="0.5" min="1" max="24" id="auditTargetHour" value="10" oninput="renderAuditReport()" placeholder="10" />
-              </div>
+              <div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="auditDate" onchange="renderAuditReport()" /></div>
+              <div class="input-box"><span class="pill-lbl lbl-indigo">Floor</span><select id="auditFloor" onchange="renderAuditReport()"><option value="3RD">3rd Floor (Lines 01–16)</option><option value="2ND">2nd Floor (Lines 17–33)</option></select></div>
+              <div class="input-box"><span class="pill-lbl lbl-cyan">Operation</span><select id="auditOp" onchange="renderAuditReport()"><option value="BOTH">Both (Linking &amp; Trimming)</option><option value="Linking">Linking Only</option><option value="Trimming">Trimming Only</option></select></div>
+              <div class="input-box"><span class="pill-lbl lbl-rose">Target Max Hour (e.g. 10)</span><input type="number" step="0.5" min="1" max="24" id="auditTargetHour" value="10" oninput="renderAuditReport()" placeholder="10" /></div>
             </div>
-            <div class="btn-row">
-              <button class="btn-print" onclick="printSingleReport('sheetAuditLink')">Print Linking</button>
-              <button class="btn-print" onclick="printSingleReport('sheetAuditTrim')">Print Trimming</button>
-              <button class="btn-ghost" onclick="printSingleReport('ALL_AUDIT')">Print Both</button>
-            </div>
+            <div class="btn-row"><button class="btn-print" onclick="printSingleReport('sheetAuditLink')">Print Linking</button><button class="btn-print" onclick="printSingleReport('sheetAuditTrim')">Print Trimming</button><button class="btn-ghost" onclick="printSingleReport('ALL_AUDIT')">Print Both</button></div>
           </div>
-
-          <div class="d03-card jl-report-sheet" id="sheetAuditLink">
-            <div class="sec-head-flex no-print">
-              <span class="sec-ribbon ribbon-emerald" id="auditLinkRibbon">Linking Report</span>
-              <div class="chip-row">
-                <button class="btn-excel" onclick="downloadExcel('bodyAuditLink', 'JL_Audit_Linking')">Excel</button>
-                <button class="btn-print" onclick="printSingleReport('sheetAuditLink')">Print Linking Only</button>
-              </div>
-            </div>
-            <div class="jl-report-title">JL Fashion's Limited</div>
-            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
-            <div class="jl-report-sub">Daily Production Report-Linking</div>
-            <div class="jl-report-meta"><span id="metaAuditLinkDate">Date: -</span><span id="metaAuditLinkFloor">Floor- 3rd Floor (Lines 01–16)</span></div>
-            <div class="table-scroll" style="border:none;">
-              <table class="jl-fmt-table">
-                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
-                <tbody id="bodyAuditLink"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="d03-card jl-report-sheet" id="sheetAuditTrim">
-            <div class="sec-head-flex no-print">
-              <span class="sec-ribbon ribbon-turquoise" id="auditTrimRibbon">Trimming Report</span>
-              <div class="chip-row">
-                <button class="btn-excel" onclick="downloadExcel('bodyAuditTrim', 'JL_Audit_Trimming')">Excel</button>
-                <button class="btn-print" onclick="printSingleReport('sheetAuditTrim')">Print Trimming Only</button>
-              </div>
-            </div>
-            <div class="jl-report-title">JL Fashion's Limited</div>
-            <div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div>
-            <div class="jl-report-sub">Daily Production Report-Trimming</div>
-            <div class="jl-report-meta"><span id="metaAuditTrimDate">Date: -</span><span id="metaAuditTrimFloor">Floor- 3rd Floor (Lines 01–16)</span></div>
-            <div class="table-scroll" style="border:none;">
-              <table class="jl-fmt-table">
-                <thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead>
-                <tbody id="bodyAuditTrim"></tbody>
-              </table>
-            </div>
-          </div>
+          <div class="d03-card jl-report-sheet" id="sheetAuditLink"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-emerald" id="auditLinkRibbon">Linking Report</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('bodyAuditLink', 'JL_Audit_Linking')">Excel</button><button class="btn-print" onclick="printSingleReport('sheetAuditLink')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="metaAuditLinkDate">Date: -</span><span id="metaAuditLinkFloor">Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="bodyAuditLink"></tbody></table></div></div>
+          <div class="d03-card jl-report-sheet" id="sheetAuditTrim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-turquoise" id="auditTrimRibbon">Trimming Report</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('bodyAuditTrim', 'JL_Audit_Trimming')">Excel</button><button class="btn-print" onclick="printSingleReport('sheetAuditTrim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="metaAuditTrimDate">Date: -</span><span id="metaAuditTrimFloor">Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="bodyAuditTrim"></tbody></table></div></div>
         </section>
       </main>
     </div>
@@ -965,19 +539,9 @@
     <div class="modal-card">
       <div class="modal-title">Edit Raw Entry</div>
       <div class="modal-sub" id="rawEditSub"></div>
-      <div class="grid-2" style="margin-bottom:8px;">
-        <div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="editRawDate" /></div>
-        <div class="input-box"><span class="pill-lbl lbl-cyan">Op</span><select id="editRawOp" onchange="onEditRawStyleChange()"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div>
-      </div>
-      <div class="grid-3" style="margin-bottom:8px;">
-        <div class="input-box"><span class="pill-lbl lbl-indigo">Line</span><select id="editRawLine"></select></div>
-        <div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><select id="editRawBuyer" onchange="onEditRawBuyerChange()"></select></div>
-        <div class="input-box"><span class="pill-lbl lbl-rose">Style</span><select id="editRawStyle" onchange="onEditRawStyleChange()"></select></div>
-      </div>
-      <div class="grid-2" style="margin-bottom:8px;">
-        <div class="input-box"><span class="pill-lbl lbl-teal">Color</span><select id="editRawColor"></select></div>
-        <div class="input-box"><span class="pill-lbl lbl-emerald">SMV</span><input type="number" step="0.01" id="editRawSMV" /></div>
-      </div>
+      <div class="grid-2" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="editRawDate" /></div><div class="input-box"><span class="pill-lbl lbl-cyan">Op</span><select id="editRawOp" onchange="onEditRawStyleChange()"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div></div>
+      <div class="grid-3" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-indigo">Line</span><select id="editRawLine"></select></div><div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><select id="editRawBuyer" onchange="onEditRawBuyerChange()"></select></div><div class="input-box"><span class="pill-lbl lbl-rose">Style</span><select id="editRawStyle" onchange="onEditRawStyleChange()"></select></div></div>
+      <div class="grid-2" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-teal">Color</span><select id="editRawColor"></select></div><div class="input-box"><span class="pill-lbl lbl-emerald">SMV</span><input type="number" step="0.01" id="editRawSMV" /></div></div>
       <div class="grid-3" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-cyan">Prod</span><input type="number" id="editRawProd" /></div><div class="input-box"><span class="pill-lbl lbl-yellow">MP</span><input type="number" id="editRawMP" /></div><div class="input-box"><span class="pill-lbl lbl-teal">W.H</span><input type="number" step="0.1" id="editRawWH" /></div></div>
       <div class="grid-2" style="margin-bottom:12px;"><div class="input-box"><span class="pill-lbl lbl-rose">Sub MP</span><input type="number" id="editRawSubMP" /></div><div class="input-box"><span class="pill-lbl lbl-indigo">Sub W.H</span><input type="number" step="0.1" id="editRawSubWH" /></div></div>
       <div class="btn-row"><button class="btn-mint-grad" onclick="saveRawEditModal()">Save Changes</button><button class="btn-ghost" onclick="closeRawEditModal()">Cancel</button></div>
@@ -1010,7 +574,7 @@
     const getLineNumber = ln => { const m = String(ln || "").match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; };
     const getFloorByLine = ln => getLineNumber(ln) >= 17 ? "2ND" : "3RD";
     const getFloorLabel = ln => getFloorByLine(ln) === "2ND" ? "2nd Floor" : "3rd Floor";
-    let state = { styles: [], entries: [], users: [], onlineCount: 1, messages: [], selectedFolder: "ALL" };
+    let state = { styles: [], entries: [], users: [], onlineCount: 1, unreadCount: 0, messages: [], selectedFolder: "ALL" };
 
     const getTodayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     const getYesterdayISO = () => {
@@ -1023,7 +587,6 @@
     const escAttr = v => String(v || "").replace(/"/g,"&quot;");
     const showToast = msg => { const el = document.getElementById("toastEl"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2000); };
 
-    // Live Digital Clock
     function updateCornerClock() {
       const now = new Date();
       let h = now.getHours();
@@ -1044,7 +607,6 @@
       targetEl.classList.add("page-enter-anim");
     }
 
-    // ==== NOTIFICATION & SOUND ALERT FOR CHAT ====
     function requestChatNotificationPermission() {
       if (!("Notification" in window)) return showToast("Browser does not support notifications");
       Notification.requestPermission().then(perm => {
@@ -1124,7 +686,7 @@
       signupNameInput.value = signupAppPinInput.value = signupCustomPinInput.value = "";
       initAuthScreen();
       enterWorkspaceWithUser(nameVal, appPinVal !== _operatorPin);
-      callAppsScript({ action: "signupUser", name: nameVal, userPin: ownPinVal }).then(r => { if (r && r.status === "success") { applyChatPayload(r); saveCache(); } }).catch(() => {});
+      callAppsScript({ action: "signupUser", name: nameVal, viewer: nameVal, userPin: ownPinVal }).then(r => { if (r && r.status === "success") { applyChatPayload(r); saveCache(); } }).catch(() => {});
     }
 
     function handleLogin() {
@@ -1147,11 +709,27 @@
     async function sendHeartbeat() { if (!currentUserName) return; try { const r = await callAppsScript({ action: "heartbeat", name: currentUserName, viewer: currentUserName }); if (r && r.status === "success") applyChatPayload(r); } catch (e) {} }
     async function pollChatInstant() { if (!currentUserName) return; try { const r = await callAppsScript({ action: "getChat", viewer: currentUserName }); if (r && r.status === "success") { applyChatPayload(r); saveCache(); } } catch (e) {} }
 
-    function applyChatPayload(data) {
-      state.users = data.users || [];
-      state.onlineCount = Math.max(1, Number(data.onlineCount) || 1);
-      const newMsgs = data.messages || [];
+    async function markChatSeenOnServer() {
+      if (!currentUserName) return;
+      try {
+        const r = await callAppsScript({ action: "markChatSeen", name: currentUserName, viewer: currentUserName });
+        if (r && r.status === "success") { applyChatPayload(r); saveCache(); }
+      } catch (e) {}
+    }
 
+    function applyChatPayload(data) {
+      const rawUsers = Array.isArray(data.users) ? data.users.slice() : [];
+      rawUsers.sort((a, b) => {
+        if (Boolean(a.online) !== Boolean(b.online)) return a.online ? -1 : 1;
+        return String(a.name || "").localeCompare(String(b.name || ""));
+      });
+      state.users = rawUsers;
+      state.onlineCount = Math.max(1, Number(data.onlineCount) || 1);
+
+      const chatTabActive = !document.getElementById("tab-chat")?.classList.contains("hidden");
+      state.unreadCount = chatTabActive ? 0 : Math.max(0, Number(data.unreadCount) || 0);
+
+      const newMsgs = data.messages || [];
       if (lastNotifiedMsgCount >= 0 && newMsgs.length > lastNotifiedMsgCount) {
         const latest = newMsgs[newMsgs.length - 1];
         const senderLow = String(latest.sender || "").toLowerCase();
@@ -1169,6 +747,15 @@
       topOnlineChip.textContent = `Online: ${state.onlineCount}`;
       chatOnlineBadge.textContent = `Online: ${state.onlineCount}`;
       document.querySelectorAll(".m-online-num").forEach(el => el.textContent = state.onlineCount);
+
+      const navBadge = document.getElementById("navUnreadBadge");
+      if (navBadge) {
+        navBadge.textContent = String(state.unreadCount);
+        navBadge.classList.toggle("hidden", state.unreadCount <= 0);
+      }
+      const chatBadge = document.getElementById("chatUnreadBadge");
+      if (chatBadge) chatBadge.textContent = `Unread: ${state.unreadCount}`;
+
       renderChatView();
     }
 
@@ -1186,6 +773,7 @@
         chatMsgInput.placeholder = "Select a user or group to reply...";
       }
       renderChatView();
+      markChatSeenOnServer();
     }
 
     function formatChatBody(rawText) {
@@ -1225,7 +813,9 @@
         let meta = mine ? "You" : escHtml(m.sender);
         if (chatTargetUser === GROUP_ROOM_ID) meta = mine ? "You (Group)" : `${escHtml(m.sender)} (Group)`;
         else if (isMasterMode && chatTargetUser === "__ALL_LOGS__") meta = `${escHtml(m.sender)} → ${escHtml(m.receiver)}`;
-        return `<div class="chat-bubble ${mine ? "mine" : "other"}"><div class="chat-meta">${meta}</div>${formatChatBody(m.text)}</div>`;
+        const seenList = Array.isArray(m.seenBy) ? m.seenBy : [];
+        const seenLine = seenList.length ? `<div class="chat-seen-tag">Seen · ${escHtml(seenList.join(", "))}</div>` : (mine ? `<div class="chat-seen-tag">Sent</div>` : "");
+        return `<div class="chat-bubble ${mine ? "mine" : "other"}"><div class="chat-meta">${meta}</div>${formatChatBody(m.text)}${seenLine}</div>`;
       }).join("") : `<div style="margin:auto;color:#64748b;">No messages yet.</div>`;
       msgArea.scrollTop = msgArea.scrollHeight;
     }
@@ -1236,53 +826,32 @@
       const text = customText !== null ? customText : chatMsgInput.value.trim();
       if (!text) return;
       if (customText === null) chatMsgInput.value = "";
-      state.messages.push({ sender: currentUserName, receiver: chatTargetUser, text, time: new Date().toISOString() });
+      state.messages.push({ sender: currentUserName, receiver: chatTargetUser, text, time: new Date().toISOString(), seenBy: [] });
       lastNotifiedMsgCount = state.messages.length;
       renderChatView(); saveCache();
-      callAppsScript({ action: "sendChat", sender: currentUserName, receiver: chatTargetUser, message: text }).then(r => { if (r && r.status === "success") { applyChatPayload(r); saveCache(); } }).catch(() => {});
+      callAppsScript({ action: "sendChat", sender: currentUserName, viewer: currentUserName, receiver: chatTargetUser, message: text }).then(r => { if (r && r.status === "success") { applyChatPayload(r); saveCache(); } }).catch(() => {});
     }
 
-    // ==== VOICE MESSAGE RECORDING ====
     async function toggleVoiceRecording() {
       const btn = document.getElementById("btnVoiceRecord");
       if (chatTargetUser === "__ALL_LOGS__") return showToast("Select Group or a Contact first");
-
       if (isRecordingVoice && mediaRecorder) {
-        mediaRecorder.stop();
-        isRecordingVoice = false;
-        btn.classList.remove("recording");
-        btn.textContent = "🎤";
-        return;
+        mediaRecorder.stop(); isRecordingVoice = false; btn.classList.remove("recording"); btn.textContent = "🎤"; return;
       }
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return showToast("Voice recording not supported on this browser");
-      }
-
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showToast("Voice recording not supported on this browser");
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = []; mediaRecorder = new MediaRecorder(stream);
         mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           const blob = new Blob(audioChunks, { type: "audio/webm" });
           const reader = new FileReader();
-          reader.onloadend = () => {
-            const base64Audio = "VOICE::" + reader.result;
-            sendChatMessage(base64Audio);
-            showToast("Voice message sent!");
-          };
-          reader.readAsDataURL(blob);
-          stream.getTracks().forEach(t => t.stop());
+          reader.onloadend = () => { sendChatMessage("VOICE::" + reader.result); showToast("Voice message sent!"); };
+          reader.readAsDataURL(blob); stream.getTracks().forEach(t => t.stop());
         };
-        mediaRecorder.start();
-        isRecordingVoice = true;
-        btn.classList.add("recording");
-        btn.textContent = "⏹";
+        mediaRecorder.start(); isRecordingVoice = true; btn.classList.add("recording"); btn.textContent = "⏹";
         showToast("Recording... Tap again to send");
-      } catch (e) {
-        showToast("Microphone permission denied");
-      }
+      } catch (e) { showToast("Microphone permission denied"); }
     }
 
     function toggleMobileSidebar(o) { leftSidebar.classList.toggle("open", o); sidebarBackdrop.classList.toggle("open", o); }
@@ -1299,15 +868,19 @@
     function activateTabDirectly(tab) {
       document.querySelectorAll(".tab-page").forEach(p => { p.classList.add("hidden"); p.classList.remove("page-enter-anim"); });
       const targetPage = document.getElementById("tab-" + tab);
-      if (targetPage) {
-        targetPage.classList.remove("hidden");
-        playCleanPageFade(targetPage);
-      }
+      if (targetPage) { targetPage.classList.remove("hidden"); playCleanPageFade(targetPage); }
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".m-nav-item").forEach(b => b.classList.toggle("active", b.dataset.mtab === tab));
       toggleMobileSidebar(false);
       renderAllReports();
-      if (tab === "chat") pollChatInstant();
+      if (tab === "chat") {
+        state.unreadCount = 0;
+        const navBadge = document.getElementById("navUnreadBadge");
+        if (navBadge) navBadge.classList.add("hidden");
+        const chatBadge = document.getElementById("chatUnreadBadge");
+        if (chatBadge) chatBadge.textContent = "Unread: 0";
+        markChatSeenOnServer();
+      }
     }
     function switchTab(tab) {
       if (accessLevel !== "admin" && !OPERATOR_ALLOWED_TABS.includes(tab)) return showToast("Admin PIN Required");
@@ -1330,10 +903,7 @@
     function printSingleReport(sheetId) {
       const allSheets = document.querySelectorAll(".jl-report-sheet");
       if (sheetId === "ALL") {
-        allSheets.forEach(s => {
-          if (s.id.startsWith("sheetAudit")) s.classList.add("print-hidden");
-          else s.classList.remove("print-hidden");
-        });
+        allSheets.forEach(s => { if (s.id.startsWith("sheetAudit")) s.classList.add("print-hidden"); else s.classList.remove("print-hidden"); });
       } else if (sheetId === "ALL_AUDIT") {
         const opSel = document.getElementById("auditOp")?.value || "BOTH";
         allSheets.forEach(s => {
@@ -1342,15 +912,9 @@
           else s.classList.add("print-hidden");
         });
       } else {
-        allSheets.forEach(s => {
-          if (s.id === sheetId) s.classList.remove("print-hidden");
-          else s.classList.add("print-hidden");
-        });
+        allSheets.forEach(s => { if (s.id === sheetId) s.classList.remove("print-hidden"); else s.classList.add("print-hidden"); });
       }
-      setTimeout(() => {
-        window.print();
-        setTimeout(() => { allSheets.forEach(s => s.classList.remove("print-hidden")); }, 300);
-      }, 60);
+      setTimeout(() => { window.print(); setTimeout(() => { allSheets.forEach(s => s.classList.remove("print-hidden")); }, 300); }, 60);
     }
 
     function loadCache() { try { const p = JSON.parse(localStorage.getItem("jl_tracker_v10") || "null"); if (p) { state = { ...state, ...p }; syncDropdowns(); renderAllReports(); } } catch (e) {} }
@@ -1401,12 +965,9 @@
       const prevColor = entryColor.value;
       const f = st ? state.styles.find(s => s.style.toLowerCase() === st && (!bu || s.buyer.toLowerCase() === bu)) : null;
       const colors = (f && Array.isArray(f.colors)) ? f.colors : [];
-      entryColor.innerHTML = colors.length
-        ? `<option value="">-- Select Color --</option>` + colors.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join("")
-        : `<option value="">-- No Color --</option>`;
+      entryColor.innerHTML = colors.length ? `<option value="">-- Select Color --</option>` + colors.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join("") : `<option value="">-- No Color --</option>`;
       if (prevColor && colors.some(c => c.toLowerCase() === prevColor.toLowerCase())) {
-        const match = colors.find(c => c.toLowerCase() === prevColor.toLowerCase());
-        entryColor.value = match || prevColor;
+        entryColor.value = colors.find(c => c.toLowerCase() === prevColor.toLowerCase()) || prevColor;
       }
       if (!f) return 0;
       return op === "Trimming" ? f.trimmingSmv : op === "2nd Linking" ? f.secondLinkingSmv : op === "2nd Trimming" ? f.secondTrimmingSmv : f.linkingSmv;
@@ -1417,11 +978,7 @@
       const sah = (prod * smv) / 60, twh = (mp * wh) + (smp * swh);
       liveSAH.textContent = sah.toFixed(2); liveTotalWH.textContent = twh.toFixed(2); liveEfficiency.textContent = (twh > 0 ? (sah / twh) * 100 : 0).toFixed(2) + "%";
     }
-    function resetEntryForm(all) {
-      if (all) entryBuyer.value = "";
-      entryProd.value = entryMP.value = entryWH.value = entrySubMP.value = entrySubWH.value = "";
-      calculateLive();
-    }
+    function resetEntryForm(all) { if (all) entryBuyer.value = ""; entryProd.value = entryMP.value = entryWH.value = entrySubMP.value = entrySubWH.value = ""; calculateLive(); }
 
     function submitProductionEntry() {
       const selectedDate = String(entryDate.value || "").trim();
@@ -1431,27 +988,11 @@
       const sah = Number(((prod * smv) / 60).toFixed(2)), twh = Number(((mp * wh) + (smp * swh)).toFixed(2));
       const rec = { date: selectedDate, operation: entryOperation.value, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
       state.entries.push(rec); saveCache(); renderAllReports(); resetEntryForm(true);
-      pendingAdds++;
-      syncBadge.textContent = "Saving...";
-      showToast(`Saving for ${selectedDate}...`);
+      pendingAdds++; syncBadge.textContent = "Saving..."; showToast(`Saving for ${selectedDate}...`);
       callAppsScript({ action: "addProduction", ...rec, dateText: "'" + selectedDate })
-        .then(r => {
-          if (r && r.status === "success") {
-            if (r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); }
-            syncBadge.textContent = "Sheet1 Live";
-            showToast(`Saved for ${selectedDate}!`);
-          } else {
-            syncBadge.textContent = "Save Error";
-            showToast("Sheet save failed: " + ((r && r.message) ? r.message : "Check Code.gs"));
-          }
-        })
-        .catch(() => {
-          syncBadge.textContent = "Offline / Retry";
-          showToast("Network error while saving to Sheet");
-        })
-        .finally(() => {
-          pendingAdds = Math.max(0, pendingAdds - 1);
-        });
+        .then(r => { if (r && r.status === "success") { if (r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); } syncBadge.textContent = "Sheet1 Live"; showToast(`Saved for ${selectedDate}!`); } else { syncBadge.textContent = "Save Error"; } })
+        .catch(() => { syncBadge.textContent = "Offline / Retry"; })
+        .finally(() => { pendingAdds = Math.max(0, pendingAdds - 1); });
     }
 
     function onEditRawBuyerChange(keepStyle, keepColor) {
@@ -1459,63 +1000,31 @@
       const list = b ? state.styles.filter(s => String(s.buyer || "").trim().toLowerCase() === b) : state.styles;
       const styles = [...new Set(list.map(s => String(s.style || "").trim()).filter(Boolean))].sort();
       if (keepStyle && !styles.some(x => x.toLowerCase() === keepStyle.toLowerCase())) styles.unshift(keepStyle);
-
       editRawStyle.innerHTML = `<option value="">-- Select Style --</option>` + styles.map(st => `<option value="${escAttr(st)}">${escHtml(st)}</option>`).join("");
-      if (keepStyle) {
-        const match = styles.find(x => x.toLowerCase() === keepStyle.toLowerCase());
-        editRawStyle.value = match || keepStyle;
-      }
+      if (keepStyle) editRawStyle.value = styles.find(x => x.toLowerCase() === keepStyle.toLowerCase()) || keepStyle;
       onEditRawStyleChange(keepColor);
     }
-
     function onEditRawStyleChange(keepColor) {
-      const b = editRawBuyer.value.trim().toLowerCase();
-      const st = editRawStyle.value.trim().toLowerCase();
-      const op = editRawOp.value;
+      const b = editRawBuyer.value.trim().toLowerCase(), st = editRawStyle.value.trim().toLowerCase(), op = editRawOp.value;
       const f = st ? state.styles.find(s => String(s.style || "").trim().toLowerCase() === st && (!b || String(s.buyer || "").trim().toLowerCase() === b)) : null;
-
       const colors = (f && Array.isArray(f.colors)) ? [...f.colors] : [];
       if (keepColor && !colors.some(c => c.toLowerCase() === keepColor.toLowerCase())) colors.unshift(keepColor);
-
       editRawColor.innerHTML = `<option value="">-- Select Color --</option>` + colors.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join("");
-      if (keepColor) {
-        const matchCol = colors.find(c => c.toLowerCase() === keepColor.toLowerCase());
-        editRawColor.value = matchCol || keepColor;
-      }
-
-      if (f) {
-        const autoSmv = op === "Trimming" ? f.trimmingSmv : op === "2nd Linking" ? f.secondLinkingSmv : op === "2nd Trimming" ? f.secondTrimmingSmv : f.linkingSmv;
-        if (+autoSmv > 0) editRawSMV.value = (+autoSmv).toFixed(2);
-      }
+      if (keepColor) editRawColor.value = colors.find(c => c.toLowerCase() === keepColor.toLowerCase()) || keepColor;
+      if (f) { const autoSmv = op === "Trimming" ? f.trimmingSmv : op === "2nd Linking" ? f.secondLinkingSmv : op === "2nd Trimming" ? f.secondTrimmingSmv : f.linkingSmv; if (+autoSmv > 0) editRawSMV.value = (+autoSmv).toFixed(2); }
     }
-
     function openRawEditModal(i) {
       const r = state.entries[i]; if (!r) return;
-      editingRawIndex = i;
-      rawEditSub.textContent = `Row #${i+1} • ${r.line}`;
-      editRawDate.value = String(r.date || "").replace(/^'/, "").trim();
-      editRawOp.value = r.operation;
-      editRawLine.value = r.line;
-
+      editingRawIndex = i; rawEditSub.textContent = `Row #${i+1} • ${r.line}`;
+      editRawDate.value = String(r.date || "").replace(/^'/, "").trim(); editRawOp.value = r.operation; editRawLine.value = r.line;
       const buyers = [...new Set(state.styles.map(s => String(s.buyer || "").trim()).filter(Boolean))].sort();
-      if (r.buyer && !buyers.some(x => x.toLowerCase() === String(r.buyer).trim().toLowerCase())) {
-        buyers.unshift(String(r.buyer).trim());
-      }
+      if (r.buyer && !buyers.some(x => x.toLowerCase() === String(r.buyer).trim().toLowerCase())) buyers.unshift(String(r.buyer).trim());
       editRawBuyer.innerHTML = `<option value="">-- Select Buyer --</option>` + buyers.map(b => `<option value="${escAttr(b)}">${escHtml(b)}</option>`).join("");
-      const matchBuyer = buyers.find(x => x.toLowerCase() === String(r.buyer || "").trim().toLowerCase());
-      editRawBuyer.value = matchBuyer || (r.buyer || "");
-
+      editRawBuyer.value = buyers.find(x => x.toLowerCase() === String(r.buyer || "").trim().toLowerCase()) || (r.buyer || "");
       onEditRawBuyerChange(r.style || "", r.color || "");
-
-      editRawSMV.value = r.smv;
-      editRawProd.value = r.totalProduction;
-      editRawMP.value = r.ttlMP;
-      editRawWH.value = r.wh;
-      editRawSubMP.value = r.subMP;
-      editRawSubWH.value = r.subWH;
+      editRawSMV.value = r.smv; editRawProd.value = r.totalProduction; editRawMP.value = r.ttlMP; editRawWH.value = r.wh; editRawSubMP.value = r.subMP; editRawSubWH.value = r.subWH;
       rawEditModal.classList.remove("hidden");
     }
-
     function closeRawEditModal() { editingRawIndex = null; rawEditModal.classList.add("hidden"); }
     function saveRawEditModal() {
       if (editingRawIndex === null) return; const prev = state.entries[editingRawIndex];
@@ -1527,539 +1036,135 @@
       state.entries[editingRawIndex] = upd; saveCache(); renderAllReports(); closeRawEditModal(); showToast("Updating Sheet...");
       callAppsScript({ action: "updateRawEntry", origDate: prev.date, origLine: prev.line, origStyle: prev.style, ...upd, dateText: "'" + exactDate }).then(r => { delete pendingRawEdits[key]; if (r && r.status === "success") { state.entries = r.entries || state.entries; saveCache(); renderAllReports(); showToast("Updated!"); } }).catch(() => { delete pendingRawEdits[key]; });
     }
-
-    function updateUndoRawBtn() {
-      const btn = document.getElementById("btnUndoDeletedRaw");
-      if (!btn) return;
-      btn.classList.toggle("hidden", deletedRawStack.length === 0);
-      if (deletedRawStack.length > 0) {
-        const last = deletedRawStack[deletedRawStack.length - 1];
-        btn.textContent = `↩ Undo (${last.line} - ${last.style})`;
-      }
-    }
-    async function deleteRawRow(i) {
-      const t = state.entries[i]; if (!t || !confirm(`Delete ${t.style} (${t.totalProduction} Pcs)?`)) return;
-      deletedRawStack.push(JSON.parse(JSON.stringify(t)));
-      updateUndoRawBtn();
-      state.entries.splice(i, 1); saveCache(); renderAllReports();
-      showToast(`Deleted ${t.style} — click Undo to restore`);
-      callAppsScript({ action: "deleteProduction", ...t }).catch(() => {});
-    }
-    function undoDeleteRawRow() {
-      if (!deletedRawStack.length) return showToast("Nothing to undo");
-      const rec = deletedRawStack.pop();
-      updateUndoRawBtn();
-      state.entries.push(rec);
-      saveCache(); renderAllReports();
-      pendingAdds++;
-      showToast(`Restored ${rec.style} (${rec.totalProduction} Pcs)!`);
-      callAppsScript({ action: "addProduction", ...rec, dateText: "'" + rec.date }).then(r => {
-        if (r && r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); }
-      }).catch(() => {}).finally(() => { pendingAdds = Math.max(0, pendingAdds - 1); });
-    }
-
+    function updateUndoRawBtn() { const btn = document.getElementById("btnUndoDeletedRaw"); if (!btn) return; btn.classList.toggle("hidden", deletedRawStack.length === 0); if (deletedRawStack.length > 0) btn.textContent = `↩ Undo (${deletedRawStack[deletedRawStack.length - 1].line} - ${deletedRawStack[deletedRawStack.length - 1].style})`; }
+    async function deleteRawRow(i) { const t = state.entries[i]; if (!t || !confirm(`Delete ${t.style} (${t.totalProduction} Pcs)?`)) return; deletedRawStack.push(JSON.parse(JSON.stringify(t))); updateUndoRawBtn(); state.entries.splice(i, 1); saveCache(); renderAllReports(); callAppsScript({ action: "deleteProduction", ...t }).catch(() => {}); }
+    function undoDeleteRawRow() { if (!deletedRawStack.length) return; const rec = deletedRawStack.pop(); updateUndoRawBtn(); state.entries.push(rec); saveCache(); renderAllReports(); pendingAdds++; callAppsScript({ action: "addProduction", ...rec, dateText: "'" + rec.date }).finally(() => { pendingAdds = Math.max(0, pendingAdds - 1); }); }
     function renderRawLog() {
-      const list = state.entries
-        .map((r, idx) => ({ r, idx }))
-        .filter(({ r }) =>
-          (!rawDate.value || r.date === rawDate.value) &&
-          (rawFloor.value === "ALL" || getFloorByLine(r.line) === rawFloor.value) &&
-          (rawLine.value === "ALL" || getLineNumber(r.line) === getLineNumber(rawLine.value)) &&
-          (rawOp.value === "ALL" || r.operation === rawOp.value) &&
-          (!rawSearch.value || `${r.buyer} ${r.style} ${r.color}`.toLowerCase().includes(rawSearch.value.toLowerCase()))
-        )
-        .sort((a, b) => getLineNumber(a.r.line) - getLineNumber(b.r.line));
-
+      const list = state.entries.map((r, idx) => ({ r, idx })).filter(({ r }) => (!rawDate.value || r.date === rawDate.value) && (rawFloor.value === "ALL" || getFloorByLine(r.line) === rawFloor.value) && (rawLine.value === "ALL" || getLineNumber(r.line) === getLineNumber(rawLine.value)) && (rawOp.value === "ALL" || r.operation === rawOp.value) && (!rawSearch.value || `${r.buyer} ${r.style} ${r.color}`.toLowerCase().includes(rawSearch.value.toLowerCase()))).sort((a, b) => getLineNumber(a.r.line) - getLineNumber(b.r.line));
       rawCountBadge.textContent = `${list.length} Rows`;
       rawLogBody.innerHTML = list.map(({ r, idx }, i) => `<tr><td>${i+1}</td><td>${escHtml(r.date)}</td><td><span class="${getFloorByLine(r.line)==="2ND"?"floor-badge-2":"floor-badge-3"}">${getFloorLabel(r.line)}</span></td><td>${escHtml(r.operation)}</td><td><strong>${escHtml(r.line)}</strong></td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td>${escHtml(r.color)}</td><td>${(+r.smv||0).toFixed(2)}</td><td><strong>${+r.totalProduction||0}</strong></td><td>${(+r.totalSAH||0).toFixed(2)}</td><td>${(+r.totalWH||0).toFixed(2)}</td><td>${+r.ttlMP||0}</td><td>${(+r.wh||0).toFixed(1)}</td><td><strong>${(+r.efficiency||0).toFixed(2)}%</strong></td><td>${+r.subMP||0}</td><td>${(+r.subWH||0).toFixed(1)}</td><td><button class="btn-edit" onclick="openRawEditModal(${idx})">Edit</button><button class="btn-del" onclick="deleteRawRow(${idx})">Delete</button></td></tr>`).join("") || `<tr><td colspan="18">No rows</td></tr>`;
     }
     function resetRawLogFilter() { rawDate.value = rawSearch.value = ""; rawFloor.value = rawLine.value = rawOp.value = "ALL"; renderRawLog(); }
-
-    function renderSmvViewOnly() {
-      const q = smvViewSearch.value.toLowerCase(), b = smvViewBuyerFilter.value;
-      smvViewBody.innerHTML = state.styles.filter(s => (b === "ALL" || s.buyer === b) && (!q || `${s.buyer} ${s.style}`.toLowerCase().includes(q))).map((s, i) => `<tr><td>${i+1}</td><td>${escHtml(s.buyer)}</td><td>${escHtml(s.style)}</td><td>${escHtml((s.colors||[]).join(", "))}</td><td>${(+s.linkingSmv||0).toFixed(2)}</td><td>${(+s.trimmingSmv||0).toFixed(2)}</td><td>${(+s.secondLinkingSmv||0).toFixed(2)}</td><td>${(+s.secondTrimmingSmv||0).toFixed(2)}</td><td>${escHtml(s.updatedAt||"-")}</td></tr>`).join("") || `<tr><td colspan="9">No styles</td></tr>`;
-    }
+    function renderSmvViewOnly() { const q = smvViewSearch.value.toLowerCase(), b = smvViewBuyerFilter.value; smvViewBody.innerHTML = state.styles.filter(s => (b === "ALL" || s.buyer === b) && (!q || `${s.buyer} ${s.style}`.toLowerCase().includes(q))).map((s, i) => `<tr><td>${i+1}</td><td>${escHtml(s.buyer)}</td><td>${escHtml(s.style)}</td><td>${escHtml((s.colors||[]).join(", "))}</td><td>${(+s.linkingSmv||0).toFixed(2)}</td><td>${(+s.trimmingSmv||0).toFixed(2)}</td><td>${(+s.secondLinkingSmv||0).toFixed(2)}</td><td>${(+s.secondTrimmingSmv||0).toFixed(2)}</td><td>${escHtml(s.updatedAt||"-")}</td></tr>`).join("") || `<tr><td colspan="9">No styles</td></tr>`; }
     function resetSmvViewFilter() { smvViewBuyerFilter.value = "ALL"; smvViewSearch.value = ""; renderSmvViewOnly(); }
-
     function renderAdminColorChips() { adminColorChipsWrap.innerHTML = adminDraftColors.map((c, i) => `<span class="admin-color-chip">${escHtml(c)} <button onclick="adminDraftColors.splice(${i},1);renderAdminColorChips()">×</button></span>`).join(""); }
     function addAdminColorTag() { adminNewColorInput.value.split(",").map(x => x.trim()).filter(Boolean).forEach(c => { if (!adminDraftColors.includes(c)) adminDraftColors.push(c); }); adminNewColorInput.value = ""; renderAdminColorChips(); }
-    function updateUndoSmvBtn() {
-      const btn = document.getElementById("btnUndoDeletedSmv");
-      if (!btn) return;
-      btn.classList.toggle("hidden", deletedSmvStack.length === 0);
-      if (deletedSmvStack.length > 0) {
-        const last = deletedSmvStack[deletedSmvStack.length - 1];
-        btn.textContent = `↩ Undo (${last.style})`;
-      }
-    }
-    function saveAdminSMV() {
-      if (adminNewColorInput.value.trim()) addAdminColorTag();
-      const buyer = adminBuyer.value.trim(), style = adminStyle.value.trim(); if (!buyer || !style) return showToast("Buyer & Style required");
-      const item = { buyer, style, linkingSmv: +adminLinkingSMV.value||0, trimmingSmv: +adminTrimmingSMV.value||0, secondLinkingSmv: +admin2ndLinkingSMV.value||0, secondTrimmingSmv: +admin2ndTrimmingSMV.value||0, colors: [...adminDraftColors], updatedAt: getTodayISO() };
-      const i = state.styles.findIndex(s => s.buyer.toLowerCase() === buyer.toLowerCase() && s.style.toLowerCase() === style.toLowerCase());
-      if (i >= 0) state.styles[i] = item; else state.styles.push(item);
-      saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); showToast("SMV Saved!");
-      callAppsScript({ action: "saveSMV", ...item, colors: item.colors.join(", ") }).catch(() => {});
-    }
-    function editStyle(b, st) { const f = state.styles.find(s => s.buyer === b && s.style === st); if (!f) return; adminBuyer.value = f.buyer; adminStyle.value = f.style; adminLinkingSMV.value = f.linkingSmv; adminTrimmingSMV.value = f.trimmingSmv; admin2ndLinkingSMV.value = f.secondLinkingSmv; admin2ndTrimmingSMV.value = f.secondTrimmingSmv; adminDraftColors = [...(f.colors||[])]; renderAdminColorChips(); }
-    function deleteStyle(b, st) {
-      const target = state.styles.find(s => s.buyer === b && s.style === st);
-      if (!target || !confirm(`Delete ${st}?`)) return;
-      deletedSmvStack.push(JSON.parse(JSON.stringify(target)));
-      updateUndoSmvBtn();
-      state.styles = state.styles.filter(s => !(s.buyer === b && s.style === st));
-      saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly();
-      showToast(`Deleted ${st} — click Undo to restore`);
-      callAppsScript({ action: "deleteSMV", buyer: b, style: st }).catch(() => {});
-    }
-    function undoDeleteStyle() {
-      if (!deletedSmvStack.length) return showToast("Nothing to undo");
-      const item = deletedSmvStack.pop();
-      updateUndoSmvBtn();
-      const idx = state.styles.findIndex(s => s.buyer.toLowerCase() === item.buyer.toLowerCase() && s.style.toLowerCase() === item.style.toLowerCase());
-      if (idx >= 0) state.styles[idx] = item; else state.styles.push(item);
-      saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly();
-      showToast(`Restored ${item.style}!`);
-      callAppsScript({ action: "saveSMV", ...item, colors: (item.colors || []).join(", ") }).catch(() => {});
-    }
+    function updateUndoSmvBtn() { const btn = document.getElementById("btnUndoDeletedSmv"); if (!btn) return; btn.classList.toggle("hidden", deletedSmvStack.length === 0); if (deletedSmvStack.length > 0) btn.textContent = `↩ Undo (${deletedSmvStack[deletedSmvStack.length - 1].style})`; }
+    function saveAdminSMV() { if (adminNewColorInput.value.trim()) addAdminColorTag(); const buyer = adminBuyer.value.trim(), style = adminStyle.value.trim(); if (!buyer || !style) return showToast("Buyer & Style required"); const item = { buyer, style, linkingSmv: +adminLinkingSMV.value||0, trimmingSmv: +adminTrimmingSMV.value||0, secondLinkingSmv: +admin2ndLinkingSMV.value||0, secondTrimmingSmv: +admin2ndTrimmingSMV.value||0, colors: [...adminDraftColors], updatedAt: getTodayISO() }; const i = state.styles.findIndex(s => s.buyer.toLowerCase() === buyer.toLowerCase() && s.style.toLowerCase() === style.toLowerCase()); if (i >= 0) state.styles[i] = item; else state.styles.push(item); saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); showToast("SMV Saved!"); callAppsScript({ action: "saveSMV", ...item, colors: item.colors.join(", ") }).catch(() => {}); }
+    function editStyle(b, st) { const f = state.styles.find(s => s.buyer === b && s.style === st); if (!f) return; adminBuyer.value = f.buyer; adminStyle.value = f.style; adminLinkingSMV.value = f.linkingSmv; adminTrimmingSMV.value = f.trimmingSmv; admin2ndLinkingSMV.value = f.secondLinkingSmv; admin2ndTrimmingSMV.value = f.secondTrimmingSMV; adminDraftColors = [...(f.colors||[])]; renderAdminColorChips(); }
+    function deleteStyle(b, st) { const target = state.styles.find(s => s.buyer === b && s.style === st); if (!target || !confirm(`Delete ${st}?`)) return; deletedSmvStack.push(JSON.parse(JSON.stringify(target))); updateUndoSmvBtn(); state.styles = state.styles.filter(s => !(s.buyer === b && s.style === st)); saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); callAppsScript({ action: "deleteSMV", buyer: b, style: st }).catch(() => {}); }
+    function undoDeleteStyle() { if (!deletedSmvStack.length) return; const item = deletedSmvStack.pop(); updateUndoSmvBtn(); state.styles.push(item); saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); callAppsScript({ action: "saveSMV", ...item, colors: (item.colors || []).join(", ") }).catch(() => {}); }
     function clearAdminForm() { adminBuyer.value = adminStyle.value = adminLinkingSMV.value = adminTrimmingSMV.value = admin2ndLinkingSMV.value = admin2ndTrimmingSMV.value = ""; adminDraftColors = []; renderAdminColorChips(); }
-    function renderAdminView() {
-      const buyers = [...new Set(state.styles.map(s => s.buyer))].sort();
-      adminStatsChips.innerHTML = `<span class="chip-mint">Buyers: ${buyers.length}</span><span class="chip-yellow">Styles: ${state.styles.length}</span>`;
-      adminFoldersGrid.innerHTML = `<div class="folder-tile ${state.selectedFolder==="ALL"?"active":""}" onclick="state.selectedFolder='ALL';renderAdminView()">All (${state.styles.length})</div>` + buyers.map(b => `<div class="folder-tile ${state.selectedFolder===b?"active":""}" onclick="state.selectedFolder='${escJs(b)}';renderAdminView()">${escHtml(b)}</div>`).join("");
-      const q = adminSearch.value.toLowerCase();
-      adminStyleBody.innerHTML = state.styles.filter(s => (state.selectedFolder === "ALL" || s.buyer === state.selectedFolder) && (!q || `${s.buyer} ${s.style}`.toLowerCase().includes(q))).map(s => `<tr><td>${escHtml(s.buyer)}</td><td>${escHtml(s.style)}</td><td>${escHtml((s.colors||[]).join(", "))}</td><td>${(+s.linkingSmv||0).toFixed(2)}</td><td>${(+s.trimmingSmv||0).toFixed(2)}</td><td>${(+s.secondLinkingSmv||0).toFixed(2)}</td><td>${(+s.secondTrimmingSmv||0).toFixed(2)}</td><td>${escHtml(s.updatedAt||"-")}</td><td><button class="btn-edit" onclick="editStyle('${escJs(s.buyer)}','${escJs(s.style)}')">Edit</button><button class="btn-del" onclick="deleteStyle('${escJs(s.buyer)}','${escJs(s.style)}')">Del</button></td></tr>`).join("");
-    }
+    function renderAdminView() { const buyers = [...new Set(state.styles.map(s => s.buyer))].sort(); adminStatsChips.innerHTML = `<span class="chip-mint">Buyers: ${buyers.length}</span><span class="chip-yellow">Styles: ${state.styles.length}</span>`; adminFoldersGrid.innerHTML = `<div class="folder-tile ${state.selectedFolder==="ALL"?"active":""}" onclick="state.selectedFolder='ALL';renderAdminView()">All (${state.styles.length})</div>` + buyers.map(b => `<div class="folder-tile ${state.selectedFolder===b?"active":""}" onclick="state.selectedFolder='${escJs(b)}';renderAdminView()">${escHtml(b)}</div>`).join(""); const q = adminSearch.value.toLowerCase(); adminStyleBody.innerHTML = state.styles.filter(s => (state.selectedFolder === "ALL" || s.buyer === state.selectedFolder) && (!q || `${s.buyer} ${s.style}`.toLowerCase().includes(q))).map(s => `<tr><td>${escHtml(s.buyer)}</td><td>${escHtml(s.style)}</td><td>${escHtml((s.colors||[]).join(", "))}</td><td>${(+s.linkingSmv||0).toFixed(2)}</td><td>${(+s.trimmingSmv||0).toFixed(2)}</td><td>${(+s.secondLinkingSmv||0).toFixed(2)}</td><td>${(+s.secondTrimmingSmv||0).toFixed(2)}</td><td>${escHtml(s.updatedAt||"-")}</td><td><button class="btn-edit" onclick="editStyle('${escJs(s.buyer)}','${escJs(s.style)}')">Edit</button><button class="btn-del" onclick="deleteStyle('${escJs(s.buyer)}','${escJs(s.style)}')">Del</button></td></tr>`).join(""); }
 
     function buildFloorPerfBlock(op, floor, fromD, toD, ids) {
-      const isLinking = op === "Linking";
-      const pri = isLinking ? "linking" : "trimming";
-      const sec = isLinking ? "2nd linking" : "2nd trimming";
-      const m = {}, n = {};
-      const trimMap = {};
-
+      const isLinking = op === "Linking", pri = isLinking ? "linking" : "trimming", sec = isLinking ? "2nd linking" : "2nd trimming";
+      const m = {}, n = {}, trimMap = {};
       state.entries.forEach(e => {
         const eo = String(e.operation||"").toLowerCase();
         if (getFloorByLine(e.line) !== floor || (fromD && e.date < fromD) || (toD && e.date > toD)) return;
-        if (eo === pri || eo === sec) {
-          if (!m[e.line]) m[e.line] = { p: 0, mp: 0, s: 0, w: 0 };
-          if (eo === pri) m[e.line].p += +e.totalProduction||0;
-          else n[e.line] = (n[e.line]||0) + (+e.totalProduction||0);
-          m[e.line].mp += +e.ttlMP||0;
-          m[e.line].s += +e.totalSAH||0;
-          m[e.line].w += +e.totalWH||0;
-        }
-        if (isLinking && (eo === "trimming" || eo === "2nd trimming")) {
-          if (!trimMap[e.line]) trimMap[e.line] = { s: 0, w: 0 };
-          trimMap[e.line].s += +e.totalSAH||0;
-          trimMap[e.line].w += +e.totalWH||0;
-        }
+        if (eo === pri || eo === sec) { if (!m[e.line]) m[e.line] = { p: 0, mp: 0, s: 0, w: 0 }; if (eo === pri) m[e.line].p += +e.totalProduction||0; else n[e.line] = (n[e.line]||0) + (+e.totalProduction||0); m[e.line].mp += +e.ttlMP||0; m[e.line].s += +e.totalSAH||0; m[e.line].w += +e.totalWH||0; }
+        if (isLinking && (eo === "trimming" || eo === "2nd trimming")) { if (!trimMap[e.line]) trimMap[e.line] = { s: 0, w: 0 }; trimMap[e.line].s += +e.totalSAH||0; trimMap[e.line].w += +e.totalWH||0; }
       });
-
       let sp = 0, smp = 0, ss = 0, sw = 0, sumOverall = 0, countOverall = 0;
       const rows = Object.keys(m).sort((a,b) => getLineNumber(a) - getLineNumber(b)).map(l => {
-        const d = m[l];
-        const linkEff = d.w > 0 ? (d.s / d.w) * 100 : 0;
-        sp += d.p; smp += d.mp; ss += d.s; sw += d.w;
+        const d = m[l], linkEff = d.w > 0 ? (d.s / d.w) * 100 : 0; sp += d.p; smp += d.mp; ss += d.s; sw += d.w;
         let overallTd = "";
-        if (isLinking) {
-          const td = trimMap[l];
-          const trimEff = (td && td.w > 0) ? (td.s / td.w) * 100 : null;
-          const overallEff = trimEff !== null ? (linkEff + trimEff) / 2 : linkEff;
-          if (d.w > 0 || trimEff !== null) { sumOverall += overallEff; countOverall++; }
-          overallTd = `<td class="overall-eff-cell">${overallEff.toFixed(2)}%</td>`;
-        }
+        if (isLinking) { const td = trimMap[l], trimEff = (td && td.w > 0) ? (td.s / td.w) * 100 : null, overallEff = trimEff !== null ? (linkEff + trimEff) / 2 : linkEff; if (d.w > 0 || trimEff !== null) { sumOverall += overallEff; countOverall++; } overallTd = `<td class="overall-eff-cell">${overallEff.toFixed(2)}%</td>`; }
         return `<tr><td><strong>${l}</strong></td><td>${d.p}</td><td>${d.mp}</td><td>${d.s.toFixed(2)}</td><td>${d.w.toFixed(2)}</td><td>${(d.mp>0?d.w/d.mp:0).toFixed(2)}</td><td><strong>${linkEff.toFixed(2)}%</strong></td>${overallTd}</tr>`;
       }).join("");
-
-      const colCount = isLinking ? 8 : 7;
-      const avgEff = sw > 0 ? (ss / sw) * 100 : 0;
+      const colCount = isLinking ? 8 : 7, avgEff = sw > 0 ? (ss / sw) * 100 : 0;
       const totalOverallTd = isLinking ? `<td class="overall-eff-cell">${countOverall > 0 ? (sumOverall / countOverall).toFixed(2) + "%" : "0.00%"}</td>` : "";
-
-      document.getElementById(ids.p).textContent = sp;
-      document.getElementById(ids.mp).textContent = smp;
-      document.getElementById(ids.s).textContent = ss.toFixed(2);
-      document.getElementById(ids.w).textContent = sw.toFixed(2);
-      document.getElementById(ids.e).textContent = avgEff.toFixed(2) + "%";
+      document.getElementById(ids.p).textContent = sp; document.getElementById(ids.mp).textContent = smp; document.getElementById(ids.s).textContent = ss.toFixed(2); document.getElementById(ids.w).textContent = sw.toFixed(2); document.getElementById(ids.e).textContent = avgEff.toFixed(2) + "%";
       document.getElementById(ids.tb).innerHTML = rows + (rows ? `<tr class="total-row"><td>Total</td><td>${sp}</td><td>${smp}</td><td>${ss.toFixed(2)}</td><td>${sw.toFixed(2)}</td><td>${(smp>0?sw/smp:0).toFixed(2)}</td><td>${avgEff.toFixed(2)}%</td>${totalOverallTd}</tr>` : `<tr><td colspan="${colCount}">No data</td></tr>`);
       document.getElementById(ids.nt).innerHTML = Object.keys(n).map(l => `<span class="note-line-chip">${l}: ${n[l]} Pcs</span>`).join("") || `<span class="note-line-chip">None</span>`;
     }
-    function renderOperationPerf(op) {
-      const isLink = op === "Linking";
-      const f = (isLink ? linkFrom : trimFrom).value;
-      const t = (isLink ? linkTo : trimTo).value;
-      const p = isLink ? "link" : "trim";
-      const bodyPrefix = isLink ? "linking" : "trimming";
-      buildFloorPerfBlock(op, "3RD", f, t, { p: p+"3TotalProd", mp: p+"3TotalMP", s: p+"3TotalSAH", w: p+"3TotalWH", e: p+"3TotalEff", tb: bodyPrefix+"3PerfBody", nt: "second"+op+"3NoteChips" });
-      buildFloorPerfBlock(op, "2ND", f, t, { p: p+"2TotalProd", mp: p+"2TotalMP", s: p+"2TotalSAH", w: p+"2TotalWH", e: p+"2TotalEff", tb: bodyPrefix+"2PerfBody", nt: "second"+op+"2NoteChips" });
-    }
+    function renderOperationPerf(op) { const isLink = op === "Linking", f = (isLink ? linkFrom : trimFrom).value, t = (isLink ? linkTo : trimTo).value, p = isLink ? "link" : "trim", bodyPrefix = isLink ? "linking" : "trimming"; buildFloorPerfBlock(op, "3RD", f, t, { p: p+"3TotalProd", mp: p+"3TotalMP", s: p+"3TotalSAH", w: p+"3TotalWH", e: p+"3TotalEff", tb: bodyPrefix+"3PerfBody", nt: "second"+op+"3NoteChips" }); buildFloorPerfBlock(op, "2ND", f, t, { p: p+"2TotalProd", mp: p+"2TotalMP", s: p+"2TotalSAH", w: p+"2TotalWH", e: p+"2TotalEff", tb: bodyPrefix+"2PerfBody", nt: "second"+op+"2NoteChips" }); }
     function resetOpFilter(op) { if (op==="Linking") linkFrom.value = linkTo.value = ""; else trimFrom.value = trimTo.value = ""; renderOperationPerf(op); }
-
-    function buildFloorKpi(floor, f, t, ids) {
-      const m = {};
-      state.entries.forEach(e => { if (getFloorByLine(e.line) !== floor || (f && e.date < f) || (t && e.date > t)) return; const o = String(e.operation||"").toLowerCase(); if (!m[e.line]) m[e.line] = { l:0, tr:0, s:0, w:0 }; if (o==="linking") m[e.line].l += +e.totalProduction||0; if (o==="trimming") m[e.line].tr += +e.totalProduction||0; m[e.line].s += +e.totalSAH||0; m[e.line].w += +e.totalWH||0; });
-      let gl=0, gtr=0, gs=0, gw=0;
-      const html = Object.keys(m).sort((a,b)=>getLineNumber(a)-getLineNumber(b)).map(l => { const d=m[l]; gl+=d.l; gtr+=d.tr; gs+=d.s; gw+=d.w; return `<tr><td>${l}</td><td>${d.l}</td><td>${d.tr}</td><td>${d.s.toFixed(2)}</td><td>${d.w.toFixed(2)}</td><td>${(d.w>0?(d.s/d.w)*100:0).toFixed(2)}%</td></tr>`; }).join("");
-      document.getElementById(ids.l).textContent=gl; document.getElementById(ids.tr).textContent=gtr; document.getElementById(ids.s).textContent=gs.toFixed(2); document.getElementById(ids.w).textContent=gw.toFixed(2); document.getElementById(ids.e).textContent=(gw>0?(gs/gw)*100:0).toFixed(2)+"%";
-      document.getElementById(ids.tb).innerHTML = html || `<tr><td colspan="6">No data</td></tr>`;
-    }
+    function buildFloorKpi(floor, f, t, ids) { const m = {}; state.entries.forEach(e => { if (getFloorByLine(e.line) !== floor || (f && e.date < f) || (t && e.date > t)) return; const o = String(e.operation||"").toLowerCase(); if (!m[e.line]) m[e.line] = { l:0, tr:0, s:0, w:0 }; if (o==="linking") m[e.line].l += +e.totalProduction||0; if (o==="trimming") m[e.line].tr += +e.totalProduction||0; m[e.line].s += +e.totalSAH||0; m[e.line].w += +e.totalWH||0; }); let gl=0, gtr=0, gs=0, gw=0; const html = Object.keys(m).sort((a,b)=>getLineNumber(a)-getLineNumber(b)).map(l => { const d=m[l]; gl+=d.l; gtr+=d.tr; gs+=d.s; gw+=d.w; return `<tr><td>${l}</td><td>${d.l}</td><td>${d.tr}</td><td>${d.s.toFixed(2)}</td><td>${d.w.toFixed(2)}</td><td>${(d.w>0?(d.s/d.w)*100:0).toFixed(2)}%</td></tr>`; }).join(""); document.getElementById(ids.l).textContent=gl; document.getElementById(ids.tr).textContent=gtr; document.getElementById(ids.s).textContent=gs.toFixed(2); document.getElementById(ids.w).textContent=gw.toFixed(2); document.getElementById(ids.e).textContent=(gw>0?(gs/gw)*100:0).toFixed(2)+"%"; document.getElementById(ids.tb).innerHTML = html || `<tr><td colspan="6">No data</td></tr>`; }
     function renderOverallKpi() { buildFloorKpi("3RD", kpiFrom.value, kpiTo.value, { l:"kpi3SumLink", tr:"kpi3SumTrim", s:"kpi3SumSAH", w:"kpi3SumWH", e:"kpi3SumEff", tb:"overallKpi3Body" }); buildFloorKpi("2ND", kpiFrom.value, kpiTo.value, { l:"kpi2SumLink", tr:"kpi2SumTrim", s:"kpi2SumSAH", w:"kpi2SumWH", e:"kpi2SumEff", tb:"overallKpi2Body" }); }
     function resetKpiFilter() { kpiFrom.value = kpiTo.value = ""; renderOverallKpi(); }
-
-    function renderStyleSummary() {
-      const m = {};
-      state.entries.forEach(e => {
-        const o = String(e.operation||"").toLowerCase(); if (o!=="linking" && o!=="trimming") return;
-        if ((sumFloor.value!=="ALL" && getFloorByLine(e.line)!==sumFloor.value) || (sumFrom.value && e.date<sumFrom.value) || (sumTo.value && e.date>sumTo.value)) return;
-        const k = `${e.buyer.toLowerCase()}|||${e.style.toLowerCase()}`; if (hiddenStyleKeys.includes(k)) return;
-        if (sumSearch.value && !`${e.buyer} ${e.style} ${e.color}`.toLowerCase().includes(sumSearch.value.toLowerCase())) return;
-        if (!m[k]) m[k] = { b:e.buyer, s:e.style, c:{} }; if (!m[k].c[e.color]) m[k].c[e.color] = { l:0, t:0 };
-        if (o==="linking") m[k].c[e.color].l += +e.totalProduction||0; else m[k].c[e.color].t += +e.totalProduction||0;
-      });
-      const keys = Object.keys(m).sort();
-      completedStyleSelect.innerHTML = `<option value="">-- Completed Style --</option>` + keys.map(k => `<option value="${escAttr(k)}">${escHtml(m[k].b+" - "+m[k].s)}</option>`).join("");
-      let gl=0, gt=0, html="";
-      keys.forEach(k => {
-        let sl=0, st=0;
-        Object.keys(m[k].c).forEach(col => { const v=m[k].c[col], w=v.t-v.l; sl+=v.l; st+=v.t; html += `<tr><td>${escHtml(m[k].b)}</td><td>${escHtml(m[k].s)}</td><td>${escHtml(col)}</td><td>${v.l}</td><td>${v.t}</td><td class="${w<0?"wip-neg-cell":w>0?"wip-pos-cell":"wip-zero-cell"}">${w}</td></tr>`; });
-        gl+=sl; gt+=st; html += `<tr class="sub-row"><td>${escHtml(m[k].b)}</td><td>Style Total (${escHtml(m[k].s)})</td><td>All Colors</td><td>${sl}</td><td>${st}</td><td>${st-sl}</td></tr>`;
-      });
-      styleWipBadge.textContent = `Grand WIP: ${gt-gl} Pcs`;
-      styleSummaryAllBody.innerHTML = html + (keys.length ? `<tr class="total-row"><td>Grand Total</td><td>All Styles</td><td>-</td><td>${gl}</td><td>${gt}</td><td>${gt-gl}</td></tr>` : `<tr><td colspan="6">No data</td></tr>`);
-    }
+    function renderStyleSummary() { const m = {}; state.entries.forEach(e => { const o = String(e.operation||"").toLowerCase(); if (o!=="linking" && o!=="trimming") return; if ((sumFloor.value!=="ALL" && getFloorByLine(e.line)!==sumFloor.value) || (sumFrom.value && e.date<sumFrom.value) || (sumTo.value && e.date>sumTo.value)) return; const k = `${e.buyer.toLowerCase()}|||${e.style.toLowerCase()}`; if (hiddenStyleKeys.includes(k)) return; if (sumSearch.value && !`${e.buyer} ${e.style} ${e.color}`.toLowerCase().includes(sumSearch.value.toLowerCase())) return; if (!m[k]) m[k] = { b:e.buyer, s:e.style, c:{} }; if (!m[k].c[e.color]) m[k].c[e.color] = { l:0, t:0 }; if (o==="linking") m[k].c[e.color].l += +e.totalProduction||0; else m[k].c[e.color].t += +e.totalProduction||0; }); const keys = Object.keys(m).sort(); completedStyleSelect.innerHTML = `<option value="">-- Completed Style --</option>` + keys.map(k => `<option value="${escAttr(k)}">${escHtml(m[k].b+" - "+m[k].s)}</option>`).join(""); let gl=0, gt=0, html=""; keys.forEach(k => { let sl=0, st=0; Object.keys(m[k].c).forEach(col => { const v=m[k].c[col], w=v.t-v.l; sl+=v.l; st+=v.t; html += `<tr><td>${escHtml(m[k].b)}</td><td>${escHtml(m[k].s)}</td><td>${escHtml(col)}</td><td>${v.l}</td><td>${v.t}</td><td class="${w<0?"wip-neg-cell":w>0?"wip-pos-cell":"wip-zero-cell"}">${w}</td></tr>`; }); gl+=sl; gt+=st; html += `<tr class="sub-row"><td>${escHtml(m[k].b)}</td><td>Style Total (${escHtml(m[k].s)})</td><td>All Colors</td><td>${sl}</td><td>${st}</td><td>${st-sl}</td></tr>`; }); styleWipBadge.textContent = `Grand WIP: ${gt-gl} Pcs`; styleSummaryAllBody.innerHTML = html + (keys.length ? `<tr class="total-row"><td>Grand Total</td><td>All Styles</td><td>-</td><td>${gl}</td><td>${gt}</td><td>${gt-gl}</td></tr>` : `<tr><td colspan="6">No data</td></tr>`); }
     function deleteSelectedCompletedStyle() { if (!completedStyleSelect.value) return; hiddenStyleKeys.push(completedStyleSelect.value); localStorage.setItem(HIDDEN_STYLES_KEY, JSON.stringify(hiddenStyleKeys)); btnRestoreHiddenStyles.classList.remove("hidden"); renderStyleSummary(); }
     function restoreHiddenStyles() { hiddenStyleKeys = []; localStorage.setItem(HIDDEN_STYLES_KEY, "[]"); btnRestoreHiddenStyles.classList.add("hidden"); renderStyleSummary(); }
     function resetStyleSummaryFilter() { sumFloor.value = "ALL"; sumSearch.value = sumFrom.value = sumTo.value = ""; renderStyleSummary(); }
-
-    function renderOperationDetails(op) {
-      const fl = (op==="Linking"?linkDetailFloor:trimDetailFloor).value, ln = (op==="Linking"?linkDetailLine:trimDetailLine).value, f = (op==="Linking"?linkDetailFrom:trimDetailFrom).value, t = (op==="Linking"?linkDetailTo:trimDetailTo).value;
-      const pri = op==="Linking"?"linking":"trimming", sec = op==="Linking"?"2nd linking":"2nd trimming", m = {};
-      state.entries.forEach(e => { const o = String(e.operation||"").toLowerCase(); if ((o!==pri && o!==sec) || (fl!=="ALL" && getFloorByLine(e.line)!==fl) || (ln!=="ALL" && getLineNumber(e.line)!==getLineNumber(ln)) || (f && e.date<f) || (t && e.date>t)) return; const k = `${e.date}|||${e.line}|||${e.style}`; if (!m[k]) m[k] = { d:e.date, l:e.line, s:e.style, p1:0, p2:0 }; if (o===pri) m[k].p1 += +e.totalProduction||0; else m[k].p2 += +e.totalProduction||0; });
-      document.getElementById(op==="Linking"?"linkingDetailsBody":"trimmingDetailsBody").innerHTML = Object.values(m).sort((a,b) => a.d.localeCompare(b.d) || getLineNumber(a.l) - getLineNumber(b.l)).map(x => `<tr><td>${x.d}</td><td>${getFloorLabel(x.l)}</td><td>${x.l}</td><td>${escHtml(x.s)}</td><td>${x.p1}</td><td>${x.p2}</td></tr>`).join("") || `<tr><td colspan="6">No records</td></tr>`;
-    }
+    function renderOperationDetails(op) { const fl = (op==="Linking"?linkDetailFloor:trimDetailFloor).value, ln = (op==="Linking"?linkDetailLine:trimDetailLine).value, f = (op==="Linking"?linkDetailFrom:trimDetailFrom).value, t = (op==="Linking"?linkDetailTo:trimDetailTo).value; const pri = op==="Linking"?"linking":"trimming", sec = op==="Linking"?"2nd linking":"2nd trimming", m = {}; state.entries.forEach(e => { const o = String(e.operation||"").toLowerCase(); if ((o!==pri && o!==sec) || (fl!=="ALL" && getFloorByLine(e.line)!==fl) || (ln!=="ALL" && getLineNumber(e.line)!==getLineNumber(ln)) || (f && e.date<f) || (t && e.date>t)) return; const k = `${e.date}|||${e.line}|||${e.style}`; if (!m[k]) m[k] = { d:e.date, l:e.line, s:e.style, p1:0, p2:0 }; if (o===pri) m[k].p1 += +e.totalProduction||0; else m[k].p2 += +e.totalProduction||0; }); document.getElementById(op==="Linking"?"linkingDetailsBody":"trimmingDetailsBody").innerHTML = Object.values(m).sort((a,b) => a.d.localeCompare(b.d) || getLineNumber(a.l) - getLineNumber(b.l)).map(x => `<tr><td>${x.d}</td><td>${getFloorLabel(x.l)}</td><td>${x.l}</td><td>${escHtml(x.s)}</td><td>${x.p1}</td><td>${x.p2}</td></tr>`).join("") || `<tr><td colspan="6">No records</td></tr>`; }
     function resetDetailFilter(op) { if (op==="Linking") { linkDetailFloor.value = linkDetailLine.value = "ALL"; linkDetailFrom.value = linkDetailTo.value = ""; } else { trimDetailFloor.value = trimDetailLine.value = "ALL"; trimDetailFrom.value = trimDetailTo.value = ""; } renderOperationDetails(op); }
-
-    function renderBars(lines, pri, sec, id) {
-      const m = {}; lines.forEach(l => m[l] = { s:0, w:0 });
-      state.entries.forEach(e => { const o = String(e.operation||"").toLowerCase(); if (m[e.line] && (o===pri || o===sec) && (!graphFrom.value || e.date>=graphFrom.value) && (!graphTo.value || e.date<=graphTo.value)) { m[e.line].s += +e.totalSAH||0; m[e.line].w += +e.totalWH||0; } });
-      document.getElementById(id).innerHTML = lines.map(l => { const e = m[l].w>0?(m[l].s/m[l].w)*100:0; return `<div class="eff-bar-item"><div class="eff-bar-label">${l}</div><div class="eff-bar-track"><div class="eff-bar-fill ${e>=75?"bar-good":e>=50?"bar-mid":"bar-low"}" style="width:${Math.min(100,e).toFixed(1)}%"></div></div><div class="eff-bar-val">${e.toFixed(1)}%</div></div>`; }).join("");
-    }
+    function renderBars(lines, pri, sec, id) { const m = {}; lines.forEach(l => m[l] = { s:0, w:0 }); state.entries.forEach(e => { const o = String(e.operation||"").toLowerCase(); if (m[e.line] && (o===pri || o===sec) && (!graphFrom.value || e.date>=graphFrom.value) && (!graphTo.value || e.date<=graphTo.value)) { m[e.line].s += +e.totalSAH||0; m[e.line].w += +e.totalWH||0; } }); document.getElementById(id).innerHTML = lines.map(l => { const e = m[l].w>0?(m[l].s/m[l].w)*100:0; return `<div class="eff-bar-item"><div class="eff-bar-label">${l}</div><div class="eff-bar-track"><div class="eff-bar-fill ${e>=75?"bar-good":e>=50?"bar-mid":"bar-low"}" style="width:${Math.min(100,e).toFixed(1)}%"></div></div><div class="eff-bar-val">${e.toFixed(1)}%</div></div>`; }).join(""); }
     function renderEfficiencyGraph() { const o = graphOp.value.toLowerCase(); renderBars(LINES_01_TO_16, o, "2nd "+o, "graph3rdFloorBars"); renderBars(LINES_17_TO_33, o, "2nd "+o, "graph2ndFloorBars"); }
     function resetGraphFilter() { graphFrom.value = graphTo.value = ""; renderEfficiencyGraph(); }
 
     function buildSingleDailyReportTable(dt, lines, floorText, opName, tbodyId, metaDateId, targetMaxHour = null) {
-      const pri = opName.toLowerCase();
-      const metaEl = document.getElementById(metaDateId);
-      if (metaEl) metaEl.textContent = `Date: ${dt}`;
-      let html = "";
-      let grandProd = 0, grandSAH = 0, grandMP = 0, grandWH = 0;
-      let sumOverall = 0, countOverall = 0;
-
+      const pri = opName.toLowerCase(), metaEl = document.getElementById(metaDateId); if (metaEl) metaEl.textContent = `Date: ${dt}`;
+      let html = "", grandProd = 0, grandSAH = 0, grandMP = 0, grandWH = 0, sumOverall = 0, countOverall = 0;
       const sortedLines = [...lines].sort((a, b) => getLineNumber(a) - getLineNumber(b));
-
-      // Only scales down lines whose average hours STRICTLY exceed targetMaxHour
       const scaleLineEntries = (arr) => {
         if (!targetMaxHour || targetMaxHour <= 0 || arr.length === 0) return arr;
-        const mpSum = arr.reduce((a, r) => a + (+r.ttlMP || 0), 0);
-        const whSum = arr.reduce((a, r) => a + (+r.totalWH || 0), 0);
-        const avgHr = mpSum > 0 ? whSum / mpSum : 0;
-        if (avgHr > targetMaxHour) {
-          const ratio = targetMaxHour / avgHr;
-          return arr.map(r => ({
-            ...r,
-            smv: (+r.smv || 0) * ratio,
-            totalSAH: (+r.totalSAH || 0) * ratio,
-            totalWH: (+r.totalWH || 0) * ratio
-          }));
-        }
-        return arr; // Unchanged if <= targetMaxHour
+        const mpSum = arr.reduce((a, r) => a + (+r.ttlMP || 0), 0), whSum = arr.reduce((a, r) => a + (+r.totalWH || 0), 0), avgHr = mpSum > 0 ? whSum / mpSum : 0;
+        if (avgHr > targetMaxHour) { const ratio = targetMaxHour / avgHr; return arr.map(r => ({ ...r, smv: (+r.smv || 0) * ratio, totalSAH: (+r.totalSAH || 0) * ratio, totalWH: (+r.totalWH || 0) * ratio })); }
+        return arr;
       };
-
       sortedLines.forEach(ln => {
         const targetLineNo = getLineNumber(ln);
-        const rawRows = state.entries.filter(e =>
-          e.date === dt &&
-          getLineNumber(e.line) === targetLineNo &&
-          String(e.operation || "").trim().toLowerCase() === pri
-        );
-        const rawLinkRows = state.entries.filter(e =>
-          e.date === dt &&
-          getLineNumber(e.line) === targetLineNo &&
-          String(e.operation || "").trim().toLowerCase() === "linking"
-        );
-        const rawTrimRows = state.entries.filter(e =>
-          e.date === dt &&
-          getLineNumber(e.line) === targetLineNo &&
-          String(e.operation || "").trim().toLowerCase() === "trimming"
-        );
-
-        const rows = scaleLineEntries(rawRows);
-        const linkRows = scaleLineEntries(rawLinkRows);
-        const trimRows = scaleLineEntries(rawTrimRows);
-
-        const totalProd = rows.reduce((a, r) => a + (+r.totalProduction || 0), 0);
-        const totalSAH = rows.reduce((a, r) => a + (+r.totalSAH || 0), 0);
-        const totalMP = rows.reduce((a, r) => a + (+r.ttlMP || 0), 0);
-        const totalWH = rows.reduce((a, r) => a + (+r.totalWH || 0), 0);
-        const eff = totalWH > 0 ? (totalSAH / totalWH) * 100 : 0;
-
-        const lSAH = linkRows.reduce((a, r) => a + (+r.totalSAH || 0), 0);
-        const lWH = linkRows.reduce((a, r) => a + (+r.totalWH || 0), 0);
-        const tSAH = trimRows.reduce((a, r) => a + (+r.totalSAH || 0), 0);
-        const tWH = trimRows.reduce((a, r) => a + (+r.totalWH || 0), 0);
-        const hasLink = lWH > 0;
-        const hasTrim = tWH > 0;
-        const lEff = hasLink ? (lSAH / lWH) * 100 : 0;
-        const tEff = hasTrim ? (tSAH / tWH) * 100 : 0;
+        const rows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === pri));
+        const linkRows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === "linking"));
+        const trimRows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === "trimming"));
+        const totalProd = rows.reduce((a, r) => a + (+r.totalProduction || 0), 0), totalSAH = rows.reduce((a, r) => a + (+r.totalSAH || 0), 0), totalMP = rows.reduce((a, r) => a + (+r.ttlMP || 0), 0), totalWH = rows.reduce((a, r) => a + (+r.totalWH || 0), 0), eff = totalWH > 0 ? (totalSAH / totalWH) * 100 : 0;
+        const lSAH = linkRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), lWH = linkRows.reduce((a, r) => a + (+r.totalWH || 0), 0), tSAH = trimRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), tWH = trimRows.reduce((a, r) => a + (+r.totalWH || 0), 0);
+        const hasLink = lWH > 0, hasTrim = tWH > 0, lEff = hasLink ? (lSAH / lWH) * 100 : 0, tEff = hasTrim ? (tSAH / tWH) * 100 : 0;
         let overallEffText = "";
-        if (hasLink && hasTrim) {
-          const ov = (lEff + tEff) / 2;
-          overallEffText = ov.toFixed(2) + "%";
-          sumOverall += ov; countOverall++;
-        } else if (hasLink) {
-          overallEffText = lEff.toFixed(2) + "%";
-          sumOverall += lEff; countOverall++;
-        } else if (hasTrim) {
-          overallEffText = tEff.toFixed(2) + "%";
-          sumOverall += tEff; countOverall++;
-        }
-
+        if (hasLink && hasTrim) { const ov = (lEff + tEff) / 2; overallEffText = ov.toFixed(2) + "%"; sumOverall += ov; countOverall++; }
+        else if (hasLink) { overallEffText = lEff.toFixed(2) + "%"; sumOverall += lEff; countOverall++; }
+        else if (hasTrim) { overallEffText = tEff.toFixed(2) + "%"; sumOverall += tEff; countOverall++; }
         grandProd += totalProd; grandSAH += totalSAH; grandMP += totalMP; grandWH += totalWH;
-
         const rowCount = Math.max(4, rows.length);
         for (let i = 0; i < rowCount; i++) {
-          const item = rows[i];
-          const isLast = i === rowCount - 1;
+          const item = rows[i], isLast = i === rowCount - 1;
           html += `<tr class="${isLast ? "jl-block-end" : "jl-sub-row"}">`;
           if (i === 0) html += `<td class="jl-merged col-line" rowspan="${rowCount}">${escHtml(ln)}</td>`;
-          html += `<td class="col-buyer">${item ? escHtml(item.buyer) : "&nbsp;"}</td>`;
-          html += `<td class="col-style">${item ? escHtml(item.style) : "&nbsp;"}</td>`;
-          html += `<td class="col-smv">${item ? (+item.smv || 0).toFixed(2) : "&nbsp;"}</td>`;
-          html += `<td class="col-prod">${item ? (+item.totalProduction || 0) : "&nbsp;"}</td>`;
+          html += `<td class="col-buyer">${item ? escHtml(item.buyer) : "&nbsp;"}</td><td class="col-style">${item ? escHtml(item.style) : "&nbsp;"}</td><td class="col-smv">${item ? (+item.smv || 0).toFixed(2) : "&nbsp;"}</td><td class="col-prod">${item ? (+item.totalProduction || 0) : "&nbsp;"}</td>`;
           if (i === 0) html += `<td class="jl-merged col-tprod" rowspan="${rowCount}">${totalProd ? totalProd.toLocaleString() : ""}</td>`;
           html += `<td class="col-sah">${item ? (+item.totalSAH || 0).toFixed(2) : "&nbsp;"}</td>`;
-          if (i === 0) html += `<td class="jl-merged col-tsah" rowspan="${rowCount}">${totalSAH ? totalSAH.toFixed(2) : ""}</td>`;
-          if (i === 0) html += `<td class="jl-merged col-mp" rowspan="${rowCount}">${totalMP ? totalMP : ""}</td>`;
-          if (i === 0) html += `<td class="jl-merged col-twh" rowspan="${rowCount}">${totalWH ? totalWH.toFixed(2) : ""}</td>`;
-          if (i === 0) html += `<td class="jl-merged col-eff" rowspan="${rowCount}">${totalWH > 0 ? eff.toFixed(2) + "%" : ""}</td>`;
-          if (i === 0) html += `<td class="jl-overall-eff col-oeff" rowspan="${rowCount}">${overallEffText}</td>`;
-          if (i === 0) html += `<td class="jl-merged col-rem" rowspan="${rowCount}">&nbsp;</td>`;
+          if (i === 0) html += `<td class="jl-merged col-tsah" rowspan="${rowCount}">${totalSAH ? totalSAH.toFixed(2) : ""}</td><td class="jl-merged col-mp" rowspan="${rowCount}">${totalMP ? totalMP : ""}</td><td class="jl-merged col-twh" rowspan="${rowCount}">${totalWH ? totalWH.toFixed(2) : ""}</td><td class="jl-merged col-eff" rowspan="${rowCount}">${totalWH > 0 ? eff.toFixed(2) + "%" : ""}</td><td class="jl-overall-eff col-oeff" rowspan="${rowCount}">${overallEffText}</td><td class="jl-merged col-rem" rowspan="${rowCount}">&nbsp;</td>`;
           html += `</tr>`;
         }
       });
-
-      const grandEff = grandWH > 0 ? (grandSAH / grandWH) * 100 : 0;
-      const grandOverallEff = countOverall > 0 ? (sumOverall / countOverall) : 0;
-      html += `<tr class="jl-grand-row">
-        <td colspan="5">Grand Total (${escHtml(floorText)} — ${escHtml(opName)})</td>
-        <td class="col-tprod">${grandProd.toLocaleString()}</td>
-        <td class="col-sah">-</td>
-        <td class="col-tsah">${grandSAH.toFixed(2)}</td>
-        <td class="col-mp">${grandMP}</td>
-        <td class="col-twh">${grandWH.toFixed(2)}</td>
-        <td class="col-eff">${grandEff.toFixed(2)}%</td>
-        <td class="col-oeff">${grandOverallEff.toFixed(2)}%</td>
-        <td class="col-rem">&nbsp;</td>
-      </tr>`;
-
-      const tbody = document.getElementById(tbodyId);
-      if (tbody) tbody.innerHTML = html;
+      const grandEff = grandWH > 0 ? (grandSAH / grandWH) * 100 : 0, grandOverallEff = countOverall > 0 ? (sumOverall / countOverall) : 0;
+      html += `<tr class="jl-grand-row"><td colspan="5">Grand Total (${escHtml(floorText)} — ${escHtml(opName)})</td><td class="col-tprod">${grandProd.toLocaleString()}</td><td class="col-sah">-</td><td class="col-tsah">${grandSAH.toFixed(2)}</td><td class="col-mp">${grandMP}</td><td class="col-twh">${grandWH.toFixed(2)}</td><td class="col-eff">${grandEff.toFixed(2)}%</td><td class="col-oeff">${grandOverallEff.toFixed(2)}%</td><td class="col-rem">&nbsp;</td></tr>`;
+      const tbody = document.getElementById(tbodyId); if (tbody) tbody.innerHTML = html;
     }
 
     function renderFloorDualReports(floorCode) {
-      if (floorCode === "3RD") {
-        const dt = document.getElementById("rep3Date")?.value || getYesterdayISO();
-        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Linking", "body3Link", "meta3LinkDate", null);
-        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Trimming", "body3Trim", "meta3TrimDate", null);
-      } else {
-        const dt = document.getElementById("rep2Date")?.value || getYesterdayISO();
-        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Linking", "body2Link", "meta2LinkDate", null);
-        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Trimming", "body2Trim", "meta2TrimDate", null);
-      }
+      if (floorCode === "3RD") { const dt = document.getElementById("rep3Date")?.value || getYesterdayISO(); buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Linking", "body3Link", "meta3LinkDate", null); buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Trimming", "body3Trim", "meta3TrimDate", null); }
+      else { const dt = document.getElementById("rep2Date")?.value || getYesterdayISO(); buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Linking", "body2Link", "meta2LinkDate", null); buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Trimming", "body2Trim", "meta2TrimDate", null); }
     }
-
     function renderAuditReport() {
-      const dt = document.getElementById("auditDate")?.value || getYesterdayISO();
-      const floorCode = document.getElementById("auditFloor")?.value || "3RD";
-      const opSel = document.getElementById("auditOp")?.value || "BOTH";
-      const maxHr = +document.getElementById("auditTargetHour")?.value || 10;
-
-      const lines = floorCode === "2ND" ? LINES_17_TO_33 : LINES_01_TO_16;
-      const floorText = floorCode === "2ND" ? "2nd Floor" : "3rd Floor";
-      const floorMeta = floorCode === "2ND" ? "Floor- 2nd Floor (Lines 17–33)" : "Floor- 3rd Floor (Lines 01–16)";
-
-      const linkCard = document.getElementById("sheetAuditLink");
-      const trimCard = document.getElementById("sheetAuditTrim");
-      if (linkCard) linkCard.classList.toggle("hidden", opSel === "Trimming");
-      if (trimCard) trimCard.classList.toggle("hidden", opSel === "Linking");
-
-      document.getElementById("metaAuditLinkFloor").textContent = floorMeta;
-      document.getElementById("metaAuditTrimFloor").textContent = floorMeta;
-      document.getElementById("auditLinkRibbon").textContent = `${floorText} — Linking (Max ${maxHr} Hrs)`;
-      document.getElementById("auditTrimRibbon").textContent = `${floorText} — Trimming (Max ${maxHr} Hrs)`;
-
-      buildSingleDailyReportTable(dt, lines, floorText, "Linking", "bodyAuditLink", "metaAuditLinkDate", maxHr);
-      buildSingleDailyReportTable(dt, lines, floorText, "Trimming", "bodyAuditTrim", "metaAuditTrimDate", maxHr);
+      const dt = document.getElementById("auditDate")?.value || getYesterdayISO(), floorCode = document.getElementById("auditFloor")?.value || "3RD", opSel = document.getElementById("auditOp")?.value || "BOTH", maxHr = +document.getElementById("auditTargetHour")?.value || 10;
+      const lines = floorCode === "2ND" ? LINES_17_TO_33 : LINES_01_TO_16, floorText = floorCode === "2ND" ? "2nd Floor" : "3rd Floor", floorMeta = floorCode === "2ND" ? "Floor- 2nd Floor (Lines 17–33)" : "Floor- 3rd Floor (Lines 01–16)";
+      document.getElementById("sheetAuditLink")?.classList.toggle("hidden", opSel === "Trimming"); document.getElementById("sheetAuditTrim")?.classList.toggle("hidden", opSel === "Linking");
+      document.getElementById("metaAuditLinkFloor").textContent = floorMeta; document.getElementById("metaAuditTrimFloor").textContent = floorMeta;
+      document.getElementById("auditLinkRibbon").textContent = `${floorText} — Linking (Max ${maxHr} Hrs)`; document.getElementById("auditTrimRibbon").textContent = `${floorText} — Trimming (Max ${maxHr} Hrs)`;
+      buildSingleDailyReportTable(dt, lines, floorText, "Linking", "bodyAuditLink", "metaAuditLinkDate", maxHr); buildSingleDailyReportTable(dt, lines, floorText, "Trimming", "bodyAuditTrim", "metaAuditTrimDate", maxHr);
     }
-
     function renderLineRanking() {
-      const m = rankMonth.value || getTodayISO().slice(0, 7);
-      const map = {}, linkMap = {}, trimMap = {};
-      let totS = 0, totW = 0;
-
-      state.entries.forEach(e => {
-        if (!String(e.date || "").startsWith(m)) return;
-        const ln = e.line, op = String(e.operation || "").toLowerCase();
-        const s = +e.totalSAH || 0, w = +e.totalWH || 0, p = +e.totalProduction || 0;
-        totS += s; totW += w;
-        if (!map[ln]) map[ln] = { line: ln, l: 0, t: 0, s: 0, w: 0 };
-        map[ln].s += s; map[ln].w += w;
-        if (op === "linking" || op === "2nd linking") {
-          map[ln].l += p;
-          if (!linkMap[ln]) linkMap[ln] = { s: 0, w: 0 };
-          linkMap[ln].s += s; linkMap[ln].w += w;
-        }
-        if (op === "trimming" || op === "2nd trimming") {
-          map[ln].t += p;
-          if (!trimMap[ln]) trimMap[ln] = { s: 0, w: 0 };
-          trimMap[ln].s += s; trimMap[ln].w += w;
-        }
-      });
-
+      const m = rankMonth.value || getTodayISO().slice(0, 7), map = {}, linkMap = {}, trimMap = {}; let totS = 0, totW = 0;
+      state.entries.forEach(e => { if (!String(e.date || "").startsWith(m)) return; const ln = e.line, op = String(e.operation || "").toLowerCase(), s = +e.totalSAH || 0, w = +e.totalWH || 0, p = +e.totalProduction || 0; totS += s; totW += w; if (!map[ln]) map[ln] = { line: ln, l: 0, t: 0, s: 0, w: 0 }; map[ln].s += s; map[ln].w += w; if (op === "linking" || op === "2nd linking") { map[ln].l += p; if (!linkMap[ln]) linkMap[ln] = { s: 0, w: 0 }; linkMap[ln].s += s; linkMap[ln].w += w; } if (op === "trimming" || op === "2nd trimming") { map[ln].t += p; if (!trimMap[ln]) trimMap[ln] = { s: 0, w: 0 }; trimMap[ln].s += s; trimMap[ln].w += w; } });
       const list = Object.values(map).map(x => ({ ...x, eff: x.w > 0 ? (x.s / x.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff);
-      lineRankingBody.innerHTML = list.map((x, i) => `
-        <tr>
-          <td><strong>${i === 0 ? "🥇 " : i === 1 ? "🥈 " : i === 2 ? "🥉 " : ""}${i + 1}</strong></td>
-          <td>${getFloorLabel(x.line)}</td>
-          <td><strong>${escHtml(x.line)}</strong></td>
-          <td>${x.l}</td><td>${x.t}</td>
-          <td>${x.s.toFixed(2)}</td><td>${x.w.toFixed(2)}</td>
-          <td><strong>${x.eff.toFixed(2)}%</strong></td>
-        </tr>
-      `).join("") || `<tr><td colspan="8">No data for ${m}</td></tr>`;
-
+      lineRankingBody.innerHTML = list.map((x, i) => `<tr><td><strong>${i === 0 ? "🥇 " : i === 1 ? "🥈 " : i === 2 ? "🥉 " : ""}${i + 1}</strong></td><td>${getFloorLabel(x.line)}</td><td><strong>${escHtml(x.line)}</strong></td><td>${x.l}</td><td>${x.t}</td><td>${x.s.toFixed(2)}</td><td>${x.w.toFixed(2)}</td><td><strong>${x.eff.toFixed(2)}%</strong></td></tr>`).join("") || `<tr><td colspan="8">No data for ${m}</td></tr>`;
       const bestL = Object.entries(linkMap).map(([l, v]) => ({ l, eff: v.w > 0 ? (v.s / v.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff)[0];
       const bestT = Object.entries(trimMap).map(([l, v]) => ({ l, eff: v.w > 0 ? (v.s / v.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff)[0];
-      topLinkLine.textContent = bestL ? bestL.l : "-";
-      topLinkEff.textContent = bestL ? bestL.eff.toFixed(2) + "%" : "0.00%";
-      topTrimLine.textContent = bestT ? bestT.l : "-";
-      topTrimEff.textContent = bestT ? bestT.eff.toFixed(2) + "%" : "0.00%";
-      rankOverallEff.textContent = (totW > 0 ? (totS / totW) * 100 : 0).toFixed(2) + "%";
+      topLinkLine.textContent = bestL ? bestL.l : "-"; topLinkEff.textContent = bestL ? bestL.eff.toFixed(2) + "%" : "0.00%"; topTrimLine.textContent = bestT ? bestT.l : "-"; topTrimEff.textContent = bestT ? bestT.eff.toFixed(2) + "%" : "0.00%"; rankOverallEff.textContent = (totW > 0 ? (totS / totW) * 100 : 0).toFixed(2) + "%";
     }
-
-    function renderBuyerMonthlyReport() {
-      const m = buyerRepMonth.value || getTodayISO().slice(0, 7);
-      const map = {};
-      state.entries.forEach(e => {
-        if (!String(e.date || "").startsWith(m)) return;
-        const b = e.buyer || "Unknown", op = String(e.operation || "").toLowerCase();
-        if (!map[b]) map[b] = { b, l: 0, t: 0, s: 0, w: 0 };
-        map[b].s += +e.totalSAH || 0;
-        map[b].w += +e.totalWH || 0;
-        if (op === "linking" || op === "2nd linking") map[b].l += +e.totalProduction || 0;
-        if (op === "trimming" || op === "2nd trimming") map[b].t += +e.totalProduction || 0;
-      });
-      const list = Object.values(map).map(x => ({ ...x, eff: x.w > 0 ? (x.s / x.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff);
-      buyerMonthlyBody.innerHTML = list.map(x => `<tr><td><strong>${escHtml(x.b)}</strong></td><td>${x.l}</td><td>${x.t}</td><td>${x.s.toFixed(2)}</td><td>${x.w.toFixed(2)}</td><td><strong>${x.eff.toFixed(2)}%</strong></td></tr>`).join("") || `<tr><td colspan="6">No data for ${m}</td></tr>`;
-      buyerMonthlyBars.innerHTML = list.map(x => `<div class="eff-bar-item"><div class="eff-bar-label">${escHtml(x.b)}</div><div class="eff-bar-track"><div class="eff-bar-fill ${x.eff>=75?"bar-good":x.eff>=50?"bar-mid":"bar-low"}" style="width:${Math.min(100,x.eff).toFixed(1)}%"></div></div><div class="eff-bar-val">${x.eff.toFixed(1)}%</div></div>`).join("");
-    }
-
-    function downloadTopPerformerPoster() {
-      const c = document.getElementById("posterCanvas"), ctx = c.getContext("2d");
-      const m = rankMonth.value || getTodayISO().slice(0, 7);
-      const g = ctx.createLinearGradient(0, 0, 1000, 650);
-      g.addColorStop(0, "#064e3b"); g.addColorStop(1, "#0e7490");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 650);
-      ctx.strokeStyle = "#fde047"; ctx.lineWidth = 10; ctx.strokeRect(25, 25, 950, 600);
-      ctx.fillStyle = "#fde047"; ctx.textAlign = "center";
-      ctx.font = "bold 36px Segoe UI"; ctx.fillText("JL FASHION'S LIMITED", 500, 105);
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px Segoe UI"; ctx.fillText(`MONTHLY TOP PERFORMERS — ${m}`, 500, 160);
-      ctx.fillStyle = "#a7f3d0"; ctx.font = "bold 32px Segoe UI";
-      ctx.fillText(`🥇 Best Linking Line: ${topLinkLine.textContent} (${topLinkEff.textContent})`, 500, 300);
-      ctx.fillText(`🥇 Best Trimming Line: ${topTrimLine.textContent} (${topTrimEff.textContent})`, 500, 380);
-      ctx.fillStyle = "#fef08a"; ctx.font = "bold 26px Segoe UI";
-      ctx.fillText(`Overall Floor Efficiency: ${rankOverallEff.textContent}`, 500, 480);
-      ctx.fillStyle = "#e2e8f0"; ctx.font = "20px Segoe UI"; ctx.fillText("Keep up the great teamwork!", 500, 560);
-      const a = document.createElement("a"); a.download = `JL_Top_Performers_${m}.png`; a.href = c.toDataURL("image/png"); a.click();
-      showToast("Top Performer Poster downloaded!");
-    }
-
-    function generateWaEfficiencyPhoto(openWa = true) {
-      const dt = rep3Date.value || getYesterdayISO();
-      const dayRows = state.entries.filter(e => e.date === dt);
-      const lP = dayRows.filter(e => String(e.operation||"").toLowerCase().includes("linking")).reduce((a,r)=>a+(+r.totalProduction||0),0);
-      const tP = dayRows.filter(e => String(e.operation||"").toLowerCase().includes("trimming")).reduce((a,r)=>a+(+r.totalProduction||0),0);
-      const totS = dayRows.reduce((a,r)=>a+(+r.totalSAH||0),0);
-      const totW = dayRows.reduce((a,r)=>a+(+r.totalWH||0),0);
-      const ovEff = totW > 0 ? (totS / totW) * 100 : 0;
-
-      const c = document.getElementById("waPhotoCanvas"), ctx = c.getContext("2d");
-      const g = ctx.createLinearGradient(0, 0, 900, 520);
-      g.addColorStop(0, "#065f46"); g.addColorStop(1, "#0284c7");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 520);
-      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
-      ctx.font = "bold 34px Segoe UI"; ctx.fillText("JL Fashion's Limited — Overall Efficiency", 450, 80);
-      ctx.fillStyle = "#fde047"; ctx.font = "bold 24px Segoe UI"; ctx.fillText(`Date: ${dt}`, 450, 125);
-      ctx.fillStyle = "#ecfdf5"; ctx.font = "bold 64px Segoe UI"; ctx.fillText(`${ovEff.toFixed(2)}%`, 450, 240);
-      ctx.font = "bold 24px Segoe UI"; ctx.fillText("OVERALL EFFICIENCY", 450, 280);
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px Segoe UI";
-      ctx.fillText(`Linking: ${lP} Pcs   |   Trimming: ${tP} Pcs`, 450, 360);
-      ctx.fillText(`Total SAH: ${totS.toFixed(2)}   |   Total W.H: ${totW.toFixed(2)}`, 450, 410);
-      const a = document.createElement("a"); a.download = `JL_Overall_Eff_${dt}.png`; a.href = c.toDataURL("image/png"); a.click();
-      showToast("Photo downloaded! Attach it in WhatsApp.");
-      if (openWa) {
-        const msg = encodeURIComponent(`JL Fashion's Limited (${dt})\nOverall Efficiency: ${ovEff.toFixed(2)}%\nLinking: ${lP} Pcs | Trimming: ${tP} Pcs\n(Attached Overall Efficiency Photo)`);
-        window.open(`https://wa.me/${WA_TARGET_NUMBER}?text=${msg}`, "_blank");
-      }
-    }
-
-    function addSubConEntry() {
-      const d = scDate.value, party = scParty.value.trim(), buyer = scBuyer.value.trim(), style = scStyle.value.trim(), op = scOp.value, qty = +scQty.value || 0;
-      if (!d || !party || !style || qty <= 0) return showToast("Fill Party, Style & Qty");
-      subConEntries.push({ date: d, party, buyer, style, op, qty });
-      localStorage.setItem(SUBCON_KEY, JSON.stringify(subConEntries));
-      scParty.value = scStyle.value = scQty.value = "";
-      renderSubCon();
-      showToast("Sub-Con entry saved!");
-    }
-    function deleteSubCon(i) {
-      subConEntries.splice(i, 1);
-      localStorage.setItem(SUBCON_KEY, JSON.stringify(subConEntries));
-      renderSubCon();
-    }
-    function renderSubCon() {
-      const inH = state.entries.reduce((a, r) => a + (+r.totalProduction || 0), 0);
-      const subT = subConEntries.reduce((a, r) => a + (+r.qty || 0), 0);
-      scInHouseTotal.textContent = inH.toLocaleString();
-      scSubConTotal.textContent = subT.toLocaleString();
-      scGrandTotal.textContent = (inH + subT).toLocaleString();
-      subConBody.innerHTML = subConEntries.map((r, i) => `<tr><td>${i+1}</td><td>${escHtml(r.date)}</td><td>${escHtml(r.party)}</td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td>${escHtml(r.op)}</td><td><strong>${r.qty}</strong></td><td><button class="btn-del" onclick="deleteSubCon(${i})">Del</button></td></tr>`).join("") || `<tr><td colspan="8">No Sub-Con entries yet</td></tr>`;
-    }
-
-    // Standard Calculator (Page 18)
-    function stdCalcAppend(val) {
-      const el = document.getElementById("stdCalcDisplay");
-      if (el) el.value = (el.value || "") + val;
-    }
-    function stdCalcClear() {
-      const el = document.getElementById("stdCalcDisplay");
-      if (el) el.value = "";
-    }
-    function stdCalcBack() {
-      const el = document.getElementById("stdCalcDisplay");
-      if (el) el.value = String(el.value || "").slice(0, -1);
-    }
-    function stdCalcEval() {
-      const el = document.getElementById("stdCalcDisplay");
-      if (!el || !el.value.trim()) return;
-      try {
-        const expr = el.value.replace(/%/g, "/100");
-        const res = Function('"use strict";return (' + expr + ')')();
-        el.value = Number.isFinite(res) ? Number(res.toFixed(4)) : "Error";
-      } catch (e) {
-        el.value = "Error";
-      }
-    }
+    function renderBuyerMonthlyReport() { const m = buyerRepMonth.value || getTodayISO().slice(0, 7), map = {}; state.entries.forEach(e => { if (!String(e.date || "").startsWith(m)) return; const b = e.buyer || "Unknown", op = String(e.operation || "").toLowerCase(); if (!map[b]) map[b] = { b, l: 0, t: 0, s: 0, w: 0 }; map[b].s += +e.totalSAH || 0; map[b].w += +e.totalWH || 0; if (op === "linking" || op === "2nd linking") map[b].l += +e.totalProduction || 0; if (op === "trimming" || op === "2nd trimming") map[b].t += +e.totalProduction || 0; }); const list = Object.values(map).map(x => ({ ...x, eff: x.w > 0 ? (x.s / x.w) * 100 : 0 })).sort((a, b) => b.eff - a.eff); buyerMonthlyBody.innerHTML = list.map(x => `<tr><td><strong>${escHtml(x.b)}</strong></td><td>${x.l}</td><td>${x.t}</td><td>${x.s.toFixed(2)}</td><td>${x.w.toFixed(2)}</td><td><strong>${x.eff.toFixed(2)}%</strong></td></tr>`).join("") || `<tr><td colspan="6">No data for ${m}</td></tr>`; buyerMonthlyBars.innerHTML = list.map(x => `<div class="eff-bar-item"><div class="eff-bar-label">${escHtml(x.b)}</div><div class="eff-bar-track"><div class="eff-bar-fill ${x.eff>=75?"bar-good":x.eff>=50?"bar-mid":"bar-low"}" style="width:${Math.min(100,x.eff).toFixed(1)}%"></div></div><div class="eff-bar-val">${x.eff.toFixed(1)}%</div></div>`).join(""); }
+    function downloadTopPerformerPoster() { const c = document.getElementById("posterCanvas"), ctx = c.getContext("2d"), m = rankMonth.value || getTodayISO().slice(0, 7); const g = ctx.createLinearGradient(0, 0, 1000, 650); g.addColorStop(0, "#064e3b"); g.addColorStop(1, "#0e7490"); ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 650); ctx.strokeStyle = "#fde047"; ctx.lineWidth = 10; ctx.strokeRect(25, 25, 950, 600); ctx.fillStyle = "#fde047"; ctx.textAlign = "center"; ctx.font = "bold 36px Segoe UI"; ctx.fillText("JL FASHION'S LIMITED", 500, 105); ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px Segoe UI"; ctx.fillText(`MONTHLY TOP PERFORMERS — ${m}`, 500, 160); ctx.fillStyle = "#a7f3d0"; ctx.font = "bold 32px Segoe UI"; ctx.fillText(`🥇 Best Linking Line: ${topLinkLine.textContent} (${topLinkEff.textContent})`, 500, 300); ctx.fillText(`🥇 Best Trimming Line: ${topTrimLine.textContent} (${topTrimEff.textContent})`, 500, 380); ctx.fillStyle = "#fef08a"; ctx.font = "bold 26px Segoe UI"; ctx.fillText(`Overall Floor Efficiency: ${rankOverallEff.textContent}`, 500, 480); ctx.fillStyle = "#e2e8f0"; ctx.font = "20px Segoe UI"; ctx.fillText("Keep up the great teamwork!", 500, 560); const a = document.createElement("a"); a.download = `JL_Top_Performers_${m}.png`; a.href = c.toDataURL("image/png"); a.click(); showToast("Top Performer Poster downloaded!"); }
+    function generateWaEfficiencyPhoto(openWa = true) { const dt = rep3Date.value || getYesterdayISO(), dayRows = state.entries.filter(e => e.date === dt); const lP = dayRows.filter(e => String(e.operation||"").toLowerCase().includes("linking")).reduce((a,r)=>a+(+r.totalProduction||0),0), tP = dayRows.filter(e => String(e.operation||"").toLowerCase().includes("trimming")).reduce((a,r)=>a+(+r.totalProduction||0),0), totS = dayRows.reduce((a,r)=>a+(+r.totalSAH||0),0), totW = dayRows.reduce((a,r)=>a+(+r.totalWH||0),0), ovEff = totW > 0 ? (totS / totW) * 100 : 0; const c = document.getElementById("waPhotoCanvas"), ctx = c.getContext("2d"); const g = ctx.createLinearGradient(0, 0, 900, 520); g.addColorStop(0, "#065f46"); g.addColorStop(1, "#0284c7"); ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 520); ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.font = "bold 34px Segoe UI"; ctx.fillText("JL Fashion's Limited — Overall Efficiency", 450, 80); ctx.fillStyle = "#fde047"; ctx.font = "bold 24px Segoe UI"; ctx.fillText(`Date: ${dt}`, 450, 125); ctx.fillStyle = "#ecfdf5"; ctx.font = "bold 64px Segoe UI"; ctx.fillText(`${ovEff.toFixed(2)}%`, 450, 240); ctx.font = "bold 24px Segoe UI"; ctx.fillText("OVERALL EFFICIENCY", 450, 280); ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px Segoe UI"; ctx.fillText(`Linking: ${lP} Pcs   |   Trimming: ${tP} Pcs`, 450, 360); ctx.fillText(`Total SAH: ${totS.toFixed(2)}   |   Total W.H: ${totW.toFixed(2)}`, 450, 410); const a = document.createElement("a"); a.download = `JL_Overall_Eff_${dt}.png`; a.href = c.toDataURL("image/png"); a.click(); showToast("Photo downloaded! Attach it in WhatsApp."); if (openWa) { const msg = encodeURIComponent(`JL Fashion's Limited (${dt})\nOverall Efficiency: ${ovEff.toFixed(2)}%\nLinking: ${lP} Pcs | Trimming: ${tP} Pcs\n(Attached Overall Efficiency Photo)`); window.open(`https://wa.me/${WA_TARGET_NUMBER}?text=${msg}`, "_blank"); } }
+    function addSubConEntry() { const d = scDate.value, party = scParty.value.trim(), buyer = scBuyer.value.trim(), style = scStyle.value.trim(), op = scOp.value, qty = +scQty.value || 0; if (!d || !party || !style || qty <= 0) return showToast("Fill Party, Style & Qty"); subConEntries.push({ date: d, party, buyer, style, op, qty }); localStorage.setItem(SUBCON_KEY, JSON.stringify(subConEntries)); scParty.value = scStyle.value = scQty.value = ""; renderSubCon(); showToast("Sub-Con entry saved!"); }
+    function deleteSubCon(i) { subConEntries.splice(i, 1); localStorage.setItem(SUBCON_KEY, JSON.stringify(subConEntries)); renderSubCon(); }
+    function renderSubCon() { const inH = state.entries.reduce((a, r) => a + (+r.totalProduction || 0), 0), subT = subConEntries.reduce((a, r) => a + (+r.qty || 0), 0); scInHouseTotal.textContent = inH.toLocaleString(); scSubConTotal.textContent = subT.toLocaleString(); scGrandTotal.textContent = (inH + subT).toLocaleString(); subConBody.innerHTML = subConEntries.map((r, i) => `<tr><td>${i+1}</td><td>${escHtml(r.date)}</td><td>${escHtml(r.party)}</td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td>${escHtml(r.op)}</td><td><strong>${r.qty}</strong></td><td><button class="btn-del" onclick="deleteSubCon(${i})">Del</button></td></tr>`).join("") || `<tr><td colspan="8">No Sub-Con entries yet</td></tr>`; }
+    function stdCalcAppend(val) { const el = document.getElementById("stdCalcDisplay"); if (el) el.value = (el.value || "") + val; }
+    function stdCalcClear() { const el = document.getElementById("stdCalcDisplay"); if (el) el.value = ""; }
+    function stdCalcBack() { const el = document.getElementById("stdCalcDisplay"); if (el) el.value = String(el.value || "").slice(0, -1); }
+    function stdCalcEval() { const el = document.getElementById("stdCalcDisplay"); if (!el || !el.value.trim()) return; try { const expr = el.value.replace(/%/g, "/100"); const res = Function('"use strict";return (' + expr + ')')(); el.value = Number.isFinite(res) ? Number(res.toFixed(4)) : "Error"; } catch (e) { el.value = "Error"; } }
 
     document.addEventListener("keydown", e => {
       const entryTabVisible = !document.getElementById("tab-entry")?.classList.contains("hidden");
@@ -2073,20 +1178,12 @@
       }
     });
 
-    // Click Ripple Animation on Sidebar Page List & Mobile Bottom Nav
     document.querySelectorAll(".nav-btn, .m-nav-item").forEach(btn => {
       btn.addEventListener("click", function (e) {
-        const old = this.querySelector(".nav-ripple");
-        if (old) old.remove();
-        const circle = document.createElement("span");
-        const d = Math.max(this.clientWidth, this.clientHeight);
-        const rect = this.getBoundingClientRect();
-        circle.style.width = circle.style.height = `${d}px`;
-        circle.style.left = `${e.clientX - rect.left - d / 2}px`;
-        circle.style.top = `${e.clientY - rect.top - d / 2}px`;
-        circle.classList.add("nav-ripple");
-        this.appendChild(circle);
-        setTimeout(() => circle.remove(), 480);
+        const old = this.querySelector(".nav-ripple"); if (old) old.remove();
+        const circle = document.createElement("span"); const d = Math.max(this.clientWidth, this.clientHeight); const rect = this.getBoundingClientRect();
+        circle.style.width = circle.style.height = `${d}px`; circle.style.left = `${e.clientX - rect.left - d / 2}px`; circle.style.top = `${e.clientY - rect.top - d / 2}px`;
+        circle.classList.add("nav-ripple"); this.appendChild(circle); setTimeout(() => circle.remove(), 480);
       });
     });
 
@@ -2094,18 +1191,10 @@
     if (hiddenStyleKeys.length) btnRestoreHiddenStyles.classList.remove("hidden");
     initAuthScreen(); initLineDropdowns();
 
-    const tIso = getTodayISO();
-    const yIso = getYesterdayISO();
-
-    // Entry, Raw Log & Sub-Con stay on Today
+    const tIso = getTodayISO(), yIso = getYesterdayISO();
     entryDate.value = rawDate.value = scDate.value = tIso;
     rankMonth.value = buyerRepMonth.value = tIso.slice(0, 7);
-
-    // Automatically show Yesterday (Today - 1 day) on report pages
-    linkFrom.value = linkTo.value = yIso;
-    trimFrom.value = trimTo.value = yIso;
-    kpiFrom.value  = kpiTo.value  = yIso;
-    rep3Date.value = rep2Date.value = auditDate.value = yIso;
+    linkFrom.value = linkTo.value = trimFrom.value = trimTo.value = kpiFrom.value = kpiTo.value = rep3Date.value = rep2Date.value = auditDate.value = yIso;
 
     loadCache();
     setInterval(() => { if (currentUserName) pollChatInstant(); }, 1500);
