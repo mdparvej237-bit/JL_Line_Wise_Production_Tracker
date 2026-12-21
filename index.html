@@ -88,9 +88,9 @@
       border: 1px solid transparent;
       background: rgba(240,253,250,0.85);
       color: #1e293b;
-      padding: 5px 10px;
+      padding: 4.5px 10px;
       border-radius: 9px;
-      font-size: 11.2px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       line-height: 1.2;
@@ -213,9 +213,10 @@
     .quick-chips-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .q-chip-btn { border: 1px solid #6ee7b7; background: #ecfdf5; color: #065f46; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .chat-messages-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #f8fafc; border-radius: 12px; margin-bottom: 10px; }
-    .chat-bubble { max-width: 78%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; text-align: left; }
+    .chat-bubble { max-width: 82%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; text-align: left; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
     .chat-bubble.mine { align-self: flex-end; background: linear-gradient(135deg, #059669, #0d9488); color: #fff; }
-    .chat-bubble.other { align-self: flex-start; background: #fff; border: 1.5px solid #67e8f9; }
+    .chat-bubble.other { align-self: flex-start; background: #fff; border: 1.5px solid #67e8f9; color: #0f172a; }
+    .chat-bubble.ai-msg { align-self: flex-start; background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1.5px solid #818cf8; color: #1e1b4b; }
     .chat-bubble audio { max-width: 220px; height: 34px; margin-top: 4px; border-radius: 8px; }
     .chat-meta { font-size: 10px; opacity: 0.85; margin-bottom: 2px; font-weight: 700; }
     .chat-send-row { display: flex; gap: 8px; align-items: center; } .chat-send-row input { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; outline: none; }
@@ -416,6 +417,7 @@
             <button class="nav-btn" data-tab="subCon" onclick="switchTab('subCon')">17. Sub-Con Production</button>
             <button class="nav-btn" data-tab="calculator" onclick="switchTab('calculator')">18. Quick Calculator</button>
             <button class="nav-btn" data-tab="auditReport" onclick="switchTab('auditReport')">19. Audit / Hour Report</button>
+            <button class="nav-btn" data-tab="aiAssistant" onclick="switchTab('aiAssistant')">20. ✨ AI Assistant</button>
           </nav>
         </div>
         <div class="sidebar-footer">
@@ -948,6 +950,43 @@
             </div>
           </div>
         </section>
+
+        <!-- PAGE 20: AI ASSISTANT (POWERED BY GEMINI) -->
+        <section id="tab-aiAssistant" class="tab-page hidden">
+          <div class="page-top">
+            <div>
+              <h1 class="page-title">✨ AI Assistant</h1>
+              <p class="page-sub">সারা বিশ্বের যেকোনো প্রশ্ন ও উত্তর + তোমার ফ্লোরের প্রোডাকশন ডেটা অ্যানালাইসিস (Powered by Gemini)</p>
+            </div>
+            <div class="chip-row">
+              <label class="chip-mint" style="cursor:pointer;display:flex;align-items:center;gap:6px;">
+                <input type="checkbox" id="aiIncludeData" checked /> Include Floor Data
+              </label>
+              <button class="btn-ghost" style="padding:5px 11px;font-size:11.5px;" onclick="clearAiChat()">Clear Chat</button>
+            </div>
+          </div>
+
+          <div class="d03-card">
+            <div class="chat-box-panel" style="height:500px;">
+              <div class="quick-chips-bar">
+                <button class="q-chip-btn" onclick="askAiQuick('গতকাল কোন লাইনের এফিশিয়েন্সি সবচেয়ে বেশি এবং সবচেয়ে কম ছিল?')">Best &amp; Worst Line</button>
+                <button class="q-chip-btn" onclick="askAiQuick('গতকালের 3rd ও 2nd ফ্লোরের সংক্ষিপ্ত রিপোর্ট বাংলায় লিখে দাও')">Daily Summary</button>
+                <button class="q-chip-btn" onclick="askAiQuick('একটি ১ দিনের ছুটির দরখাস্ত ইংরেজিতে লিখে দাও')">Write Leave Email</button>
+                <button class="q-chip-btn" onclick="askAiQuick('বাংলাদেশের রাজধানী ও প্রধান শিল্প কী কী?')">General Question</button>
+              </div>
+              <div class="chat-messages-area" id="aiChatMessagesArea">
+                <div class="chat-bubble ai-msg">
+                  <div class="chat-meta">✨ AI Assistant</div>
+                  <div>আসসালামু আলাইকুম! আমি তোমার **AI Assistant**। সারা বিশ্বের যেকোনো প্রশ্ন (সাধারণ জ্ঞান, বিজ্ঞান, ইংরেজি ট্রান্সলেশন, ইমেইল লেখা, অঙ্ক) অথবা তোমার প্রোডাকশন ফ্লোরের ডেটা নিয়ে যেকোনো কিছু জিজ্ঞেস করতে পারো!</div>
+                </div>
+              </div>
+              <div class="chat-send-row">
+                <input type="text" id="aiPromptInput" placeholder="যেকোনো প্রশ্ন লেখো (বাংলা বা English)..." onkeydown="if(event.key==='Enter')sendAiPrompt()" />
+                <button class="btn-primary-grad" id="btnSendAi" style="padding:10px 20px;" onclick="sendAiPrompt()">Ask AI</button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -955,7 +994,7 @@
       <button class="m-nav-item active" data-mtab="entry" onclick="switchTab('entry')">Entry</button>
       <button class="m-nav-item" data-mtab="rawLog" onclick="switchTab('rawLog')">Raw Log</button>
       <button class="m-nav-item" data-mtab="report3rd" onclick="switchTab('report3rd')">3rd Rep</button>
-      <button class="m-nav-item" data-mtab="report2nd" onclick="switchTab('report2nd')">2nd Rep</button>
+      <button class="m-nav-item" data-mtab="aiAssistant" onclick="switchTab('aiAssistant')">✨ AI</button>
       <button class="m-nav-item" data-mtab="chat" id="mNavChatBtn" onclick="switchTab('chat')">Chat (<span class="m-online-num">1</span>)</button>
     </nav>
   </div>
@@ -991,7 +1030,7 @@
     const _operatorPin = ["1","2","3","4"].join("");
     const _adminPin = ["2","0","2","6"].join("");
     const _masterPin = ["9","9","9","9"].join("");
-    const OPERATOR_ALLOWED_TABS = ["entry","rawLog","smvView","linkingPerf","trimmingPerf","styleSummary","effGraph","chat","report3rd","report2nd","lineRanking","buyerMonthly","subCon","calculator","auditReport"];
+    const OPERATOR_ALLOWED_TABS = ["entry","rawLog","smvView","linkingPerf","trimmingPerf","styleSummary","effGraph","chat","report3rd","report2nd","lineRanking","buyerMonthly","subCon","calculator","auditReport","aiAssistant"];
     const REG_STORAGE_KEY = "jl_tracker_registered_profile_v2";
     const HIDDEN_STYLES_KEY = "jl_tracker_completed_styles_v1";
     const WA_TARGET_NUMBER = "8801961090363";
@@ -1282,6 +1321,66 @@
         showToast("Recording... Tap again to send");
       } catch (e) {
         showToast("Microphone permission denied");
+      }
+    }
+
+    // ==== PAGE 20: AI ASSISTANT (POWERED BY GEMINI VIA CODE.GS) ====
+    function buildFloorDataContextForAI() {
+      const y = getYesterdayISO();
+      const t = getTodayISO();
+      const recent = state.entries.filter(e => e.date === y || e.date === t).slice(-45);
+      if (!recent.length) return "No entries found for today/yesterday.";
+      return recent.map(e => `${e.date} | ${e.line} | ${e.operation} | ${e.buyer} | ${e.style} | Prod:${e.totalProduction} | MP:${e.ttlMP} | WH:${e.totalWH} | SAH:${e.totalSAH} | Eff:${e.efficiency}%`).join("\n");
+    }
+
+    function appendAiBubble(role, text) {
+      const area = document.getElementById("aiChatMessagesArea");
+      if (!area) return;
+      const div = document.createElement("div");
+      div.className = "chat-bubble " + (role === "user" ? "mine" : "ai-msg");
+      div.innerHTML = `<div class="chat-meta">${role === "user" ? "You" : "✨ AI Assistant"}</div><div>${escHtml(text)}</div>`;
+      area.appendChild(div);
+      area.scrollTop = area.scrollHeight;
+      return div;
+    }
+
+    function clearAiChat() {
+      const area = document.getElementById("aiChatMessagesArea");
+      if (area) area.innerHTML = `<div class="chat-bubble ai-msg"><div class="chat-meta">✨ AI Assistant</div><div>নতুন চ্যাট শুরু হলো! যেকোনো প্রশ্ন করো।</div></div>`;
+    }
+
+    function askAiQuick(q) {
+      document.getElementById("aiPromptInput").value = q;
+      sendAiPrompt();
+    }
+
+    async function sendAiPrompt() {
+      const input = document.getElementById("aiPromptInput");
+      const btn = document.getElementById("btnSendAi");
+      const prompt = (input.value || "").trim();
+      if (!prompt) return;
+
+      input.value = "";
+      appendAiBubble("user", prompt);
+      const loadingBubble = appendAiBubble("ai", "Thinking...");
+      btn.disabled = true;
+
+      const includeData = document.getElementById("aiIncludeData")?.checked;
+      const context = includeData ? buildFloorDataContextForAI() : "";
+
+      try {
+        const res = await callAppsScript({ action: "askGemini", prompt, context });
+        if (res && res.status === "success" && res.reply) {
+          loadingBubble.innerHTML = `<div class="chat-meta">✨ AI Assistant</div><div>${escHtml(res.reply)}</div>`;
+        } else {
+          loadingBubble.innerHTML = `<div class="chat-meta">✨ AI Assistant</div><div>${escHtml((res && res.reply) ? res.reply : "Could not get answer. Check Code.gs GEMINI_API_KEY.")}</div>`;
+        }
+      } catch (e) {
+        loadingBubble.innerHTML = `<div class="chat-meta">✨ AI Assistant</div><div>Network error! Please check internet connection.</div>`;
+      } finally {
+        btn.disabled = false;
+        const area = document.getElementById("aiChatMessagesArea");
+        if (area) area.scrollTop = area.scrollHeight;
       }
     }
 
