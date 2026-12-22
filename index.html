@@ -144,8 +144,9 @@
     .eff-bar-val { font-size: 12.5px; font-weight: 900; color: #064e3b; text-align: right; }
     .chat-layout { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: start; }
     .chat-users-panel { background: #f0fdf4; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 12px; }
-    .chat-user-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 11px; background: #fff; border: 1px solid #d1fae5; margin-bottom: 7px; cursor: pointer; font-size: 12.5px; font-weight: 700; }
+    .chat-user-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 11px; background: #fff; border: 1px solid #d1fae5; margin-bottom: 7px; cursor: pointer; font-size: 12.5px; font-weight: 700; gap: 6px; }
     .chat-user-item.active { background: linear-gradient(135deg, #d1fae5, #ecfeff); border-color: #059669; }
+    .chat-user-right { display: flex; align-items: center; gap: 6px; }
     .status-dot-on { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; } .status-dot-off { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
     .chat-box-panel { background: #fff; border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; height: 430px; }
     .quick-chips-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
@@ -292,10 +293,10 @@
             <div class="smv-banner"><span id="entryOpSmvLabel">Linking SMV:</span><span id="entrySMVDisplay">0.00 min</span></div>
             <div class="grid-3">
               <div class="input-box"><span class="pill-lbl lbl-emerald">Total Production (Pcs)</span><input type="number" step="1" id="entryProd" oninput="calculateLive()" placeholder="0" /></div>
-              <div class="input-box"><span class="pill-lbl lbl-cyan">Total Manpower (MP)</span><input type="number" step="1" id="entryMP" oninput="calculateLive()" placeholder="0" /></div>
+              <div class="input-box"><span class="pill-lbl lbl-cyan">Main Manpower (MP)</span><input type="number" step="1" id="entryMP" oninput="calculateLive()" placeholder="0" /></div>
               <div class="input-box"><span class="pill-lbl lbl-yellow">Working Hours (W.H)</span><input type="number" step="0.1" id="entryWH" oninput="calculateLive()" placeholder="0" /></div>
             </div>
-            <div class="subwh-box"><div class="subwh-head"><span>Sub W.H (Early Leave)</span><span>Total W.H = (MP × W.H) + (Sub MP × Sub W.H)</span></div><div class="grid-2"><div class="input-box"><span class="pill-lbl lbl-rose">Sub MP</span><input type="number" step="1" id="entrySubMP" oninput="calculateLive()" placeholder="0" /></div><div class="input-box"><span class="pill-lbl lbl-indigo">Sub W.H</span><input type="number" step="0.1" id="entrySubWH" oninput="calculateLive()" placeholder="0" /></div></div></div>
+            <div class="subwh-box"><div class="subwh-head"><span>Sub W.H (Early Leave)</span><span>Total MP = MP + Sub MP • Total W.H = (MP × W.H) + (Sub MP × Sub W.H)</span></div><div class="grid-2"><div class="input-box"><span class="pill-lbl lbl-rose">Sub MP</span><input type="number" step="1" id="entrySubMP" oninput="calculateLive()" placeholder="0" /></div><div class="input-box"><span class="pill-lbl lbl-indigo">Sub W.H</span><input type="number" step="0.1" id="entrySubWH" oninput="calculateLive()" placeholder="0" /></div></div></div>
             <div class="btn-row"><button class="btn-primary-grad" onclick="submitProductionEntry()">✓ Submit to Google Sheet</button><button class="btn-ghost" onclick="resetEntryForm(false)">Clear Inputs</button></div>
           </div>
         </section>
@@ -304,7 +305,7 @@
         <section id="tab-rawLog" class="tab-page hidden">
           <div class="page-top"><div><h1 class="page-title">Daily Raw Entry Log</h1><p class="page-sub">Edit or Delete any entry • Auto-syncs to Google Sheet</p></div><div class="chip-row"><span class="chip-cyan" id="rawCountBadge">0 Rows</span><button type="button" class="btn-undo hidden" id="btnUndoDeletedRaw" onclick="undoDeleteRawRow()">↩ Undo Delete</button><button class="btn-excel" onclick="downloadExcel('rawLogBody', 'JL_Daily_Raw_Entry_Log')">Download Excel</button></div></div>
           <div class="d03-card"><div class="grid-6"><div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="rawDate" onchange="renderRawLog()" /></div><div class="input-box"><span class="pill-lbl lbl-teal">Floor</span><select id="rawFloor" onchange="renderRawLog()"><option value="ALL">All Floors</option><option value="3RD">3rd Floor (01–16)</option><option value="2ND">2nd Floor (17–33)</option></select></div><div class="input-box"><span class="pill-lbl lbl-indigo">Line</span><select id="rawLine" onchange="renderRawLog()"></select></div><div class="input-box"><span class="pill-lbl lbl-cyan">Operation</span><select id="rawOp" onchange="renderRawLog()"><option value="ALL">All Ops</option><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div><div class="input-box"><span class="pill-lbl lbl-yellow">Search</span><input type="text" id="rawSearch" oninput="renderRawLog()" placeholder="Search..." /></div><div class="input-box" style="justify-content:end;"><button class="btn-ghost" onclick="resetRawLogFilter()">Reset</button></div></div></div>
-          <div class="d03-card"><div class="table-scroll"><table><thead><tr><th>#</th><th>Date</th><th>Floor</th><th>Op</th><th>Line</th><th>Buyer</th><th>Style</th><th>Color</th><th>SMV</th><th>Prod</th><th>SAH</th><th>Total W.H</th><th>MP</th><th>W.H</th><th>Eff %</th><th>Sub MP</th><th>Sub W.H</th><th>Action</th></tr></thead><tbody id="rawLogBody"></tbody></table></div></div>
+          <div class="d03-card"><div class="table-scroll"><table><thead><tr><th>#</th><th>Date</th><th>Floor</th><th>Op</th><th>Line</th><th>Buyer</th><th>Style</th><th>Color</th><th>SMV</th><th>Prod</th><th>SAH</th><th>Total W.H</th><th>Total MP</th><th>W.H</th><th>Eff %</th><th>Sub MP</th><th>Sub W.H</th><th>Action</th></tr></thead><tbody id="rawLogBody"></tbody></table></div></div>
         </section>
 
         <!-- PAGE 3 -->
@@ -316,7 +317,7 @@
 
         <!-- PAGE 4 -->
         <section id="tab-linkingPerf" class="tab-page hidden">
-          <div class="page-top"><div><h1 class="page-title">Linking Line Performance</h1><p class="page-sub">Average W.H = Total W.H ÷ Total MP • Overall Eff % = Avg of Linking &amp; Trimming Eff %</p></div></div>
+          <div class="page-top"><div><h1 class="page-title">Linking Line Performance</h1><p class="page-sub">Avg W.H = Total W.H ÷ Total MP • Overall Eff % = Avg of Linking &amp; Trimming Eff %</p></div></div>
           <div class="d03-card"><div class="grid-3"><div class="input-box"><span class="pill-lbl lbl-emerald">From Date</span><input type="date" id="linkFrom" onchange="renderOperationPerf('Linking')" /></div><div class="input-box"><span class="pill-lbl lbl-cyan">To Date</span><input type="date" id="linkTo" onchange="renderOperationPerf('Linking')" /></div><div class="input-box" style="justify-content:end;"><button class="btn-ghost" onclick="resetOpFilter('Linking')">All Dates</button></div></div></div>
           <div class="floor-divider-banner">Linking 3rd Floor (Lines 01–16)</div>
           <div class="kpi-5-strip"><div class="glossy-kpi gk-emerald"><div class="gk-lbl">Prod</div><div class="gk-val" id="link3TotalProd">0</div></div><div class="glossy-kpi gk-yellow"><div class="gk-lbl">MP</div><div class="gk-val" id="link3TotalMP">0</div></div><div class="glossy-kpi gk-turquoise"><div class="gk-lbl">SAH</div><div class="gk-val" id="link3TotalSAH">0.00</div></div><div class="glossy-kpi gk-teal"><div class="gk-lbl">Total W.H</div><div class="gk-val" id="link3TotalWH">0.00</div></div><div class="glossy-kpi gk-amber"><div class="gk-lbl">Eff %</div><div class="gk-val" id="link3TotalEff">0.00%</div></div></div>
@@ -328,7 +329,7 @@
 
         <!-- PAGE 5 -->
         <section id="tab-trimmingPerf" class="tab-page hidden">
-          <div class="page-top"><div><h1 class="page-title">Trimming Line Performance</h1><p class="page-sub">Average W.H = Total W.H ÷ Total MP</p></div></div>
+          <div class="page-top"><div><h1 class="page-title">Trimming Line Performance</h1><p class="page-sub">Avg W.H = Total W.H ÷ Total MP</p></div></div>
           <div class="d03-card"><div class="grid-3"><div class="input-box"><span class="pill-lbl lbl-emerald">From Date</span><input type="date" id="trimFrom" onchange="renderOperationPerf('Trimming')" /></div><div class="input-box"><span class="pill-lbl lbl-cyan">To Date</span><input type="date" id="trimTo" onchange="renderOperationPerf('Trimming')" /></div><div class="input-box" style="justify-content:end;"><button class="btn-ghost" onclick="resetOpFilter('Trimming')">All Dates</button></div></div></div>
           <div class="floor-divider-banner">Trimming 3rd Floor (Lines 01–16)</div>
           <div class="kpi-5-strip"><div class="glossy-kpi gk-emerald"><div class="gk-lbl">Prod</div><div class="gk-val" id="trim3TotalProd">0</div></div><div class="glossy-kpi gk-yellow"><div class="gk-lbl">MP</div><div class="gk-val" id="trim3TotalMP">0</div></div><div class="glossy-kpi gk-turquoise"><div class="gk-lbl">SAH</div><div class="gk-val" id="trim3TotalSAH">0.00</div></div><div class="glossy-kpi gk-teal"><div class="gk-lbl">Total W.H</div><div class="gk-val" id="trim3TotalWH">0.00</div></div><div class="glossy-kpi gk-amber"><div class="gk-lbl">Eff %</div><div class="gk-val" id="trim3TotalEff">0.00%</div></div></div>
@@ -407,7 +408,7 @@
           <div class="d03-card"><div class="sec-ribbon ribbon-indigo">2nd Floor (17–33)</div><div class="chart-rows-list" id="graph2ndFloorBars"></div></div>
         </section>
 
-        <!-- PAGE 12: GROUP CHAT + PRIVATE CHAT + VOICE MESSAGE + NOTIFICATION -->
+        <!-- PAGE 12 -->
         <section id="tab-chat" class="tab-page hidden">
           <div class="page-top">
             <div><h1 class="page-title">Group &amp; Private Chat</h1><p class="page-sub">Public Group Chat • 1-to-1 Private Chat • Voice Message • Seen Receipts • Phone Notification</p></div>
@@ -441,14 +442,14 @@
 
         <!-- PAGE 13 -->
         <section id="tab-report3rd" class="tab-page hidden">
-          <div class="page-top no-print"><div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff % • Remarks</p></div><div class="chip-row"><input type="date" id="rep3Date" onchange="renderFloorDualReports('3RD')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" /><button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking</button><button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming</button><button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
+          <div class="page-top no-print"><div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Same Style Multi-Color Merged • Overall Eff % • Remarks</p></div><div class="chip-row"><input type="date" id="rep3Date" onchange="renderFloorDualReports('3RD')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" /><button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking</button><button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming</button><button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
           <div class="d03-card jl-report-sheet" id="sheet3Link"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-emerald">3rd Floor — Linking</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('body3Link', 'JL_3rd_Floor_Linking')">Excel</button><button class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="meta3LinkDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body3Link"></tbody></table></div></div>
           <div class="d03-card jl-report-sheet" id="sheet3Trim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-turquoise">3rd Floor — Trimming</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('body3Trim', 'JL_3rd_Floor_Trimming')">Excel</button><button class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="meta3TrimDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body3Trim"></tbody></table></div></div>
         </section>
 
         <!-- PAGE 14 -->
         <section id="tab-report2nd" class="tab-page hidden">
-          <div class="page-top no-print"><div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Separate Linking &amp; Trimming • Auto-expands if &gt;4 styles • Overall Eff % • Remarks</p></div><div class="chip-row"><input type="date" id="rep2Date" onchange="renderFloorDualReports('2ND')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #4f46e5;font-weight:700;" /><button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking</button><button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming</button><button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
+          <div class="page-top no-print"><div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Same Style Multi-Color Merged • Overall Eff % • Remarks</p></div><div class="chip-row"><input type="date" id="rep2Date" onchange="renderFloorDualReports('2ND')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #4f46e5;font-weight:700;" /><button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking</button><button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming</button><button class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
           <div class="d03-card jl-report-sheet" id="sheet2Link"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-indigo">2nd Floor — Linking</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('body2Link', 'JL_2nd_Floor_Linking')">Excel</button><button class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="meta2LinkDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body2Link"></tbody></table></div></div>
           <div class="d03-card jl-report-sheet" id="sheet2Trim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-amber">2nd Floor — Trimming</span><div class="chip-row"><button class="btn-excel" onclick="downloadExcel('body2Trim', 'JL_2nd_Floor_Trimming')">Excel</button><button class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="meta2TrimDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body2Trim"></tbody></table></div></div>
         </section>
@@ -542,7 +543,7 @@
       <div class="grid-2" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="editRawDate" /></div><div class="input-box"><span class="pill-lbl lbl-cyan">Op</span><select id="editRawOp" onchange="onEditRawStyleChange()"><option value="Linking">Linking</option><option value="Trimming">Trimming</option><option value="2nd Linking">2nd Linking</option><option value="2nd Trimming">2nd Trimming</option></select></div></div>
       <div class="grid-3" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-indigo">Line</span><select id="editRawLine"></select></div><div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><select id="editRawBuyer" onchange="onEditRawBuyerChange()"></select></div><div class="input-box"><span class="pill-lbl lbl-rose">Style</span><select id="editRawStyle" onchange="onEditRawStyleChange()"></select></div></div>
       <div class="grid-2" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-teal">Color</span><select id="editRawColor"></select></div><div class="input-box"><span class="pill-lbl lbl-emerald">SMV</span><input type="number" step="0.01" id="editRawSMV" /></div></div>
-      <div class="grid-3" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-cyan">Prod</span><input type="number" id="editRawProd" /></div><div class="input-box"><span class="pill-lbl lbl-yellow">MP</span><input type="number" id="editRawMP" /></div><div class="input-box"><span class="pill-lbl lbl-teal">W.H</span><input type="number" step="0.1" id="editRawWH" /></div></div>
+      <div class="grid-3" style="margin-bottom:8px;"><div class="input-box"><span class="pill-lbl lbl-cyan">Prod</span><input type="number" id="editRawProd" /></div><div class="input-box"><span class="pill-lbl lbl-yellow">Total MP</span><input type="number" id="editRawMP" /></div><div class="input-box"><span class="pill-lbl lbl-teal">W.H</span><input type="number" step="0.1" id="editRawWH" /></div></div>
       <div class="grid-2" style="margin-bottom:12px;"><div class="input-box"><span class="pill-lbl lbl-rose">Sub MP</span><input type="number" id="editRawSubMP" /></div><div class="input-box"><span class="pill-lbl lbl-indigo">Sub W.H</span><input type="number" step="0.1" id="editRawSubWH" /></div></div>
       <div class="btn-row"><button class="btn-mint-grad" onclick="saveRawEditModal()">Save Changes</button><button class="btn-ghost" onclick="closeRawEditModal()">Cancel</button></div>
     </div>
@@ -577,57 +578,35 @@
     let state = { styles: [], entries: [], users: [], onlineCount: 1, unreadCount: 0, messages: [], selectedFolder: "ALL" };
 
     const getTodayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const getYesterdayISO = () => {
-      const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
-      d.setDate(d.getDate() - 1);
-      return d.toISOString().slice(0, 10);
-    };
+    const getYesterdayISO = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
     const escHtml = v => String(v || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const escJs = v => String(v || "").replace(/\\/g,"\\\\").replace(/'/g,"\\'");
     const escAttr = v => String(v || "").replace(/"/g,"&quot;");
     const showToast = msg => { const el = document.getElementById("toastEl"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2000); };
 
     function updateCornerClock() {
-      const now = new Date();
-      let h = now.getHours();
-      const m = String(now.getMinutes()).padStart(2, "0");
-      const s = String(now.getSeconds()).padStart(2, "0");
-      const ampm = h >= 12 ? "PM" : "AM";
-      h = h % 12 || 12;
-      const el = document.getElementById("cornerClock");
-      if (el) el.textContent = `${String(h).padStart(2, "0")}:${m}:${s} ${ampm}`;
+      const now = new Date(); let h = now.getHours(); const m = String(now.getMinutes()).padStart(2, "0"); const s = String(now.getSeconds()).padStart(2, "0");
+      const ampm = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+      const el = document.getElementById("cornerClock"); if (el) el.textContent = `${String(h).padStart(2, "0")}:${m}:${s} ${ampm}`;
     }
-    setInterval(updateCornerClock, 1000);
-    updateCornerClock();
+    setInterval(updateCornerClock, 1000); updateCornerClock();
 
-    function playCleanPageFade(targetEl) {
-      if (!targetEl) return;
-      targetEl.classList.remove("page-enter-anim");
-      void targetEl.offsetWidth;
-      targetEl.classList.add("page-enter-anim");
-    }
+    function playCleanPageFade(targetEl) { if (!targetEl) return; targetEl.classList.remove("page-enter-anim"); void targetEl.offsetWidth; targetEl.classList.add("page-enter-anim"); }
 
     function requestChatNotificationPermission() {
       if (!("Notification" in window)) return showToast("Browser does not support notifications");
       Notification.requestPermission().then(perm => {
-        if (perm === "granted") {
-          document.getElementById("btnEnableNotif").textContent = "🔔 Notifications ON";
-          showToast("Phone/Browser notifications enabled!");
-        } else {
-          showToast("Notification permission denied");
-        }
+        if (perm === "granted") { document.getElementById("btnEnableNotif").textContent = "🔔 Notifications ON"; showToast("Phone/Browser notifications enabled!"); }
+        else showToast("Notification permission denied");
       });
     }
 
     function playMsgSound() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        osc.connect(gain); gain.connect(ctx.destination);
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime); osc.connect(gain); gain.connect(ctx.destination);
         osc.start(); osc.stop(ctx.currentTime + 0.14);
       } catch (e) {}
     }
@@ -637,11 +616,8 @@
       const title = msg.receiver === GROUP_ROOM_ID ? `Group Chat • ${msg.sender}` : `Private Msg • ${msg.sender}`;
       const body = isVoice ? "🎤 Sent a voice message" : String(msg.text || "").slice(0, 80);
       playMsgSound();
-      if ("Notification" in window && Notification.permission === "granted") {
-        try { new Notification(title, { body }); } catch (e) {}
-      } else {
-        showToast(`${title}: ${body}`);
-      }
+      if ("Notification" in window && Notification.permission === "granted") { try { new Notification(title, { body }); } catch (e) {} }
+      else showToast(`${title}: ${body}`);
     }
 
     function getRegisteredProfile() { try { return JSON.parse(localStorage.getItem(REG_STORAGE_KEY) || "null"); } catch (e) { return null; } }
@@ -651,48 +627,32 @@
       document.getElementById("directLoginBox").classList.toggle("hidden", !hasReg);
       document.getElementById("loginSubLabel").textContent = hasReg ? `${reg.name} • Enter PIN to login` : "Register with Name, Web App PIN & Your Own PIN";
     }
-
     function openForgotPinReset() {
       const reg = getRegisteredProfile();
-      document.getElementById("directLoginBox").classList.add("hidden");
-      document.getElementById("signupStepBox").classList.remove("hidden");
+      document.getElementById("directLoginBox").classList.add("hidden"); document.getElementById("signupStepBox").classList.remove("hidden");
       document.getElementById("loginSubLabel").textContent = "Reset PIN: Register with Name, Web App PIN & New PIN";
       if (reg && reg.name) document.getElementById("signupNameInput").value = reg.name;
-      document.getElementById("signupAppPinInput").value = "";
-      document.getElementById("signupCustomPinInput").value = "";
+      document.getElementById("signupAppPinInput").value = ""; document.getElementById("signupCustomPinInput").value = "";
     }
-
     function enterWorkspaceWithUser(nameVal, isAdminRole) {
-      currentUserName = String(nameVal || "").trim() || "Floor User";
-      accessLevel = isAdminRole ? "admin" : "operator";
-      chatTargetUser = GROUP_ROOM_ID;
+      currentUserName = String(nameVal || "").trim() || "Floor User"; accessLevel = isAdminRole ? "admin" : "operator"; chatTargetUser = GROUP_ROOM_ID;
       document.getElementById("activeUserTag").textContent = `${currentUserName}`;
-      document.getElementById("loginPage").classList.add("hidden");
-      document.getElementById("appShell").classList.remove("hidden");
-      applyRoleVisibility();
-      activateTabDirectly("entry");
-      sendHeartbeat();
-      pollChatInstant();
-      fetchSheetData(false);
+      document.getElementById("loginPage").classList.add("hidden"); document.getElementById("appShell").classList.remove("hidden");
+      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); pollChatInstant(); fetchSheetData(false);
       showToast(`Welcome ${currentUserName}`);
     }
-
     function handleFirstTimeRegistration() {
       const nameVal = signupNameInput.value.trim(), appPinVal = signupAppPinInput.value.trim(), ownPinVal = signupCustomPinInput.value.trim();
       if (!nameVal || !appPinVal || !ownPinVal) return showToast("Enter Name, Web App PIN & Your Own PIN");
       if (appPinVal !== _operatorPin && appPinVal !== _adminPin && appPinVal !== _masterPin) return showToast("Invalid Web App PIN");
       localStorage.setItem(REG_STORAGE_KEY, JSON.stringify({ name: nameVal, appPin: appPinVal, ownPin: ownPinVal }));
-      isMasterMode = (appPinVal === _masterPin);
-      signupNameInput.value = signupAppPinInput.value = signupCustomPinInput.value = "";
-      initAuthScreen();
-      enterWorkspaceWithUser(nameVal, appPinVal !== _operatorPin);
+      isMasterMode = (appPinVal === _masterPin); signupNameInput.value = signupAppPinInput.value = signupCustomPinInput.value = "";
+      initAuthScreen(); enterWorkspaceWithUser(nameVal, appPinVal !== _operatorPin);
       callAppsScript({ action: "signupUser", name: nameVal, viewer: nameVal, userPin: ownPinVal }).then(r => { if (r && r.status === "success") { applyChatPayload(r); saveCache(); } }).catch(() => {});
     }
-
     function handleLogin() {
       const pin = loginOwnPinInput.value.trim(); if (!pin) return showToast("Enter your PIN");
-      const reg = getRegisteredProfile(), name = (reg && reg.name) ? reg.name : "Admin";
-      loginOwnPinInput.value = "";
+      const reg = getRegisteredProfile(), name = (reg && reg.name) ? reg.name : "Admin"; loginOwnPinInput.value = "";
       if (pin === _masterPin) { isMasterMode = true; enterWorkspaceWithUser(name + " (Master)", true); showToast("Master Mode: All Chat Logs Unlocked"); return; }
       if (pin === _adminPin) { isMasterMode = false; enterWorkspaceWithUser(name, true); showToast("Admin Login"); return; }
       if (pin === _operatorPin) { isMasterMode = false; enterWorkspaceWithUser(name, false); return; }
@@ -705,16 +665,25 @@
       const res = await fetch(`${APPS_SCRIPT_URL}?${qs}`, { method: "GET", redirect: "follow", cache: "no-store" });
       return await res.json();
     }
-
     async function sendHeartbeat() { if (!currentUserName) return; try { const r = await callAppsScript({ action: "heartbeat", name: currentUserName, viewer: currentUserName }); if (r && r.status === "success") applyChatPayload(r); } catch (e) {} }
     async function pollChatInstant() { if (!currentUserName) return; try { const r = await callAppsScript({ action: "getChat", viewer: currentUserName }); if (r && r.status === "success") { applyChatPayload(r); saveCache(); } } catch (e) {} }
-
     async function markChatSeenOnServer() {
       if (!currentUserName) return;
-      try {
-        const r = await callAppsScript({ action: "markChatSeen", name: currentUserName, viewer: currentUserName });
-        if (r && r.status === "success") { applyChatPayload(r); saveCache(); }
-      } catch (e) {}
+      try { const r = await callAppsScript({ action: "markChatSeen", name: currentUserName, viewer: currentUserName }); if (r && r.status === "success") { applyChatPayload(r); saveCache(); } } catch (e) {}
+    }
+
+    function getPendingUnreadForTarget(targetName) {
+      const me = String(currentUserName || "").toLowerCase();
+      if (!me) return 0;
+      const tLow = String(targetName || "").toLowerCase();
+      if (targetName === GROUP_ROOM_ID) {
+        const seenGrp = lastSeenDmCounts[GROUP_ROOM_ID] || 0;
+        const grpMsgs = state.messages.filter(m => m.receiver === GROUP_ROOM_ID && String(m.sender || "").toLowerCase() !== me);
+        return chatTargetUser === GROUP_ROOM_ID ? 0 : Math.max(0, grpMsgs.length - seenGrp);
+      }
+      const incoming = state.messages.filter(m => String(m.sender || "").toLowerCase() === tLow && String(m.receiver || "").toLowerCase() === me);
+      const seen = lastSeenDmCounts[tLow] || 0;
+      return chatTargetUser.toLowerCase() === tLow ? 0 : Math.max(0, incoming.length - seen);
     }
 
     function applyChatPayload(data) {
@@ -735,9 +704,7 @@
         const senderLow = String(latest.sender || "").toLowerCase();
         const meLow = String(currentUserName || "").toLowerCase();
         const recLow = String(latest.receiver || "").toLowerCase();
-        if (senderLow !== meLow && (latest.receiver === GROUP_ROOM_ID || recLow === meLow)) {
-          notifyIncomingMessage(latest);
-        }
+        if (senderLow !== meLow && (latest.receiver === GROUP_ROOM_ID || recLow === meLow)) notifyIncomingMessage(latest);
       }
       lastNotifiedMsgCount = newMsgs.length;
       state.messages = newMsgs;
@@ -749,10 +716,7 @@
       document.querySelectorAll(".m-online-num").forEach(el => el.textContent = state.onlineCount);
 
       const navBadge = document.getElementById("navUnreadBadge");
-      if (navBadge) {
-        navBadge.textContent = String(state.unreadCount);
-        navBadge.classList.toggle("hidden", state.unreadCount <= 0);
-      }
+      if (navBadge) { navBadge.textContent = String(state.unreadCount); navBadge.classList.toggle("hidden", state.unreadCount <= 0); }
       const chatBadge = document.getElementById("chatUnreadBadge");
       if (chatBadge) chatBadge.textContent = `Unread: ${state.unreadCount}`;
 
@@ -761,11 +725,13 @@
 
     function selectChatTarget(target) {
       chatTargetUser = target;
+      const me = String(currentUserName || "").toLowerCase();
       if (target === GROUP_ROOM_ID) {
+        lastSeenDmCounts[GROUP_ROOM_ID] = state.messages.filter(m => m.receiver === GROUP_ROOM_ID && String(m.sender || "").toLowerCase() !== me).length;
         chatTargetBadge.textContent = "🌐 Public Group Chat";
         chatMsgInput.placeholder = "Write message to Public Group...";
       } else if (target !== "__ALL_LOGS__") {
-        lastSeenDmCounts[target.toLowerCase()] = state.messages.filter(m => String(m.sender||"").toLowerCase() === target.toLowerCase() && String(m.receiver||"").toLowerCase() === currentUserName.toLowerCase()).length;
+        lastSeenDmCounts[target.toLowerCase()] = state.messages.filter(m => String(m.sender||"").toLowerCase() === target.toLowerCase() && String(m.receiver||"").toLowerCase() === me).length;
         chatTargetBadge.textContent = `Private Chat: ${target}`;
         chatMsgInput.placeholder = `Private message to ${target}...`;
       } else {
@@ -778,35 +744,28 @@
 
     function formatChatBody(rawText) {
       const s = String(rawText || "");
-      if (s.startsWith("VOICE::")) {
-        const dataUrl = s.slice(7);
-        return `<div>🎤 Voice Message</div><audio controls src="${escAttr(dataUrl)}"></audio>`;
-      }
+      if (s.startsWith("VOICE::")) return `<div>🎤 Voice Message</div><audio controls src="${escAttr(s.slice(7))}"></audio>`;
       return `<div>${escHtml(s)}</div>`;
     }
 
     function renderChatView() {
       const usersWrap = chatUsersList, msgArea = chatMessagesArea;
       const otherUsers = state.users.filter(u => u.name && u.name.toLowerCase() !== currentUserName.toLowerCase());
-      const groupBtn = `<div class="chat-user-item ${chatTargetUser === GROUP_ROOM_ID ? "active" : ""}" onclick="selectChatTarget('${GROUP_ROOM_ID}')"><span>🌐 Public Group Chat</span><span class="status-dot-on"></span></div>`;
+      const grpPending = getPendingUnreadForTarget(GROUP_ROOM_ID);
+      const groupBtn = `<div class="chat-user-item ${chatTargetUser === GROUP_ROOM_ID ? "active" : ""}" onclick="selectChatTarget('${GROUP_ROOM_ID}')"><span>🌐 Public Group Chat</span><span class="chat-user-right">${grpPending ? `<span class="unread-badge">${grpPending}</span>` : ""}<span class="status-dot-on"></span></span></div>`;
       const monitorBtn = isMasterMode ? `<div class="chat-user-item ${chatTargetUser === "__ALL_LOGS__" ? "active" : ""}" onclick="selectChatTarget('__ALL_LOGS__')"><span>🕵️ All Private Chats (Log)</span><span class="status-dot-on"></span></div>` : "";
 
       usersWrap.innerHTML = groupBtn + monitorBtn + (otherUsers.map(u => {
         const uLow = u.name.toLowerCase(), active = chatTargetUser.toLowerCase() === uLow ? "active" : "";
-        const incoming = state.messages.filter(m => String(m.sender||"").toLowerCase() === uLow && String(m.receiver||"").toLowerCase() === currentUserName.toLowerCase()).length;
-        const unread = active ? 0 : Math.max(0, incoming - (lastSeenDmCounts[uLow] || 0));
-        return `<div class="chat-user-item ${active}" onclick="selectChatTarget('${escJs(u.name)}')"><span>${escHtml(u.name)} <small>(${u.online ? "Online" : "Offline"})</small>${unread ? ` <span class="pill-grad-tag">${unread}</span>` : ""}</span><span class="${u.online ? "status-dot-on" : "status-dot-off"}"></span></div>`;
+        const pending = getPendingUnreadForTarget(u.name);
+        return `<div class="chat-user-item ${active}" onclick="selectChatTarget('${escJs(u.name)}')"><span>${escHtml(u.name)} <small>(${u.online ? "Online" : "Offline"})</small></span><span class="chat-user-right">${pending ? `<span class="unread-badge">${pending}</span>` : ""}<span class="${u.online ? "status-dot-on" : "status-dot-off"}"></span></span></div>`;
       }).join("") || `<div style="font-size:11.5px;color:#64748b;padding:6px;">No other users yet</div>`);
 
       const me = currentUserName.toLowerCase(), them = chatTargetUser.toLowerCase();
       let msgs = [];
-      if (chatTargetUser === GROUP_ROOM_ID) {
-        msgs = state.messages.filter(m => m.receiver === GROUP_ROOM_ID);
-      } else if (isMasterMode && chatTargetUser === "__ALL_LOGS__") {
-        msgs = state.messages.filter(m => m.receiver !== GROUP_ROOM_ID);
-      } else {
-        msgs = state.messages.filter(m => (String(m.sender||"").toLowerCase() === me && String(m.receiver||"").toLowerCase() === them) || (String(m.sender||"").toLowerCase() === them && String(m.receiver||"").toLowerCase() === me));
-      }
+      if (chatTargetUser === GROUP_ROOM_ID) msgs = state.messages.filter(m => m.receiver === GROUP_ROOM_ID);
+      else if (isMasterMode && chatTargetUser === "__ALL_LOGS__") msgs = state.messages.filter(m => m.receiver !== GROUP_ROOM_ID);
+      else msgs = state.messages.filter(m => (String(m.sender||"").toLowerCase() === me && String(m.receiver||"").toLowerCase() === them) || (String(m.sender||"").toLowerCase() === them && String(m.receiver||"").toLowerCase() === me));
 
       msgArea.innerHTML = msgs.length ? msgs.map(m => {
         const mine = String(m.sender||"").toLowerCase() === me;
@@ -823,69 +782,50 @@
     function sendQuickChat(t) { if (chatTargetUser === "__ALL_LOGS__") return showToast("Select a group or contact first"); chatMsgInput.value = t; sendChatMessage(); }
     function sendChatMessage(customText = null) {
       if (chatTargetUser === "__ALL_LOGS__") return showToast("Select a group or contact first");
-      const text = customText !== null ? customText : chatMsgInput.value.trim();
-      if (!text) return;
+      const text = customText !== null ? customText : chatMsgInput.value.trim(); if (!text) return;
       if (customText === null) chatMsgInput.value = "";
       state.messages.push({ sender: currentUserName, receiver: chatTargetUser, text, time: new Date().toISOString(), seenBy: [] });
-      lastNotifiedMsgCount = state.messages.length;
-      renderChatView(); saveCache();
+      lastNotifiedMsgCount = state.messages.length; renderChatView(); saveCache();
       callAppsScript({ action: "sendChat", sender: currentUserName, viewer: currentUserName, receiver: chatTargetUser, message: text }).then(r => { if (r && r.status === "success") { applyChatPayload(r); saveCache(); } }).catch(() => {});
     }
 
     async function toggleVoiceRecording() {
       const btn = document.getElementById("btnVoiceRecord");
       if (chatTargetUser === "__ALL_LOGS__") return showToast("Select Group or a Contact first");
-      if (isRecordingVoice && mediaRecorder) {
-        mediaRecorder.stop(); isRecordingVoice = false; btn.classList.remove("recording"); btn.textContent = "🎤"; return;
-      }
+      if (isRecordingVoice && mediaRecorder) { mediaRecorder.stop(); isRecordingVoice = false; btn.classList.remove("recording"); btn.textContent = "🎤"; return; }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showToast("Voice recording not supported on this browser");
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioChunks = []; mediaRecorder = new MediaRecorder(stream);
         mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: "audio/webm" });
-          const reader = new FileReader();
+          const blob = new Blob(audioChunks, { type: "audio/webm" }); const reader = new FileReader();
           reader.onloadend = () => { sendChatMessage("VOICE::" + reader.result); showToast("Voice message sent!"); };
           reader.readAsDataURL(blob); stream.getTracks().forEach(t => t.stop());
         };
-        mediaRecorder.start(); isRecordingVoice = true; btn.classList.add("recording"); btn.textContent = "⏹";
-        showToast("Recording... Tap again to send");
+        mediaRecorder.start(); isRecordingVoice = true; btn.classList.add("recording"); btn.textContent = "⏹"; showToast("Recording... Tap again to send");
       } catch (e) { showToast("Microphone permission denied"); }
     }
 
     function toggleMobileSidebar(o) { leftSidebar.classList.toggle("open", o); sidebarBackdrop.classList.toggle("open", o); }
-    function applyRoleVisibility() {
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        const t = b.dataset.tab;
-        b.classList.toggle("hidden", accessLevel !== "admin" && !OPERATOR_ALLOWED_TABS.includes(t));
-      });
-      const mChat = document.getElementById("mNavChatBtn");
-      if (mChat) mChat.classList.remove("hidden");
-    }
-
+    function applyRoleVisibility() { document.querySelectorAll(".nav-btn").forEach(b => { const t = b.dataset.tab; b.classList.toggle("hidden", accessLevel !== "admin" && !OPERATOR_ALLOWED_TABS.includes(t)); }); const mChat = document.getElementById("mNavChatBtn"); if (mChat) mChat.classList.remove("hidden"); }
     function logoutSession() { accessLevel = null; isMasterMode = false; currentUserName = ""; chatTargetUser = GROUP_ROOM_ID; toggleMobileSidebar(false); appShell.classList.add("hidden"); loginPage.classList.remove("hidden"); initAuthScreen(); }
     function activateTabDirectly(tab) {
       document.querySelectorAll(".tab-page").forEach(p => { p.classList.add("hidden"); p.classList.remove("page-enter-anim"); });
-      const targetPage = document.getElementById("tab-" + tab);
-      if (targetPage) { targetPage.classList.remove("hidden"); playCleanPageFade(targetPage); }
+      const targetPage = document.getElementById("tab-" + tab); if (targetPage) { targetPage.classList.remove("hidden"); playCleanPageFade(targetPage); }
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".m-nav-item").forEach(b => b.classList.toggle("active", b.dataset.mtab === tab));
-      toggleMobileSidebar(false);
-      renderAllReports();
+      toggleMobileSidebar(false); renderAllReports();
       if (tab === "chat") {
+        const me = String(currentUserName || "").toLowerCase();
+        lastSeenDmCounts[GROUP_ROOM_ID] = state.messages.filter(m => m.receiver === GROUP_ROOM_ID && String(m.sender || "").toLowerCase() !== me).length;
         state.unreadCount = 0;
-        const navBadge = document.getElementById("navUnreadBadge");
-        if (navBadge) navBadge.classList.add("hidden");
-        const chatBadge = document.getElementById("chatUnreadBadge");
-        if (chatBadge) chatBadge.textContent = "Unread: 0";
+        const navBadge = document.getElementById("navUnreadBadge"); if (navBadge) navBadge.classList.add("hidden");
+        const chatBadge = document.getElementById("chatUnreadBadge"); if (chatBadge) chatBadge.textContent = "Unread: 0";
         markChatSeenOnServer();
       }
     }
-    function switchTab(tab) {
-      if (accessLevel !== "admin" && !OPERATOR_ALLOWED_TABS.includes(tab)) return showToast("Admin PIN Required");
-      activateTabDirectly(tab);
-    }
+    function switchTab(tab) { if (accessLevel !== "admin" && !OPERATOR_ALLOWED_TABS.includes(tab)) return showToast("Admin PIN Required"); activateTabDirectly(tab); }
 
     function initLineDropdowns() {
       const opt = `<optgroup label="3rd Floor (01–16)">` + LINES_01_TO_16.map(l => `<option value="${l}">${l} (3rd)</option>`).join("") + `</optgroup><optgroup label="2nd Floor (17–33)">` + LINES_17_TO_33.map(l => `<option value="${l}">${l} (2nd)</option>`).join("") + `</optgroup>`;
@@ -893,27 +833,12 @@
       rawLine.innerHTML = linkDetailLine.innerHTML = trimDetailLine.innerHTML = `<option value="ALL">All Lines (01–33)</option>` + opt;
     }
 
-    function downloadExcel(id, prefix) {
-      const tbl = document.getElementById(id)?.closest("table"); if (!tbl) return;
-      const clone = tbl.cloneNode(true); clone.querySelectorAll("button").forEach(b => b.remove());
-      const blob = new Blob(["\ufeff", `<html><head><meta charset="UTF-8"/></head><body>${clone.outerHTML}</body></html>`], { type: "application/vnd.ms-excel" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${prefix}_${getTodayISO()}.xls`; a.click(); showToast("Excel downloaded");
-    }
-
+    function downloadExcel(id, prefix) { const tbl = document.getElementById(id)?.closest("table"); if (!tbl) return; const clone = tbl.cloneNode(true); clone.querySelectorAll("button").forEach(b => b.remove()); const blob = new Blob(["\ufeff", `<html><head><meta charset="UTF-8"/></head><body>${clone.outerHTML}</body></html>`], { type: "application/vnd.ms-excel" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${prefix}_${getTodayISO()}.xls`; a.click(); showToast("Excel downloaded"); }
     function printSingleReport(sheetId) {
       const allSheets = document.querySelectorAll(".jl-report-sheet");
-      if (sheetId === "ALL") {
-        allSheets.forEach(s => { if (s.id.startsWith("sheetAudit")) s.classList.add("print-hidden"); else s.classList.remove("print-hidden"); });
-      } else if (sheetId === "ALL_AUDIT") {
-        const opSel = document.getElementById("auditOp")?.value || "BOTH";
-        allSheets.forEach(s => {
-          if (s.id === "sheetAuditLink" && (opSel === "BOTH" || opSel === "Linking")) s.classList.remove("print-hidden");
-          else if (s.id === "sheetAuditTrim" && (opSel === "BOTH" || opSel === "Trimming")) s.classList.remove("print-hidden");
-          else s.classList.add("print-hidden");
-        });
-      } else {
-        allSheets.forEach(s => { if (s.id === sheetId) s.classList.remove("print-hidden"); else s.classList.add("print-hidden"); });
-      }
+      if (sheetId === "ALL") allSheets.forEach(s => { if (s.id.startsWith("sheetAudit")) s.classList.add("print-hidden"); else s.classList.remove("print-hidden"); });
+      else if (sheetId === "ALL_AUDIT") { const opSel = document.getElementById("auditOp")?.value || "BOTH"; allSheets.forEach(s => { if (s.id === "sheetAuditLink" && (opSel === "BOTH" || opSel === "Linking")) s.classList.remove("print-hidden"); else if (s.id === "sheetAuditTrim" && (opSel === "BOTH" || opSel === "Trimming")) s.classList.remove("print-hidden"); else s.classList.add("print-hidden"); }); }
+      else allSheets.forEach(s => { if (s.id === sheetId) s.classList.remove("print-hidden"); else s.classList.add("print-hidden"); });
       setTimeout(() => { window.print(); setTimeout(() => { allSheets.forEach(s => s.classList.remove("print-hidden")); }, 300); }, 60);
     }
 
@@ -961,43 +886,47 @@
       if (list.some(s => s.style === prev)) entryStyle.value = prev; onStyleChange();
     }
     function getSelectedSMV() {
-      const st = entryStyle.value.trim().toLowerCase(), bu = entryBuyer.value.trim().toLowerCase(), op = entryOperation.value;
-      const prevColor = entryColor.value;
+      const st = entryStyle.value.trim().toLowerCase(), bu = entryBuyer.value.trim().toLowerCase(), op = entryOperation.value, prevColor = entryColor.value;
       const f = st ? state.styles.find(s => s.style.toLowerCase() === st && (!bu || s.buyer.toLowerCase() === bu)) : null;
       const colors = (f && Array.isArray(f.colors)) ? f.colors : [];
       entryColor.innerHTML = colors.length ? `<option value="">-- Select Color --</option>` + colors.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join("") : `<option value="">-- No Color --</option>`;
-      if (prevColor && colors.some(c => c.toLowerCase() === prevColor.toLowerCase())) {
-        entryColor.value = colors.find(c => c.toLowerCase() === prevColor.toLowerCase()) || prevColor;
-      }
+      if (prevColor && colors.some(c => c.toLowerCase() === prevColor.toLowerCase())) entryColor.value = colors.find(c => c.toLowerCase() === prevColor.toLowerCase()) || prevColor;
       if (!f) return 0;
       return op === "Trimming" ? f.trimmingSmv : op === "2nd Linking" ? f.secondLinkingSmv : op === "2nd Trimming" ? f.secondTrimmingSmv : f.linkingSmv;
     }
     function onStyleChange() { const smv = getSelectedSMV(); entryOpSmvLabel.textContent = `${entryOperation.value} SMV:`; entrySMVDisplay.textContent = `${Number(smv||0).toFixed(2)} min`; calculateLive(); }
+
+    // 1) Sub MP + Main MP & Sub W.H + Main W.H merged into totals
     function calculateLive() {
       const smv = getSelectedSMV(), prod = +entryProd.value || 0, mp = +entryMP.value || 0, wh = +entryWH.value || 0, smp = +entrySubMP.value || 0, swh = +entrySubWH.value || 0;
-      const sah = (prod * smv) / 60, twh = (mp * wh) + (smp * swh);
-      liveSAH.textContent = sah.toFixed(2); liveTotalWH.textContent = twh.toFixed(2); liveEfficiency.textContent = (twh > 0 ? (sah / twh) * 100 : 0).toFixed(2) + "%";
+      const totalMP = mp + smp;
+      const sah = (prod * smv) / 60;
+      const twh = (mp * wh) + (smp * swh);
+      liveSAH.textContent = sah.toFixed(2);
+      liveTotalWH.textContent = twh.toFixed(2);
+      liveWHDetail.textContent = `Total MP: ${totalMP} (${mp} + ${smp}) • W.H: ${(mp*wh).toFixed(1)} + ${(smp*swh).toFixed(1)}`;
+      liveEfficiency.textContent = (twh > 0 ? (sah / twh) * 100 : 0).toFixed(2) + "%";
     }
     function resetEntryForm(all) { if (all) entryBuyer.value = ""; entryProd.value = entryMP.value = entryWH.value = entrySubMP.value = entrySubWH.value = ""; calculateLive(); }
 
     function submitProductionEntry() {
-      const selectedDate = String(entryDate.value || "").trim();
-      if (!selectedDate) return showToast("Select a Date first");
+      const selectedDate = String(entryDate.value || "").trim(); if (!selectedDate) return showToast("Select a Date first");
       const smv = getSelectedSMV(), prod = +entryProd.value || 0, mp = +entryMP.value || 0, wh = +entryWH.value || 0, smp = +entrySubMP.value || 0, swh = +entrySubWH.value || 0;
       if (!entryBuyer.value || !entryStyle.value || !entryColor.value || prod <= 0 || smv <= 0) return showToast("Complete all fields");
-      const sah = Number(((prod * smv) / 60).toFixed(2)), twh = Number(((mp * wh) + (smp * swh)).toFixed(2));
-      const rec = { date: selectedDate, operation: entryOperation.value, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
+      const totalMP = mp + smp;
+      const sah = Number(((prod * smv) / 60).toFixed(2));
+      const twh = Number(((mp * wh) + (smp * swh)).toFixed(2));
+      const rec = { date: selectedDate, operation: entryOperation.value, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: totalMP, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
       state.entries.push(rec); saveCache(); renderAllReports(); resetEntryForm(true);
       pendingAdds++; syncBadge.textContent = "Saving..."; showToast(`Saving for ${selectedDate}...`);
       callAppsScript({ action: "addProduction", ...rec, dateText: "'" + selectedDate })
-        .then(r => { if (r && r.status === "success") { if (r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); } syncBadge.textContent = "Sheet1 Live"; showToast(`Saved for ${selectedDate}!`); } else { syncBadge.textContent = "Save Error"; } })
+        .then(r => { if (r && r.status === "success") { if (r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); } syncBadge.textContent = "Sheet1 Live"; showToast(`Saved for ${selectedDate}!`); } else syncBadge.textContent = "Save Error"; })
         .catch(() => { syncBadge.textContent = "Offline / Retry"; })
         .finally(() => { pendingAdds = Math.max(0, pendingAdds - 1); });
     }
 
     function onEditRawBuyerChange(keepStyle, keepColor) {
-      const b = editRawBuyer.value.trim().toLowerCase();
-      const list = b ? state.styles.filter(s => String(s.buyer || "").trim().toLowerCase() === b) : state.styles;
+      const b = editRawBuyer.value.trim().toLowerCase(), list = b ? state.styles.filter(s => String(s.buyer || "").trim().toLowerCase() === b) : state.styles;
       const styles = [...new Set(list.map(s => String(s.style || "").trim()).filter(Boolean))].sort();
       if (keepStyle && !styles.some(x => x.toLowerCase() === keepStyle.toLowerCase())) styles.unshift(keepStyle);
       editRawStyle.innerHTML = `<option value="">-- Select Style --</option>` + styles.map(st => `<option value="${escAttr(st)}">${escHtml(st)}</option>`).join("");
@@ -1028,8 +957,7 @@
     function closeRawEditModal() { editingRawIndex = null; rawEditModal.classList.add("hidden"); }
     function saveRawEditModal() {
       if (editingRawIndex === null) return; const prev = state.entries[editingRawIndex];
-      const exactDate = String(editRawDate.value || "").trim();
-      const smv = +editRawSMV.value || 0, prod = +editRawProd.value || 0, mp = +editRawMP.value || 0, wh = +editRawWH.value || 0, smp = +editRawSubMP.value || 0, swh = +editRawSubWH.value || 0;
+      const exactDate = String(editRawDate.value || "").trim(), smv = +editRawSMV.value || 0, prod = +editRawProd.value || 0, mp = +editRawMP.value || 0, wh = +editRawWH.value || 0, smp = +editRawSubMP.value || 0, swh = +editRawSubWH.value || 0;
       const sah = Number(((prod * smv) / 60).toFixed(2)), twh = Number(((mp * wh) + (smp * swh)).toFixed(2)), eff = twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0;
       const upd = { ...prev, date: exactDate, operation: editRawOp.value, line: editRawLine.value, buyer: editRawBuyer.value, style: editRawStyle.value, color: editRawColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: mp, wh, efficiency: eff, subMP: smp, subWH: swh };
       const key = prev.rowIndex ? `row_${prev.rowIndex}` : Date.now(); pendingRawEdits[key] = true;
@@ -1053,30 +981,36 @@
     function saveAdminSMV() { if (adminNewColorInput.value.trim()) addAdminColorTag(); const buyer = adminBuyer.value.trim(), style = adminStyle.value.trim(); if (!buyer || !style) return showToast("Buyer & Style required"); const item = { buyer, style, linkingSmv: +adminLinkingSMV.value||0, trimmingSmv: +adminTrimmingSMV.value||0, secondLinkingSmv: +admin2ndLinkingSMV.value||0, secondTrimmingSmv: +admin2ndTrimmingSMV.value||0, colors: [...adminDraftColors], updatedAt: getTodayISO() }; const i = state.styles.findIndex(s => s.buyer.toLowerCase() === buyer.toLowerCase() && s.style.toLowerCase() === style.toLowerCase()); if (i >= 0) state.styles[i] = item; else state.styles.push(item); saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); showToast("SMV Saved!"); callAppsScript({ action: "saveSMV", ...item, colors: item.colors.join(", ") }).catch(() => {}); }
     function editStyle(b, st) { const f = state.styles.find(s => s.buyer === b && s.style === st); if (!f) return; adminBuyer.value = f.buyer; adminStyle.value = f.style; adminLinkingSMV.value = f.linkingSmv; adminTrimmingSMV.value = f.trimmingSmv; admin2ndLinkingSMV.value = f.secondLinkingSmv; admin2ndTrimmingSMV.value = f.secondTrimmingSMV; adminDraftColors = [...(f.colors||[])]; renderAdminColorChips(); }
     function deleteStyle(b, st) { const target = state.styles.find(s => s.buyer === b && s.style === st); if (!target || !confirm(`Delete ${st}?`)) return; deletedSmvStack.push(JSON.parse(JSON.stringify(target))); updateUndoSmvBtn(); state.styles = state.styles.filter(s => !(s.buyer === b && s.style === st)); saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); callAppsScript({ action: "deleteSMV", buyer: b, style: st }).catch(() => {}); }
-    function undoDeleteStyle() { if (!deletedSmvStack.length) return; const item = deletedSmvStack.pop(); updateUndoSmvBtn(); state.styles.push(item); saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); callAppsScript({ action: "saveSMV", ...item, colors: (item.colors || []).join(", ") }).catch(() => {}); }
+    function undoDeleteStyle() { if (!deletedSmvStack.length) return; const item = deletedSmvStack.pop(); updateUndoSmvBtn(); const idx = state.styles.findIndex(s => s.buyer.toLowerCase() === item.buyer.toLowerCase() && s.style.toLowerCase() === item.style.toLowerCase()); if (idx >= 0) state.styles[idx] = item; else state.styles.push(item); saveCache(); syncDropdowns(); renderAdminView(); renderSmvViewOnly(); callAppsScript({ action: "saveSMV", ...item, colors: (item.colors || []).join(", ") }).catch(() => {}); }
     function clearAdminForm() { adminBuyer.value = adminStyle.value = adminLinkingSMV.value = adminTrimmingSMV.value = admin2ndLinkingSMV.value = admin2ndTrimmingSMV.value = ""; adminDraftColors = []; renderAdminColorChips(); }
     function renderAdminView() { const buyers = [...new Set(state.styles.map(s => s.buyer))].sort(); adminStatsChips.innerHTML = `<span class="chip-mint">Buyers: ${buyers.length}</span><span class="chip-yellow">Styles: ${state.styles.length}</span>`; adminFoldersGrid.innerHTML = `<div class="folder-tile ${state.selectedFolder==="ALL"?"active":""}" onclick="state.selectedFolder='ALL';renderAdminView()">All (${state.styles.length})</div>` + buyers.map(b => `<div class="folder-tile ${state.selectedFolder===b?"active":""}" onclick="state.selectedFolder='${escJs(b)}';renderAdminView()">${escHtml(b)}</div>`).join(""); const q = adminSearch.value.toLowerCase(); adminStyleBody.innerHTML = state.styles.filter(s => (state.selectedFolder === "ALL" || s.buyer === state.selectedFolder) && (!q || `${s.buyer} ${s.style}`.toLowerCase().includes(q))).map(s => `<tr><td>${escHtml(s.buyer)}</td><td>${escHtml(s.style)}</td><td>${escHtml((s.colors||[]).join(", "))}</td><td>${(+s.linkingSmv||0).toFixed(2)}</td><td>${(+s.trimmingSmv||0).toFixed(2)}</td><td>${(+s.secondLinkingSmv||0).toFixed(2)}</td><td>${(+s.secondTrimmingSmv||0).toFixed(2)}</td><td>${escHtml(s.updatedAt||"-")}</td><td><button class="btn-edit" onclick="editStyle('${escJs(s.buyer)}','${escJs(s.style)}')">Edit</button><button class="btn-del" onclick="deleteStyle('${escJs(s.buyer)}','${escJs(s.style)}')">Del</button></td></tr>`).join(""); }
 
+    // 2) Linking & Trimming Performance: Avg W.H = Total W.H / Total MP
     function buildFloorPerfBlock(op, floor, fromD, toD, ids) {
       const isLinking = op === "Linking", pri = isLinking ? "linking" : "trimming", sec = isLinking ? "2nd linking" : "2nd trimming";
       const m = {}, n = {}, trimMap = {};
       state.entries.forEach(e => {
         const eo = String(e.operation||"").toLowerCase();
         if (getFloorByLine(e.line) !== floor || (fromD && e.date < fromD) || (toD && e.date > toD)) return;
-        if (eo === pri || eo === sec) { if (!m[e.line]) m[e.line] = { p: 0, mp: 0, s: 0, w: 0 }; if (eo === pri) m[e.line].p += +e.totalProduction||0; else n[e.line] = (n[e.line]||0) + (+e.totalProduction||0); m[e.line].mp += +e.ttlMP||0; m[e.line].s += +e.totalSAH||0; m[e.line].w += +e.totalWH||0; }
+        if (eo === pri || eo === sec) {
+          if (!m[e.line]) m[e.line] = { p: 0, mp: 0, s: 0, w: 0 };
+          if (eo === pri) m[e.line].p += +e.totalProduction||0; else n[e.line] = (n[e.line]||0) + (+e.totalProduction||0);
+          m[e.line].mp += +e.ttlMP||0; m[e.line].s += +e.totalSAH||0; m[e.line].w += +e.totalWH||0;
+        }
         if (isLinking && (eo === "trimming" || eo === "2nd trimming")) { if (!trimMap[e.line]) trimMap[e.line] = { s: 0, w: 0 }; trimMap[e.line].s += +e.totalSAH||0; trimMap[e.line].w += +e.totalWH||0; }
       });
       let sp = 0, smp = 0, ss = 0, sw = 0, sumOverall = 0, countOverall = 0;
       const rows = Object.keys(m).sort((a,b) => getLineNumber(a) - getLineNumber(b)).map(l => {
-        const d = m[l], linkEff = d.w > 0 ? (d.s / d.w) * 100 : 0; sp += d.p; smp += d.mp; ss += d.s; sw += d.w;
+        const d = m[l], avgWH = d.mp > 0 ? (d.w / d.mp) : 0, linkEff = d.w > 0 ? (d.s / d.w) * 100 : 0;
+        sp += d.p; smp += d.mp; ss += d.s; sw += d.w;
         let overallTd = "";
         if (isLinking) { const td = trimMap[l], trimEff = (td && td.w > 0) ? (td.s / td.w) * 100 : null, overallEff = trimEff !== null ? (linkEff + trimEff) / 2 : linkEff; if (d.w > 0 || trimEff !== null) { sumOverall += overallEff; countOverall++; } overallTd = `<td class="overall-eff-cell">${overallEff.toFixed(2)}%</td>`; }
-        return `<tr><td><strong>${l}</strong></td><td>${d.p}</td><td>${d.mp}</td><td>${d.s.toFixed(2)}</td><td>${d.w.toFixed(2)}</td><td>${(d.mp>0?d.w/d.mp:0).toFixed(2)}</td><td><strong>${linkEff.toFixed(2)}%</strong></td>${overallTd}</tr>`;
+        return `<tr><td><strong>${l}</strong></td><td>${d.p}</td><td>${d.mp}</td><td>${d.s.toFixed(2)}</td><td>${d.w.toFixed(2)}</td><td>${avgWH.toFixed(2)}</td><td><strong>${linkEff.toFixed(2)}%</strong></td>${overallTd}</tr>`;
       }).join("");
-      const colCount = isLinking ? 8 : 7, avgEff = sw > 0 ? (ss / sw) * 100 : 0;
+      const colCount = isLinking ? 8 : 7, avgEff = sw > 0 ? (ss / sw) * 100 : 0, totalAvgWH = smp > 0 ? (sw / smp) : 0;
       const totalOverallTd = isLinking ? `<td class="overall-eff-cell">${countOverall > 0 ? (sumOverall / countOverall).toFixed(2) + "%" : "0.00%"}</td>` : "";
       document.getElementById(ids.p).textContent = sp; document.getElementById(ids.mp).textContent = smp; document.getElementById(ids.s).textContent = ss.toFixed(2); document.getElementById(ids.w).textContent = sw.toFixed(2); document.getElementById(ids.e).textContent = avgEff.toFixed(2) + "%";
-      document.getElementById(ids.tb).innerHTML = rows + (rows ? `<tr class="total-row"><td>Total</td><td>${sp}</td><td>${smp}</td><td>${ss.toFixed(2)}</td><td>${sw.toFixed(2)}</td><td>${(smp>0?sw/smp:0).toFixed(2)}</td><td>${avgEff.toFixed(2)}%</td>${totalOverallTd}</tr>` : `<tr><td colspan="${colCount}">No data</td></tr>`);
+      document.getElementById(ids.tb).innerHTML = rows + (rows ? `<tr class="total-row"><td>Total</td><td>${sp}</td><td>${smp}</td><td>${ss.toFixed(2)}</td><td>${sw.toFixed(2)}</td><td>${totalAvgWH.toFixed(2)}</td><td>${avgEff.toFixed(2)}%</td>${totalOverallTd}</tr>` : `<tr><td colspan="${colCount}">No data</td></tr>`);
       document.getElementById(ids.nt).innerHTML = Object.keys(n).map(l => `<span class="note-line-chip">${l}: ${n[l]} Pcs</span>`).join("") || `<span class="note-line-chip">None</span>`;
     }
     function renderOperationPerf(op) { const isLink = op === "Linking", f = (isLink ? linkFrom : trimFrom).value, t = (isLink ? linkTo : trimTo).value, p = isLink ? "link" : "trim", bodyPrefix = isLink ? "linking" : "trimming"; buildFloorPerfBlock(op, "3RD", f, t, { p: p+"3TotalProd", mp: p+"3TotalMP", s: p+"3TotalSAH", w: p+"3TotalWH", e: p+"3TotalEff", tb: bodyPrefix+"3PerfBody", nt: "second"+op+"3NoteChips" }); buildFloorPerfBlock(op, "2ND", f, t, { p: p+"2TotalProd", mp: p+"2TotalMP", s: p+"2TotalSAH", w: p+"2TotalWH", e: p+"2TotalEff", tb: bodyPrefix+"2PerfBody", nt: "second"+op+"2NoteChips" }); }
@@ -1094,6 +1028,24 @@
     function renderEfficiencyGraph() { const o = graphOp.value.toLowerCase(); renderBars(LINES_01_TO_16, o, "2nd "+o, "graph3rdFloorBars"); renderBars(LINES_17_TO_33, o, "2nd "+o, "graph2ndFloorBars"); }
     function resetGraphFilter() { graphFrom.value = graphTo.value = ""; renderEfficiencyGraph(); }
 
+    // 3) 3rd & 2nd Floor Report: Merge same style across multiple colors
+    function groupSameStyleRows(arr) {
+      const map = {};
+      arr.forEach(r => {
+        const key = `${String(r.buyer || "").trim().toLowerCase()}|||${String(r.style || "").trim().toLowerCase()}`;
+        if (!map[key]) {
+          map[key] = { buyer: r.buyer, style: r.style, smv: +r.smv || 0, totalProduction: +r.totalProduction || 0, totalSAH: +r.totalSAH || 0, totalWH: +r.totalWH || 0, ttlMP: +r.ttlMP || 0 };
+        } else {
+          map[key].totalProduction += +r.totalProduction || 0;
+          map[key].totalSAH += +r.totalSAH || 0;
+          map[key].totalWH += +r.totalWH || 0;
+          map[key].ttlMP += +r.ttlMP || 0;
+          if (+r.smv > 0) map[key].smv = +r.smv;
+        }
+      });
+      return Object.values(map);
+    }
+
     function buildSingleDailyReportTable(dt, lines, floorText, opName, tbodyId, metaDateId, targetMaxHour = null) {
       const pri = opName.toLowerCase(), metaEl = document.getElementById(metaDateId); if (metaEl) metaEl.textContent = `Date: ${dt}`;
       let html = "", grandProd = 0, grandSAH = 0, grandMP = 0, grandWH = 0, sumOverall = 0, countOverall = 0;
@@ -1106,7 +1058,7 @@
       };
       sortedLines.forEach(ln => {
         const targetLineNo = getLineNumber(ln);
-        const rows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === pri));
+        const rows = groupSameStyleRows(scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === pri)));
         const linkRows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === "linking"));
         const trimRows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === "trimming"));
         const totalProd = rows.reduce((a, r) => a + (+r.totalProduction || 0), 0), totalSAH = rows.reduce((a, r) => a + (+r.totalSAH || 0), 0), totalMP = rows.reduce((a, r) => a + (+r.ttlMP || 0), 0), totalWH = rows.reduce((a, r) => a + (+r.totalWH || 0), 0), eff = totalWH > 0 ? (totalSAH / totalWH) * 100 : 0;
@@ -1167,15 +1119,10 @@
     function stdCalcEval() { const el = document.getElementById("stdCalcDisplay"); if (!el || !el.value.trim()) return; try { const expr = el.value.replace(/%/g, "/100"); const res = Function('"use strict";return (' + expr + ')')(); el.value = Number.isFinite(res) ? Number(res.toFixed(4)) : "Error"; } catch (e) { el.value = "Error"; } }
 
     document.addEventListener("keydown", e => {
-      const entryTabVisible = !document.getElementById("tab-entry")?.classList.contains("hidden");
-      if (!entryTabVisible) return;
+      const entryTabVisible = !document.getElementById("tab-entry")?.classList.contains("hidden"); if (!entryTabVisible) return;
       if (e.ctrlKey && e.key.toLowerCase() === "s") { e.preventDefault(); submitProductionEntry(); }
       if (e.ctrlKey && e.key.toLowerCase() === "q") { e.preventDefault(); resetEntryForm(true); showToast("Form cleared (Ctrl+Q)"); }
-      if (e.key === "Enter" && ["INPUT", "SELECT"].includes(e.target.tagName)) {
-        const fields = Array.from(document.querySelectorAll("#tab-entry input, #tab-entry select"));
-        const idx = fields.indexOf(e.target);
-        if (idx >= 0 && idx < fields.length - 1) { e.preventDefault(); fields[idx + 1].focus(); }
-      }
+      if (e.key === "Enter" && ["INPUT", "SELECT"].includes(e.target.tagName)) { const fields = Array.from(document.querySelectorAll("#tab-entry input, #tab-entry select")); const idx = fields.indexOf(e.target); if (idx >= 0 && idx < fields.length - 1) { e.preventDefault(); fields[idx + 1].focus(); } }
     });
 
     document.querySelectorAll(".nav-btn, .m-nav-item").forEach(btn => {
