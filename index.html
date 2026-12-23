@@ -179,15 +179,12 @@
     .jl-fmt-table th { background: #dbeafe !important; color: #1e3a8a !important; border: 1px solid #1e3a8a; padding: 6px 4px; font-weight: 800; white-space: normal !important; word-break: break-word; line-height: 1.25; vertical-align: middle; }
     .jl-fmt-table td { border-left: 1px solid #1e3a8a; border-right: 1px solid #1e3a8a; padding: 4px 4px; background: #ffffff !important; color: #0f172a; white-space: normal; word-break: break-word; line-height: 1.25; }
     .jl-fmt-table tr.jl-sub-row td { border-bottom: 1px dotted #3b82f6; }
+    .jl-fmt-table tr.jl-sec-row td { background: #fef9c3 !important; color: #0f172a; font-weight: 700; border-bottom: 1px dotted #d97706; }
     .jl-fmt-table tr.jl-block-end td { border-bottom: 1.5px solid #1e3a8a !important; }
     .jl-fmt-table td.jl-merged { border-bottom: 1.5px solid #1e3a8a !important; font-weight: 800; vertical-align: middle; }
     .jl-fmt-table tr.jl-grand-row td { background: #dbeafe !important; color: #1e3a8a !important; font-weight: 900; border: 1.5px solid #1e3a8a !important; padding: 6px 4px; }
     .jl-fmt-table td.jl-overall-eff { background: #e0f2fe !important; color: #0369a1 !important; font-weight: 900; border-bottom: 1.5px solid #1e3a8a !important; vertical-align: middle; }
     .jl-fmt-table th.col-line, .jl-fmt-table td.col-line { width: 7%; } .jl-fmt-table th.col-buyer, .jl-fmt-table td.col-buyer { width: 10%; } .jl-fmt-table th.col-style, .jl-fmt-table td.col-style { width: 15%; } .jl-fmt-table th.col-smv, .jl-fmt-table td.col-smv { width: 5.5%; } .jl-fmt-table th.col-prod, .jl-fmt-table td.col-prod { width: 7%; } .jl-fmt-table th.col-tprod, .jl-fmt-table td.col-tprod { width: 7.5%; } .jl-fmt-table th.col-sah, .jl-fmt-table td.col-sah { width: 6%; } .jl-fmt-table th.col-tsah, .jl-fmt-table td.col-tsah { width: 6.5%; } .jl-fmt-table th.col-mp, .jl-fmt-table td.col-mp { width: 5%; } .jl-fmt-table th.col-twh, .jl-fmt-table td.col-twh { width: 6.5%; } .jl-fmt-table th.col-eff, .jl-fmt-table td.col-eff { width: 7%; } .jl-fmt-table th.col-oeff, .jl-fmt-table td.col-oeff { width: 7%; } .jl-fmt-table th.col-rem, .jl-fmt-table td.col-rem { width: 10%; }
-    .sec-sub-table { width: 100%; border-collapse: collapse; margin-top: 10px; border: 2px solid #0f766e; font-size: 11.5px; }
-    .sec-sub-table th { background: linear-gradient(90deg, #0f766e, #0891b2) !important; color: #fff !important; border: 1px solid #0f766e; padding: 6px 5px; font-weight: 800; }
-    .sec-sub-table td { border: 1px solid #99f6e4; padding: 5px 6px; background: #f0fdf9 !important; color: #0f172a; font-weight: 600; }
-    .sec-sub-table tr.sec-total-row td { background: #fef3c7 !important; color: #7c2d12 !important; font-weight: 900; border-top: 1.5px solid #d97706; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 950; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { width: 100%; max-width: 460px; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid #10b981; text-align: center; }
     .modal-title { font-size: 16px; font-weight: 900; color: #064e3b; } .modal-sub { font-size: 12px; color: #475569; margin: 4px 0 14px; }
@@ -199,19 +196,7 @@
       .workspace-layout { flex-direction: column; }
       .mobile-bar { display: flex; }
       .mobile-bottom-nav { display: grid; }
-      .sidebar {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: min(82vw, 270px);
-        height: 100dvh;
-        transform: none !important;
-        transition: none !important;
-        touch-action: pan-y;
-        box-shadow: 8px 0 28px rgba(15, 23, 42, 0.25);
-      }
+      .sidebar { display: none; position: fixed; top: 0; left: 0; bottom: 0; width: min(82vw, 270px); height: 100dvh; transform: none !important; transition: none !important; touch-action: pan-y; box-shadow: 8px 0 28px rgba(15, 23, 42, 0.25); }
       .sidebar.open { display: flex; }
       .main-area { padding: 44px 10px 84px; }
       .kpi-3-strip { grid-template-columns: repeat(3, 1fr); gap: 7px; }
@@ -219,7 +204,7 @@
       .eff-bar-item { grid-template-columns: 82px 1fr 62px; gap: 6px; }
     }
     @page { size: A4 portrait; margin: 6mm; }
-    @media print { html, body { background: #ffffff !important; width: 100% !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .sidebar, .mobile-bar, .mobile-bottom-nav, .corner-clock, .birds-sky, .no-print, .print-hidden { display: none !important; } .workspace-layout, .main-area { display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important; } .d03-card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; } .jl-report-sheet { border: none !important; padding: 0 !important; width: 100% !important; page-break-after: always; } .jl-report-sheet:last-of-type { page-break-after: auto; } .table-scroll { overflow: visible !important; border: none !important; } .jl-fmt-table, .sec-sub-table { min-width: 100% !important; width: 100% !important; font-size: 7.5px !important; table-layout: fixed; } .jl-fmt-table th, .sec-sub-table th { padding: 3px 2px !important; font-size: 7px !important; white-space: normal !important; line-height: 1.15; } .jl-fmt-table td, .sec-sub-table td { padding: 2px 2px !important; font-size: 7px !important; word-break: break-word; line-height: 1.15; } .jl-report-title { font-size: 14px !important; } .jl-report-addr { font-size: 9px !important; } .jl-report-sub { font-size: 10px !important; margin-bottom: 3px !important; } .jl-report-meta { font-size: 9.5px !important; padding-bottom: 3px !important; } }
+    @media print { html, body { background: #ffffff !important; width: 100% !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .sidebar, .mobile-bar, .mobile-bottom-nav, .corner-clock, .birds-sky, .no-print, .print-hidden { display: none !important; } .workspace-layout, .main-area { display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important; } .d03-card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; } .jl-report-sheet { border: none !important; padding: 0 !important; width: 100% !important; page-break-after: always; } .jl-report-sheet:last-of-type { page-break-after: auto; } .table-scroll { overflow: visible !important; border: none !important; } .jl-fmt-table { min-width: 100% !important; width: 100% !important; font-size: 7.5px !important; table-layout: fixed; } .jl-fmt-table th { padding: 3px 2px !important; font-size: 7px !important; white-space: normal !important; line-height: 1.15; } .jl-fmt-table td { padding: 2px 2px !important; font-size: 7px !important; word-break: break-word; line-height: 1.15; } .jl-report-title { font-size: 14px !important; } .jl-report-addr { font-size: 9px !important; } .jl-report-sub { font-size: 10px !important; margin-bottom: 3px !important; } .jl-report-meta { font-size: 9.5px !important; padding-bottom: 3px !important; } }
   </style>
 </head>
 <body>
@@ -469,16 +454,16 @@
 
         <!-- PAGE 13 -->
         <section id="tab-report3rd" class="tab-page hidden">
-          <div class="page-top no-print"><div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Same Style Multi-Color Merged • 2nd Linking &amp; 2nd Trimming Line-wise Details</p></div><div class="chip-row"><input type="date" id="rep3Date" onchange="renderFloorDualReports('3RD')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" /><button type="button" class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking</button><button type="button" class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming</button><button type="button" class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
-          <div class="d03-card jl-report-sheet" id="sheet3Link"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-emerald">3rd Floor — Linking</span><div class="chip-row"><button type="button" class="btn-excel" onclick="downloadExcel('body3Link', 'JL_3rd_Floor_Linking')">Excel</button><button type="button" class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="meta3LinkDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body3Link"></tbody></table></div><div class="sec-head-flex no-print" style="margin-top:12px;"><span class="sec-ribbon ribbon-teal">3rd Floor — 2nd Linking Production Details (Line-wise)</span><button type="button" class="btn-excel" onclick="downloadExcel('body3SecondLink', 'JL_3rd_Floor_2nd_Linking')">Excel</button></div><div class="table-scroll" style="border:none;"><table class="sec-sub-table"><thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>2nd Linking Pcs</th><th>Total W.H</th><th>SAH</th><th>Eff %</th><th>Remarks</th></tr></thead><tbody id="body3SecondLink"></tbody></table></div></div>
-          <div class="d03-card jl-report-sheet" id="sheet3Trim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-turquoise">3rd Floor — Trimming</span><div class="chip-row"><button type="button" class="btn-excel" onclick="downloadExcel('body3Trim', 'JL_3rd_Floor_Trimming')">Excel</button><button type="button" class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="meta3TrimDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body3Trim"></tbody></table></div><div class="sec-head-flex no-print" style="margin-top:12px;"><span class="sec-ribbon ribbon-amber">3rd Floor — 2nd Trimming Production Details (Line-wise)</span><button type="button" class="btn-excel" onclick="downloadExcel('body3SecondTrim', 'JL_3rd_Floor_2nd_Trimming')">Excel</button></div><div class="table-scroll" style="border:none;"><table class="sec-sub-table"><thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>2nd Trimming Pcs</th><th>Total W.H</th><th>SAH</th><th>Eff %</th><th>Remarks</th></tr></thead><tbody id="body3SecondTrim"></tbody></table></div></div>
+          <div class="page-top no-print"><div><h1 class="page-title">3rd Floor Daily Production Report</h1><p class="page-sub">Lines 01–16 • Same Style Multi-Color Merged • Inline 2nd Linking &amp; 2nd Trimming</p></div><div class="chip-row"><input type="date" id="rep3Date" onchange="renderFloorDualReports('3RD')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #10b981;font-weight:700;" /><button type="button" class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking</button><button type="button" class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming</button><button type="button" class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
+          <div class="d03-card jl-report-sheet" id="sheet3Link"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-emerald">3rd Floor — Linking</span><div class="chip-row"><button type="button" class="btn-excel" onclick="downloadExcel('body3Link', 'JL_3rd_Floor_Linking')">Excel</button><button type="button" class="btn-print" onclick="printSingleReport('sheet3Link')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="meta3LinkDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body3Link"></tbody></table></div></div>
+          <div class="d03-card jl-report-sheet" id="sheet3Trim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-turquoise">3rd Floor — Trimming</span><div class="chip-row"><button type="button" class="btn-excel" onclick="downloadExcel('body3Trim', 'JL_3rd_Floor_Trimming')">Excel</button><button type="button" class="btn-print" onclick="printSingleReport('sheet3Trim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="meta3TrimDate">Date: -</span><span>Floor- 3rd Floor (Lines 01–16)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body3Trim"></tbody></table></div></div>
         </section>
 
         <!-- PAGE 14 -->
         <section id="tab-report2nd" class="tab-page hidden">
-          <div class="page-top no-print"><div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Same Style Multi-Color Merged • 2nd Linking &amp; 2nd Trimming Line-wise Details</p></div><div class="chip-row"><input type="date" id="rep2Date" onchange="renderFloorDualReports('2ND')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #4f46e5;font-weight:700;" /><button type="button" class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking</button><button type="button" class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming</button><button type="button" class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
-          <div class="d03-card jl-report-sheet" id="sheet2Link"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-indigo">2nd Floor — Linking</span><div class="chip-row"><button type="button" class="btn-excel" onclick="downloadExcel('body2Link', 'JL_2nd_Floor_Linking')">Excel</button><button type="button" class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="meta2LinkDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body2Link"></tbody></table></div><div class="sec-head-flex no-print" style="margin-top:12px;"><span class="sec-ribbon ribbon-teal">2nd Floor — 2nd Linking Production Details (Line-wise)</span><button type="button" class="btn-excel" onclick="downloadExcel('body2SecondLink', 'JL_2nd_Floor_2nd_Linking')">Excel</button></div><div class="table-scroll" style="border:none;"><table class="sec-sub-table"><thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>2nd Linking Pcs</th><th>Total W.H</th><th>SAH</th><th>Eff %</th><th>Remarks</th></tr></thead><tbody id="body2SecondLink"></tbody></table></div></div>
-          <div class="d03-card jl-report-sheet" id="sheet2Trim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-amber">2nd Floor — Trimming</span><div class="chip-row"><button type="button" class="btn-excel" onclick="downloadExcel('body2Trim', 'JL_2nd_Floor_Trimming')">Excel</button><button type="button" class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="meta2TrimDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body2Trim"></tbody></table></div><div class="sec-head-flex no-print" style="margin-top:12px;"><span class="sec-ribbon ribbon-amber">2nd Floor — 2nd Trimming Production Details (Line-wise)</span><button type="button" class="btn-excel" onclick="downloadExcel('body2SecondTrim', 'JL_2nd_Floor_2nd_Trimming')">Excel</button></div><div class="table-scroll" style="border:none;"><table class="sec-sub-table"><thead><tr><th>Line</th><th>Buyer</th><th>Style</th><th>2nd Trimming Pcs</th><th>Total W.H</th><th>SAH</th><th>Eff %</th><th>Remarks</th></tr></thead><tbody id="body2SecondTrim"></tbody></table></div></div>
+          <div class="page-top no-print"><div><h1 class="page-title">2nd Floor Daily Production Report</h1><p class="page-sub">Lines 17–33 • Same Style Multi-Color Merged • Inline 2nd Linking &amp; 2nd Trimming</p></div><div class="chip-row"><input type="date" id="rep2Date" onchange="renderFloorDualReports('2ND')" style="padding:7px 10px;border-radius:10px;border:1.5px solid #4f46e5;font-weight:700;" /><button type="button" class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking</button><button type="button" class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming</button><button type="button" class="btn-ghost" onclick="printSingleReport('ALL')">Print Both</button></div></div>
+          <div class="d03-card jl-report-sheet" id="sheet2Link"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-indigo">2nd Floor — Linking</span><div class="chip-row"><button type="button" class="btn-excel" onclick="downloadExcel('body2Link', 'JL_2nd_Floor_Linking')">Excel</button><button type="button" class="btn-print" onclick="printSingleReport('sheet2Link')">Print Linking Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Linking</div><div class="jl-report-meta"><span id="meta2LinkDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body2Link"></tbody></table></div></div>
+          <div class="d03-card jl-report-sheet" id="sheet2Trim"><div class="sec-head-flex no-print"><span class="sec-ribbon ribbon-amber">2nd Floor — Trimming</span><div class="chip-row"><button type="button" class="btn-excel" onclick="downloadExcel('body2Trim', 'JL_2nd_Floor_Trimming')">Excel</button><button type="button" class="btn-print" onclick="printSingleReport('sheet2Trim')">Print Trimming Only</button></div></div><div class="jl-report-title">JL Fashion's Limited</div><div class="jl-report-addr">Baniarchala, Vhabanipur, Gazipur Sadar, Gazipur</div><div class="jl-report-sub">Daily Production Report-Trimming</div><div class="jl-report-meta"><span id="meta2TrimDate">Date: -</span><span>Floor- 2nd Floor (Lines 17–33)</span></div><div class="table-scroll" style="border:none;"><table class="jl-fmt-table"><thead><tr><th class="col-line">Line</th><th class="col-buyer">Buyer</th><th class="col-style">Style</th><th class="col-smv">SMV</th><th class="col-prod">Production</th><th class="col-tprod">Total Production</th><th class="col-sah">SAH</th><th class="col-tsah">Total SAH</th><th class="col-mp">MP</th><th class="col-twh">Total W.H</th><th class="col-eff">Efficiency</th><th class="col-oeff">Overall Eff %</th><th class="col-rem">Remarks</th></tr></thead><tbody id="body2Trim"></tbody></table></div></div>
         </section>
 
         <!-- PAGE 15 -->
@@ -891,39 +876,14 @@
 
       sidebar.querySelectorAll(".nav-btn[data-tab]").forEach((btn) => {
         btn.removeAttribute("onclick");
-        let startY = 0;
-        let dragging = false;
-
-        btn.addEventListener("touchstart", (e) => {
-          dragging = false;
-          startY = e.touches && e.touches[0] ? e.touches[0].clientY : 0;
-        }, { passive: true });
-
-        btn.addEventListener("touchmove", (e) => {
-          const y = e.touches && e.touches[0] ? e.touches[0].clientY : 0;
-          if (Math.abs(y - startY) > 10) dragging = true;
-        }, { passive: true });
-
-        btn.addEventListener("touchend", (e) => {
-          if (dragging) return;
-          e.preventDefault();
-          btn.dataset.skipNextClick = "1";
-          openTabFromSidebar(btn);
-        }, { passive: false });
-
-        btn.addEventListener("click", (e) => {
-          if (btn.dataset.skipNextClick === "1") {
-            btn.dataset.skipNextClick = "";
-            return;
-          }
-          e.preventDefault();
-          openTabFromSidebar(btn);
-        });
+        let startY = 0, dragging = false;
+        btn.addEventListener("touchstart", (e) => { dragging = false; startY = e.touches && e.touches[0] ? e.touches[0].clientY : 0; }, { passive: true });
+        btn.addEventListener("touchmove", (e) => { const y = e.touches && e.touches[0] ? e.touches[0].clientY : 0; if (Math.abs(y - startY) > 10) dragging = true; }, { passive: true });
+        btn.addEventListener("touchend", (e) => { if (dragging) return; e.preventDefault(); btn.dataset.skipNextClick = "1"; openTabFromSidebar(btn); }, { passive: false });
+        btn.addEventListener("click", (e) => { if (btn.dataset.skipNextClick === "1") { btn.dataset.skipNextClick = ""; return; } e.preventDefault(); openTabFromSidebar(btn); });
       });
 
-      if (backdrop) {
-        backdrop.addEventListener("click", () => toggleMobileSidebar(false));
-      }
+      if (backdrop) backdrop.addEventListener("click", () => toggleMobileSidebar(false));
     })();
 
     function initLineDropdowns() {
@@ -1142,42 +1102,10 @@
       return Object.values(map);
     }
 
-    function buildSecondaryOperationTable(dt, lines, opLabel, tbodyId) {
-      const targetOp = opLabel.toLowerCase();
-      const sortedLines = [...lines].sort((a, b) => getLineNumber(a) - getLineNumber(b));
-      const map = {};
-      state.entries.forEach(e => {
-        if (e.date !== dt) return;
-        const lnNo = getLineNumber(e.line);
-        if (!sortedLines.some(l => getLineNumber(l) === lnNo)) return;
-        if (String(e.operation || "").trim().toLowerCase() !== targetOp) return;
-        const key = `${lnNo}|||${String(e.buyer || "").trim().toLowerCase()}|||${String(e.style || "").trim().toLowerCase()}`;
-        if (!map[key]) {
-          map[key] = { line: `Line-${String(lnNo).padStart(2, "0")}`, lineNo: lnNo, buyer: e.buyer || "-", style: e.style || "-", pcs: 0, wh: 0, sah: 0 };
-        }
-        map[key].pcs += +e.totalProduction || 0;
-        map[key].wh += +e.totalWH || 0;
-        map[key].sah += +e.totalSAH || 0;
-      });
-      const rows = Object.values(map).sort((a, b) => a.lineNo - b.lineNo || String(a.style).localeCompare(String(b.style)));
-      const tbody = document.getElementById(tbodyId);
-      if (!tbody) return;
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="8">No ${escHtml(opLabel)} entries for ${escHtml(dt)}</td></tr>`;
-        return;
-      }
-      let totPcs = 0, totWH = 0, totSAH = 0;
-      const html = rows.map(r => {
-        totPcs += r.pcs; totWH += r.wh; totSAH += r.sah;
-        const eff = r.wh > 0 ? ((r.sah / r.wh) * 100).toFixed(2) + "%" : "0.00%";
-        return `<tr><td><strong>${escHtml(r.line)}</strong></td><td>${escHtml(r.buyer)}</td><td>${escHtml(r.style)}</td><td><strong>${r.pcs.toLocaleString()}</strong></td><td>${r.wh.toFixed(2)}</td><td>${r.sah.toFixed(2)}</td><td><strong>${eff}</strong></td><td>&nbsp;</td></tr>`;
-      }).join("");
-      const totEff = totWH > 0 ? ((totSAH / totWH) * 100).toFixed(2) + "%" : "0.00%";
-      tbody.innerHTML = html + `<tr class="sec-total-row"><td colspan="3">Total (${escHtml(opLabel)})</td><td>${totPcs.toLocaleString()}</td><td>${totWH.toFixed(2)}</td><td>${totSAH.toFixed(2)}</td><td>${totEff}</td><td>&nbsp;</td></tr>`;
-    }
-
     function buildSingleDailyReportTable(dt, lines, floorText, opName, tbodyId, metaDateId, targetMaxHour = null) {
-      const pri = opName.toLowerCase(), metaEl = document.getElementById(metaDateId); if (metaEl) metaEl.textContent = `Date: ${dt}`;
+      const pri = opName.toLowerCase(), secOp = pri === "linking" ? "2nd linking" : "2nd trimming";
+      const secLabel = pri === "linking" ? "2nd Linking" : "2nd Trimming";
+      const metaEl = document.getElementById(metaDateId); if (metaEl) metaEl.textContent = `Date: ${dt}`;
       let html = "", grandProd = 0, grandSAH = 0, grandMP = 0, grandWH = 0, sumOverall = 0, countOverall = 0;
       const sortedLines = [...lines].sort((a, b) => getLineNumber(a) - getLineNumber(b));
       const scaleLineEntries = (arr) => {
@@ -1189,25 +1117,42 @@
       sortedLines.forEach(ln => {
         const targetLineNo = getLineNumber(ln);
         const rows = groupSameStyleRows(scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === pri)));
+        const secRows = groupSameStyleRows(scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === secOp)));
         const linkRows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === "linking"));
         const trimRows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === "trimming"));
-        const totalProd = rows.reduce((a, r) => a + (+r.totalProduction || 0), 0), totalSAH = rows.reduce((a, r) => a + (+r.totalSAH || 0), 0), totalMP = rows.reduce((a, r) => a + (+r.ttlMP || 0), 0), totalWH = rows.reduce((a, r) => a + (+r.totalWH || 0), 0), eff = totalWH > 0 ? (totalSAH / totalWH) * 100 : 0;
+
+        const priProd = rows.reduce((a, r) => a + (+r.totalProduction || 0), 0), priSAH = rows.reduce((a, r) => a + (+r.totalSAH || 0), 0), priMP = rows.reduce((a, r) => a + (+r.ttlMP || 0), 0), priWH = rows.reduce((a, r) => a + (+r.totalWH || 0), 0);
+        const secProd = secRows.reduce((a, r) => a + (+r.totalProduction || 0), 0), secSAH = secRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), secMP = secRows.reduce((a, r) => a + (+r.ttlMP || 0), 0), secWH = secRows.reduce((a, r) => a + (+r.totalWH || 0), 0);
+
+        const totalProd = priProd + secProd, totalSAH = priSAH + secSAH, totalMP = priMP + secMP, totalWH = priWH + secWH;
+        const eff = totalWH > 0 ? (totalSAH / totalWH) * 100 : 0;
+
         const lSAH = linkRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), lWH = linkRows.reduce((a, r) => a + (+r.totalWH || 0), 0), tSAH = trimRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), tWH = trimRows.reduce((a, r) => a + (+r.totalWH || 0), 0);
         const hasLink = lWH > 0, hasTrim = tWH > 0, lEff = hasLink ? (lSAH / lWH) * 100 : 0, tEff = hasTrim ? (tSAH / tWH) * 100 : 0;
         let overallEffText = "";
         if (hasLink && hasTrim) { const ov = (lEff + tEff) / 2; overallEffText = ov.toFixed(2) + "%"; sumOverall += ov; countOverall++; }
         else if (hasLink) { overallEffText = lEff.toFixed(2) + "%"; sumOverall += lEff; countOverall++; }
         else if (hasTrim) { overallEffText = tEff.toFixed(2) + "%"; sumOverall += tEff; countOverall++; }
+
         grandProd += totalProd; grandSAH += totalSAH; grandMP += totalMP; grandWH += totalWH;
-        const rowCount = Math.max(4, rows.length);
+
+        const displayItems = [
+          ...rows.map(r => ({ ...r, isSec: false })),
+          ...secRows.map(r => ({ ...r, isSec: true }))
+        ];
+        const lineSecRemark = secRows.length > 0 ? secLabel : "";
+        const rowCount = Math.max(4, displayItems.length);
         for (let i = 0; i < rowCount; i++) {
-          const item = rows[i], isLast = i === rowCount - 1;
-          html += `<tr class="${isLast ? "jl-block-end" : "jl-sub-row"}">`;
+          const item = displayItems[i], isLast = i === rowCount - 1;
+          const rowCls = item && item.isSec ? "jl-sec-row" : (isLast ? "jl-block-end" : "jl-sub-row");
+          const styleTxt = item ? item.style : "&nbsp;";
+          const remTxt = i === 0 && lineSecRemark ? lineSecRemark : "&nbsp;";
+          html += `<tr class="${rowCls}">`;
           if (i === 0) html += `<td class="jl-merged col-line" rowspan="${rowCount}">${escHtml(ln)}</td>`;
-          html += `<td class="col-buyer">${item ? escHtml(item.buyer) : "&nbsp;"}</td><td class="col-style">${item ? escHtml(item.style) : "&nbsp;"}</td><td class="col-smv">${item ? (+item.smv || 0).toFixed(2) : "&nbsp;"}</td><td class="col-prod">${item ? (+item.totalProduction || 0) : "&nbsp;"}</td>`;
+          html += `<td class="col-buyer">${item ? escHtml(item.buyer) : "&nbsp;"}</td><td class="col-style">${item ? escHtml(styleTxt) : "&nbsp;"}</td><td class="col-smv">${item ? (+item.smv || 0).toFixed(2) : "&nbsp;"}</td><td class="col-prod">${item ? (+item.totalProduction || 0) : "&nbsp;"}</td>`;
           if (i === 0) html += `<td class="jl-merged col-tprod" rowspan="${rowCount}">${totalProd ? totalProd.toLocaleString() : ""}</td>`;
           html += `<td class="col-sah">${item ? (+item.totalSAH || 0).toFixed(2) : "&nbsp;"}</td>`;
-          if (i === 0) html += `<td class="jl-merged col-tsah" rowspan="${rowCount}">${totalSAH ? totalSAH.toFixed(2) : ""}</td><td class="jl-merged col-mp" rowspan="${rowCount}">${totalMP ? totalMP : ""}</td><td class="jl-merged col-twh" rowspan="${rowCount}">${totalWH ? totalWH.toFixed(2) : ""}</td><td class="jl-merged col-eff" rowspan="${rowCount}">${totalWH > 0 ? eff.toFixed(2) + "%" : ""}</td><td class="jl-overall-eff col-oeff" rowspan="${rowCount}">${overallEffText}</td><td class="jl-merged col-rem" rowspan="${rowCount}">&nbsp;</td>`;
+          if (i === 0) html += `<td class="jl-merged col-tsah" rowspan="${rowCount}">${totalSAH ? totalSAH.toFixed(2) : ""}</td><td class="jl-merged col-mp" rowspan="${rowCount}">${totalMP ? totalMP : ""}</td><td class="jl-merged col-twh" rowspan="${rowCount}">${totalWH ? totalWH.toFixed(2) : ""}</td><td class="jl-merged col-eff" rowspan="${rowCount}">${totalWH > 0 ? eff.toFixed(2) + "%" : ""}</td><td class="jl-overall-eff col-oeff" rowspan="${rowCount}">${overallEffText}</td><td class="jl-merged col-rem" rowspan="${rowCount}">${remTxt === "&nbsp;" ? "&nbsp;" : escHtml(remTxt)}</td>`;
           html += `</tr>`;
         }
       });
@@ -1217,19 +1162,8 @@
     }
 
     function renderFloorDualReports(floorCode) {
-      if (floorCode === "3RD") {
-        const dt = document.getElementById("rep3Date")?.value || getYesterdayISO();
-        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Linking", "body3Link", "meta3LinkDate", null);
-        buildSecondaryOperationTable(dt, LINES_01_TO_16, "2nd Linking", "body3SecondLink");
-        buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Trimming", "body3Trim", "meta3TrimDate", null);
-        buildSecondaryOperationTable(dt, LINES_01_TO_16, "2nd Trimming", "body3SecondTrim");
-      } else {
-        const dt = document.getElementById("rep2Date")?.value || getYesterdayISO();
-        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Linking", "body2Link", "meta2LinkDate", null);
-        buildSecondaryOperationTable(dt, LINES_17_TO_33, "2nd Linking", "body2SecondLink");
-        buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Trimming", "body2Trim", "meta2TrimDate", null);
-        buildSecondaryOperationTable(dt, LINES_17_TO_33, "2nd Trimming", "body2SecondTrim");
-      }
+      if (floorCode === "3RD") { const dt = document.getElementById("rep3Date")?.value || getYesterdayISO(); buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Linking", "body3Link", "meta3LinkDate", null); buildSingleDailyReportTable(dt, LINES_01_TO_16, "3rd Floor", "Trimming", "body3Trim", "meta3TrimDate", null); }
+      else { const dt = document.getElementById("rep2Date")?.value || getYesterdayISO(); buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Linking", "body2Link", "meta2LinkDate", null); buildSingleDailyReportTable(dt, LINES_17_TO_33, "2nd Floor", "Trimming", "body2Trim", "meta2TrimDate", null); }
     }
     function renderAuditReport() {
       const dt = document.getElementById("auditDate")?.value || getYesterdayISO(), floorCode = document.getElementById("auditFloor")?.value || "3RD", opSel = document.getElementById("auditOp")?.value || "BOTH", maxHr = +document.getElementById("auditTargetHour")?.value || 10;
@@ -1290,4 +1224,4 @@
   </script>
 </body>
 </html>
-```[cite: 7, 8, 9]
+```[cite: 4, 5, 6]
