@@ -1226,6 +1226,10 @@
     loadCache();
     setInterval(() => { if (currentUserName) pollChatInstant(); }, 1500);
     setInterval(() => { if (currentUserName) { fetchSheetData(false); sendHeartbeat(); } }, 6000);
+    if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
   </script>
 </body>
 </html>
