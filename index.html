@@ -1122,9 +1122,12 @@
         const trimRows = scaleLineEntries(state.entries.filter(e => e.date === dt && getLineNumber(e.line) === targetLineNo && String(e.operation || "").trim().toLowerCase() === "trimming"));
 
         const priProd = rows.reduce((a, r) => a + (+r.totalProduction || 0), 0), priSAH = rows.reduce((a, r) => a + (+r.totalSAH || 0), 0), priMP = rows.reduce((a, r) => a + (+r.ttlMP || 0), 0), priWH = rows.reduce((a, r) => a + (+r.totalWH || 0), 0);
-        const secProd = secRows.reduce((a, r) => a + (+r.totalProduction || 0), 0), secSAH = secRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), secMP = secRows.reduce((a, r) => a + (+r.ttlMP || 0), 0), secWH = secRows.reduce((a, r) => a + (+r.totalWH || 0), 0);
+        const secSAH = secRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), secMP = secRows.reduce((a, r) => a + (+r.ttlMP || 0), 0), secWH = secRows.reduce((a, r) => a + (+r.totalWH || 0), 0);
 
-        const totalProd = priProd + secProd, totalSAH = priSAH + secSAH, totalMP = priMP + secMP, totalWH = priWH + secWH;
+        const totalProd = priProd;
+        const totalSAH = priSAH + secSAH;
+        const totalMP = priMP + secMP;
+        const totalWH = priWH + secWH;
         const eff = totalWH > 0 ? (totalSAH / totalWH) * 100 : 0;
 
         const lSAH = linkRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), lWH = linkRows.reduce((a, r) => a + (+r.totalWH || 0), 0), tSAH = trimRows.reduce((a, r) => a + (+r.totalSAH || 0), 0), tWH = trimRows.reduce((a, r) => a + (+r.totalWH || 0), 0);
@@ -1140,7 +1143,9 @@
           ...rows.map(r => ({ ...r, isSec: false })),
           ...secRows.map(r => ({ ...r, isSec: true }))
         ];
-        const lineSecRemark = secRows.length > 0 ? secLabel : "";
+        const lineSecRemark = secRows.length > 0
+          ? secRows.map(r => `${r.style} ${secLabel}`).join(", ")
+          : "";
         const rowCount = Math.max(4, displayItems.length);
         for (let i = 0; i < rowCount; i++) {
           const item = displayItems[i], isLast = i === rowCount - 1;
@@ -1224,4 +1229,3 @@
   </script>
 </body>
 </html>
-```[cite: 4, 5, 6]
