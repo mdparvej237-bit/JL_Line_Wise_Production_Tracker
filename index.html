@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#059669" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>JL_Line_Wise_Production_Tracker</title>
   <style>
     :root {
@@ -1226,10 +1227,10 @@
     loadCache();
     setInterval(() => { if (currentUserName) pollChatInstant(); }, 1500);
     setInterval(() => { if (currentUserName) { fetchSheetData(false); sendHeartbeat(); } }, 6000);
-    if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
-}
 
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
