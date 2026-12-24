@@ -1027,7 +1027,7 @@
         if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0 && pendingAdds === 0) {
           state.styles = d.styles || [];
           state.entries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
-          if (Array.isArray(d.extraEntries)) {
+          if (Array.isArray(d.extraEntries) && (d.extraEntries.length > 0 || extraEntries.length === 0)) {
             extraEntries = d.extraEntries.map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
             saveExtraCache();
           }
@@ -1043,11 +1043,16 @@
       try {
         const r = await callAppsScript({ action: "getExtra" });
         if (r && r.status === "success" && Array.isArray(r.extraEntries)) {
-          extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
-          saveExtraCache();
-          renderAllReports();
+          if (r.extraEntries.length > 0 || extraEntries.length === 0) {
+            extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
+            saveExtraCache();
+            renderAllReports();
+          }
           if (badge) badge.textContent = "ExtraProduction Live";
           if (notify) showToast("ExtraProduction synced!");
+        } else {
+          if (badge) badge.textContent = "Sheet Action Missing";
+          if (notify) showToast(r?.message || "Code.gs update/deploy needed");
         }
       } catch (e) {
         if (badge) badge.textContent = "Cache Mode";
@@ -1116,27 +1121,36 @@
       const color = document.getElementById("extraColor")?.value || "";
       const prod = +document.getElementById("extraProd")?.value || 0;
       if (!dt || !buyer || !style || !color || prod <= 0) return showToast("Select Date, Buyer, Style, Color & Qty");
+
       const rec = { date: dt, floor, operation: op, buyer, style, color, totalProduction: prod };
       extraEntries.push(rec);
       saveExtraCache();
       document.getElementById("extraProd").value = "";
       renderAllReports();
+
       const badge = document.getElementById("extraSyncBadge");
       if (badge) badge.textContent = "Saving...";
-      showToast(`Saving Extra Production (${prod} Pcs)...`);
+
       callAppsScript({ action: "addExtraProduction", ...rec })
         .then(r => {
           if (r && r.status === "success") {
-            if (Array.isArray(r.extraEntries)) extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
-            else if (r.savedRow) rec.rowIndex = r.savedRow;
-            saveExtraCache(); renderAllReports();
+            if (r.savedRow) rec.rowIndex = r.savedRow;
+            if (Array.isArray(r.extraEntries) && r.extraEntries.length > 0) {
+              extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
+            }
+            saveExtraCache();
+            renderAllReports();
             if (badge) badge.textContent = "ExtraProduction Live";
             showToast("Saved to ExtraProduction tab!");
           } else {
             if (badge) badge.textContent = "Save Error";
+            showToast("Sheet Error: " + (r?.message || "Unknown action"));
           }
         })
-        .catch(() => { if (badge) badge.textContent = "Offline / Retry"; });
+        .catch(() => {
+          if (badge) badge.textContent = "Offline / Retry";
+          showToast("Saved locally (Google Sheet unreachable)");
+        });
     }
     function onEditExtraBuyerChange(keepStyle, keepColor) {
       const b = editExtraBuyer.value.trim().toLowerCase(), list = b ? state.styles.filter(s => String(s.buyer || "").trim().toLowerCase() === b) : state.styles;
