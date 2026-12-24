@@ -543,10 +543,12 @@
           <div class="page-top">
             <div>
               <h1 class="page-title">Extra Production Entry</h1>
-              <p class="page-sub">No Line required • Style Wise Balance + Floor Report &amp; Performance Report-এ আলাদা Extra রো হিসেবে দেখাবে</p>
+              <p class="page-sub">No Line required • Google Sheet (ExtraProduction tab) + Style Wise Balance + Floor &amp; Performance Report</p>
             </div>
             <div class="chip-row">
               <span class="chip-mint" id="extraCountBadge">0 Extra Rows</span>
+              <span class="chip-cyan" id="extraSyncBadge">Sheet Sync Ready</span>
+              <button type="button" class="btn-ghost" onclick="fetchExtraFromSheet(true)">Sync Extra</button>
               <button type="button" class="btn-excel" onclick="downloadExcel('extraLogBody', 'JL_Extra_Production_Log')">Export .XLS</button>
             </div>
           </div>
@@ -575,12 +577,12 @@
             </div>
             <div class="grid-2" style="margin-top:12px;max-width:460px;margin-left:auto;margin-right:auto;">
               <div class="input-box"><span class="pill-lbl lbl-emerald">Extra Production (Pcs)</span><input type="number" step="1" id="extraProd" placeholder="0" /></div>
-              <div class="input-box" style="justify-content:end;"><button type="button" class="btn-primary-grad" style="width:100%;" onclick="submitExtraProduction()">✓ Save Extra Production</button></div>
+              <div class="input-box" style="justify-content:end;"><button type="button" class="btn-primary-grad" style="width:100%;" onclick="submitExtraProduction()">✓ Save to Google Sheet</button></div>
             </div>
           </div>
 
           <div class="d03-card">
-            <div class="sec-ribbon ribbon-emerald">Extra Production Log</div>
+            <div class="sec-ribbon ribbon-emerald">Extra Production Log (Edit / Delete synced with Google Sheet)</div>
             <div class="table-scroll">
               <table>
                 <thead>
@@ -617,6 +619,44 @@
     </div>
   </div>
 
+  <!-- EXTRA EDIT MODAL -->
+  <div class="modal-backdrop hidden" id="extraEditModal">
+    <div class="modal-card">
+      <div class="modal-title">Edit Extra Production Entry</div>
+      <div class="modal-sub" id="extraEditSub"></div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-emerald">Date</span><input type="date" id="editExtraDate" /></div>
+        <div class="input-box"><span class="pill-lbl lbl-indigo">Floor</span>
+          <select id="editExtraFloor">
+            <option value="3RD">3rd Floor</option>
+            <option value="2ND">2nd Floor</option>
+          </select>
+        </div>
+        <div class="input-box"><span class="pill-lbl lbl-cyan">Op</span>
+          <select id="editExtraOp">
+            <option value="Linking">Linking</option>
+            <option value="Trimming">Trimming</option>
+            <option value="2nd Linking">2nd Linking</option>
+            <option value="2nd Trimming">2nd Trimming</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div class="input-box"><span class="pill-lbl lbl-yellow">Buyer</span><select id="editExtraBuyer" onchange="onEditExtraBuyerChange()"></select></div>
+        <div class="input-box"><span class="pill-lbl lbl-rose">Style</span><select id="editExtraStyle" onchange="onEditExtraStyleChange()"></select></div>
+        <div class="input-box"><span class="pill-lbl lbl-teal">Color</span><select id="editExtraColor"></select></div>
+      </div>
+      <div class="input-box" style="margin-bottom:12px;">
+        <span class="pill-lbl lbl-emerald">Extra Production (Pcs)</span>
+        <input type="number" step="1" id="editExtraProd" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-mint-grad" onclick="saveExtraEditModal()">Save Changes</button>
+        <button type="button" class="btn-ghost" onclick="closeExtraEditModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toastEl"></div>
 
   <script>
@@ -633,7 +673,7 @@
     const GROUP_ROOM_ID = "__PUBLIC_GROUP__";
 
     let accessLevel = null, isMasterMode = false;
-    let currentUserName = "", chatTargetUser = GROUP_ROOM_ID, adminDraftColors = [], hiddenStyleKeys = [], deletedSmvStack = [], deletedRawStack = [], editingRawIndex = null;
+    let currentUserName = "", chatTargetUser = GROUP_ROOM_ID, adminDraftColors = [], hiddenStyleKeys = [], deletedSmvStack = [], deletedRawStack = [], editingRawIndex = null, editingExtraIndex = null;
     let pendingRawEdits = {}, pendingAdds = 0, lastSeenDmCounts = {}, isSyncingSheet = false;
     let lastNotifiedMsgCount = -1, mediaRecorder = null, audioChunks = [], isRecordingVoice = false;
     let subConEntries = [];
@@ -709,7 +749,7 @@
       currentUserName = String(nameVal || "").trim() || "Floor User"; accessLevel = isAdminRole ? "admin" : "operator"; chatTargetUser = GROUP_ROOM_ID;
       document.getElementById("activeUserTag").textContent = `${currentUserName}`;
       document.getElementById("loginPage").classList.add("hidden"); document.getElementById("appShell").classList.remove("hidden");
-      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); pollChatInstant(); fetchSheetData(false);
+      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); pollChatInstant(); fetchSheetData(false); fetchExtraFromSheet(false);
       showToast(`Welcome ${currentUserName}`);
     }
     function handleFirstTimeRegistration() {
@@ -987,10 +1027,31 @@
         if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0 && pendingAdds === 0) {
           state.styles = d.styles || [];
           state.entries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
+          if (Array.isArray(d.extraEntries)) {
+            extraEntries = d.extraEntries.map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
+            saveExtraCache();
+          }
           applyChatPayload(d); saveCache(); syncDropdowns(); renderAllReports();
           syncBadge.textContent = "Sheet1 Live"; if (notify) showToast("Synced!");
         }
       } catch (e) { syncBadge.textContent = "Cache Mode"; } finally { isSyncingSheet = false; }
+    }
+
+    async function fetchExtraFromSheet(notify = false) {
+      if (editingExtraIndex !== null) return;
+      const badge = document.getElementById("extraSyncBadge");
+      try {
+        const r = await callAppsScript({ action: "getExtra" });
+        if (r && r.status === "success" && Array.isArray(r.extraEntries)) {
+          extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
+          saveExtraCache();
+          renderAllReports();
+          if (badge) badge.textContent = "ExtraProduction Live";
+          if (notify) showToast("ExtraProduction synced!");
+        }
+      } catch (e) {
+        if (badge) badge.textContent = "Cache Mode";
+      }
     }
 
     function syncDropdowns() {
@@ -1018,7 +1079,7 @@
     }
     function onStyleChange() { const smv = getSelectedSMV(); entryOpSmvLabel.textContent = `${entryOperation.value} SMV:`; entrySMVDisplay.textContent = `${Number(smv||0).toFixed(2)} min`; calculateLive(); }
 
-    /* EXTRA PRODUCTION DROPDOWNS & ENTRY */
+    /* EXTRA PRODUCTION DROPDOWNS, SAVE, EDIT, DELETE (SYNCED WITH GOOGLE SHEET) */
     function syncExtraDropdowns() {
       const eb = document.getElementById("extraBuyer");
       if (!eb) return;
@@ -1055,17 +1116,110 @@
       const color = document.getElementById("extraColor")?.value || "";
       const prod = +document.getElementById("extraProd")?.value || 0;
       if (!dt || !buyer || !style || !color || prod <= 0) return showToast("Select Date, Buyer, Style, Color & Qty");
-      extraEntries.push({ date: dt, floor, operation: op, buyer, style, color, totalProduction: prod });
+      const rec = { date: dt, floor, operation: op, buyer, style, color, totalProduction: prod };
+      extraEntries.push(rec);
       saveExtraCache();
       document.getElementById("extraProd").value = "";
       renderAllReports();
-      showToast(`Extra Production saved (${prod} Pcs)`);
+      const badge = document.getElementById("extraSyncBadge");
+      if (badge) badge.textContent = "Saving...";
+      showToast(`Saving Extra Production (${prod} Pcs)...`);
+      callAppsScript({ action: "addExtraProduction", ...rec })
+        .then(r => {
+          if (r && r.status === "success") {
+            if (Array.isArray(r.extraEntries)) extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
+            else if (r.savedRow) rec.rowIndex = r.savedRow;
+            saveExtraCache(); renderAllReports();
+            if (badge) badge.textContent = "ExtraProduction Live";
+            showToast("Saved to ExtraProduction tab!");
+          } else {
+            if (badge) badge.textContent = "Save Error";
+          }
+        })
+        .catch(() => { if (badge) badge.textContent = "Offline / Retry"; });
+    }
+    function onEditExtraBuyerChange(keepStyle, keepColor) {
+      const b = editExtraBuyer.value.trim().toLowerCase(), list = b ? state.styles.filter(s => String(s.buyer || "").trim().toLowerCase() === b) : state.styles;
+      const styles = [...new Set(list.map(s => String(s.style || "").trim()).filter(Boolean))].sort();
+      if (keepStyle && !styles.some(x => x.toLowerCase() === keepStyle.toLowerCase())) styles.unshift(keepStyle);
+      editExtraStyle.innerHTML = `<option value="">-- Select Style --</option>` + styles.map(st => `<option value="${escAttr(st)}">${escHtml(st)}</option>`).join("");
+      if (keepStyle) editExtraStyle.value = styles.find(x => x.toLowerCase() === keepStyle.toLowerCase()) || keepStyle;
+      onEditExtraStyleChange(keepColor);
+    }
+    function onEditExtraStyleChange(keepColor) {
+      const b = editExtraBuyer.value.trim().toLowerCase(), st = editExtraStyle.value.trim().toLowerCase();
+      const f = st ? state.styles.find(s => s.style.toLowerCase() === st && (!b || s.buyer.toLowerCase() === b)) : null;
+      const colors = (f && Array.isArray(f.colors)) ? [...f.colors] : [];
+      if (keepColor && !colors.some(c => c.toLowerCase() === keepColor.toLowerCase())) colors.unshift(keepColor);
+      editExtraColor.innerHTML = `<option value="">-- Select Color --</option>` + colors.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join("");
+      if (keepColor) editExtraColor.value = colors.find(c => c.toLowerCase() === keepColor.toLowerCase()) || keepColor;
+    }
+    function openExtraEditModal(i) {
+      const r = extraEntries[i]; if (!r) return;
+      editingExtraIndex = i;
+      extraEditSub.textContent = `Row #${i + 1}${r.rowIndex ? " • Sheet Row " + r.rowIndex : ""}`;
+      editExtraDate.value = String(r.date || "").replace(/^'/, "").trim();
+      editExtraFloor.value = r.floor || "3RD";
+      editExtraOp.value = r.operation || "Linking";
+      const buyers = [...new Set(state.styles.map(s => String(s.buyer || "").trim()).filter(Boolean))].sort();
+      if (r.buyer && !buyers.some(x => x.toLowerCase() === String(r.buyer).trim().toLowerCase())) buyers.unshift(String(r.buyer).trim());
+      editExtraBuyer.innerHTML = `<option value="">-- Select Buyer --</option>` + buyers.map(b => `<option value="${escAttr(b)}">${escHtml(b)}</option>`).join("");
+      editExtraBuyer.value = buyers.find(x => x.toLowerCase() === String(r.buyer || "").trim().toLowerCase()) || (r.buyer || "");
+      onEditExtraBuyerChange(r.style || "", r.color || "");
+      editExtraProd.value = +r.totalProduction || 0;
+      extraEditModal.classList.remove("hidden");
+    }
+    function closeExtraEditModal() {
+      editingExtraIndex = null;
+      extraEditModal.classList.add("hidden");
+    }
+    function saveExtraEditModal() {
+      if (editingExtraIndex === null) return;
+      const prev = extraEntries[editingExtraIndex];
+      const upd = {
+        ...prev,
+        date: String(editExtraDate.value || "").trim(),
+        floor: editExtraFloor.value || "3RD",
+        operation: editExtraOp.value || "Linking",
+        buyer: editExtraBuyer.value || "",
+        style: editExtraStyle.value || "",
+        color: editExtraColor.value || "",
+        totalProduction: +editExtraProd.value || 0
+      };
+      if (!upd.date || !upd.buyer || !upd.style || !upd.color || upd.totalProduction <= 0) return showToast("Complete all fields");
+      extraEntries[editingExtraIndex] = upd;
+      saveExtraCache(); renderAllReports(); closeExtraEditModal();
+      const badge = document.getElementById("extraSyncBadge");
+      if (badge) badge.textContent = "Updating...";
+      callAppsScript({ action: "updateExtraProduction", ...upd })
+        .then(r => {
+          if (r && r.status === "success" && Array.isArray(r.extraEntries)) {
+            extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
+            saveExtraCache(); renderAllReports();
+          }
+          if (badge) badge.textContent = "ExtraProduction Live";
+          showToast("Extra entry updated in Sheet!");
+        })
+        .catch(() => { if (badge) badge.textContent = "Offline / Retry"; });
     }
     function deleteExtraEntry(i) {
-      if (!confirm("Delete this Extra Production entry?")) return;
+      const target = extraEntries[i];
+      if (!target || !confirm(`Delete ${target.style} (${target.totalProduction} Pcs)?`)) return;
       extraEntries.splice(i, 1);
       saveExtraCache();
       renderAllReports();
+      const badge = document.getElementById("extraSyncBadge");
+      if (badge) badge.textContent = "Deleting...";
+      callAppsScript({ action: "deleteExtraProduction", rowIndex: target.rowIndex || 0, ...target })
+        .then(r => {
+          if (r && r.status === "success" && Array.isArray(r.extraEntries)) {
+            extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
+            saveExtraCache(); renderAllReports();
+          }
+          if (badge) badge.textContent = "ExtraProduction Live";
+          showToast("Deleted from Google Sheet!");
+        })
+        .catch(() => { if (badge) badge.textContent = "Offline / Retry"; });
     }
     function renderExtraLog() {
       const tb = document.getElementById("extraLogBody");
@@ -1082,7 +1236,10 @@
           <td>${escHtml(r.style)}</td>
           <td>${escHtml(r.color)}</td>
           <td><strong>${(+r.totalProduction || 0).toLocaleString()}</strong></td>
-          <td><button type="button" class="btn-del" onclick="deleteExtraEntry(${i})">Delete</button></td>
+          <td>
+            <button type="button" class="btn-edit" onclick="openExtraEditModal(${i})">Edit</button>
+            <button type="button" class="btn-del" onclick="deleteExtraEntry(${i})">Delete</button>
+          </td>
         </tr>
       `).join("") || `<tr><td colspan="9">No Extra Production entries yet</td></tr>`;
     }
