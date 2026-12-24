@@ -575,9 +575,13 @@
               <div class="input-box"><span class="pill-lbl lbl-rose">Style</span><select id="extraStyle" onchange="onExtraStyleChange()"><option value="">-- Select Style --</option></select></div>
               <div class="input-box"><span class="pill-lbl lbl-teal">Color</span><select id="extraColor"><option value="">-- Select Color --</option></select></div>
             </div>
-            <div class="grid-2" style="margin-top:12px;max-width:460px;margin-left:auto;margin-right:auto;">
-              <div class="input-box"><span class="pill-lbl lbl-emerald">Extra Production (Pcs)</span><input type="number" step="1" id="extraProd" placeholder="0" /></div>
-              <div class="input-box" style="justify-content:end;"><button type="button" class="btn-primary-grad" style="width:100%;" onclick="submitExtraProduction()">✓ Save to Google Sheet</button></div>
+            <div class="input-box" style="margin-top:12px;max-width:260px;margin-left:auto;margin-right:auto;">
+              <span class="pill-lbl lbl-emerald">Extra Production (Pcs)</span>
+              <input type="number" step="1" id="extraProd" placeholder="0" onkeydown="if(event.key==='Enter')submitExtraProduction()" />
+            </div>
+            <div class="btn-row" style="margin-top:14px;">
+              <button type="button" class="btn-primary-grad" id="btnSaveExtraProd" onclick="submitExtraProduction()">✓ Save to Google Sheet</button>
+              <button type="button" class="btn-ghost" onclick="document.getElementById('extraProd').value=''">Clear Qty</button>
             </div>
           </div>
 
@@ -1229,9 +1233,12 @@
           if (r && r.status === "success" && Array.isArray(r.extraEntries)) {
             extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
             saveExtraCache(); renderAllReports();
+            if (badge) badge.textContent = "ExtraProduction Live";
+            showToast(r.deletedRow >= 2 ? "Deleted from Google Sheet!" : "Row not found in Sheet");
+          } else {
+            if (badge) badge.textContent = "Delete Error";
+            showToast("Sheet Error: " + (r?.message || "Failed"));
           }
-          if (badge) badge.textContent = "ExtraProduction Live";
-          showToast("Deleted from Google Sheet!");
         })
         .catch(() => { if (badge) badge.textContent = "Offline / Retry"; });
     }
@@ -1326,7 +1333,32 @@
       callAppsScript({ action: "updateRawEntry", origDate: prev.date, origLine: prev.line, origStyle: prev.style, ...upd, dateText: "'" + exactDate }).then(r => { delete pendingRawEdits[key]; if (r && r.status === "success") { state.entries = r.entries || state.entries; saveCache(); renderAllReports(); showToast("Updated!"); } }).catch(() => { delete pendingRawEdits[key]; });
     }
     function updateUndoRawBtn() { const btn = document.getElementById("btnUndoDeletedRaw"); if (!btn) return; btn.classList.toggle("hidden", deletedRawStack.length === 0); if (deletedRawStack.length > 0) btn.textContent = `↩ Undo (${deletedRawStack[deletedRawStack.length - 1].line} - ${deletedRawStack[deletedRawStack.length - 1].style})`; }
-    async function deleteRawRow(i) { const t = state.entries[i]; if (!t || !confirm(`Delete ${t.style} (${t.totalProduction} Pcs)?`)) return; deletedRawStack.push(JSON.parse(JSON.stringify(t))); updateUndoRawBtn(); state.entries.splice(i, 1); saveCache(); renderAllReports(); callAppsScript({ action: "deleteProduction", ...t }).catch(() => {}); }
+    async function deleteRawRow(i) {
+      const t = state.entries[i];
+      if (!t || !confirm(`Delete ${t.style} (${t.totalProduction} Pcs)?`)) return;
+      deletedRawStack.push(JSON.parse(JSON.stringify(t)));
+      updateUndoRawBtn();
+      state.entries.splice(i, 1);
+      saveCache();
+      renderAllReports();
+      syncBadge.textContent = "Deleting...";
+      callAppsScript({ action: "deleteProduction", ...t })
+        .then(r => {
+          if (r && r.status === "success" && Array.isArray(r.entries)) {
+            state.entries = r.entries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
+            saveCache();
+            renderAllReports();
+            syncBadge.textContent = "Sheet1 Live";
+            showToast(r.deletedRow >= 2 ? "Deleted from Google Sheet!" : "Row not found in Sheet");
+          } else {
+            syncBadge.textContent = "Delete Error";
+            showToast("Sheet Error: " + (r?.message || "Failed"));
+          }
+        })
+        .catch(() => {
+          syncBadge.textContent = "Offline / Retry";
+        });
+    }
     function undoDeleteRawRow() { if (!deletedRawStack.length) return; const rec = deletedRawStack.pop(); updateUndoRawBtn(); state.entries.push(rec); saveCache(); renderAllReports(); pendingAdds++; callAppsScript({ action: "addProduction", ...rec, dateText: "'" + rec.date }).finally(() => { pendingAdds = Math.max(0, pendingAdds - 1); }); }
     function renderRawLog() {
       const list = state.entries.map((r, idx) => ({ r, idx })).filter(({ r }) => (!rawDate.value || r.date === rawDate.value) && (rawFloor.value === "ALL" || getFloorByLine(r.line) === rawFloor.value) && (rawLine.value === "ALL" || getLineNumber(r.line) === getLineNumber(rawLine.value)) && (rawOp.value === "ALL" || r.operation === rawOp.value) && (!rawSearch.value || `${r.buyer} ${r.style} ${r.color}`.toLowerCase().includes(rawSearch.value.toLowerCase()))).sort((a, b) => getLineNumber(a.r.line) - getLineNumber(b.r.line));
