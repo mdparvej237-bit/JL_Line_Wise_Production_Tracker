@@ -20,7 +20,7 @@
   <div class="card">
     <div class="logo">JL</div>
     <h1>JL Production Tracker</h1>
-    <p>Android App v1.4 (Mobile View) • মাত্র 70 KB</p>
+    <p>Android App v1.5 (Mobile View) • মাত্র 70 KB</p>
     <button id="dlBtn" type="button">📱 APK Download Koro</button>
     <div id="status"></div>
     <div class="steps">
@@ -40,6 +40,17 @@
       const res = await fetch("./JL-Production-Tracker.apk.b64", { cache: "no-store" });
       if (!res.ok) throw new Error("fetch failed");
       const b64 = (await res.text()).replace(/\s+/g, "");
+      if (window.AndroidDownload && window.AndroidDownload.saveBase64) {
+        window.AndroidDownload.saveBase64("JL-Production-Tracker.apk", b64);
+        status.textContent = "Download hoyeche ✅ Install screen ashle Install dao.";
+        btn.disabled = false;
+        return;
+      }
+      if (/; wv\)/.test(navigator.userAgent)) {
+        status.innerHTML = 'App-er vitor theke download hobe na. <a href="intent://mdparvej237-bit.github.io/JL_Line_Wise_Production_Tracker/download.html#Intent;scheme=https;package=com.android.chrome;end" style="color:#fff;font-weight:900;">Chrome-e khule download koro</a>';
+        btn.disabled = false;
+        return;
+      }
       const bin = atob(b64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
