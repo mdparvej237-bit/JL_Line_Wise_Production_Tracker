@@ -428,6 +428,7 @@
           <div class="page-top">
             <div><h1 class="page-title">Group &amp; Private Chat</h1><p class="page-sub">Public Group Chat • 1-to-1 Private Chat • Voice Message • Seen Receipts • Phone Notification</p></div>
             <div class="chip-row">
+              <a href="./download.html" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#059669,#0d9488);color:#fff;text-decoration:none;font-weight:900;padding:9px 16px;border-radius:11px;font-size:13px;">📱 APK Download</a>
               <button type="button" class="btn-ghost" id="btnEnableNotif" onclick="requestChatNotificationPermission()" style="padding:5px 11px;font-size:11.5px;">🔔 Enable Notifications</button>
               <span class="chip-yellow" id="chatUnreadBadge">Unread: 0</span>
               <span class="chip-cyan" id="chatOnlineBadge">Online: 1</span>
@@ -1652,6 +1653,20 @@
       let swReloaded = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (swReloaded) return; swReloaded = true; location.reload(); });
     }
+    const APP_VERSION = 6;
+    async function checkAppVersion() {
+      try {
+        const r = await fetch("./version.json?_t=" + Date.now(), { cache: "no-store" });
+        const j = await r.json();
+        if (j && j.v && j.v !== APP_VERSION && !sessionStorage.getItem("jl_reloaded_" + j.v)) {
+          sessionStorage.setItem("jl_reloaded_" + j.v, "1");
+          location.reload();
+        }
+      } catch (e) {}
+    }
+    checkAppVersion();
+    setInterval(checkAppVersion, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkAppVersion(); });
   </script>
 </body>
 </html>
