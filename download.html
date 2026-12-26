@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JL Production Tracker — Android App Download</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #064e3b, #0f766e 55%, #0891b2); color: #fff; padding: 20px; box-sizing: border-box; }
+  .card { max-width: 420px; width: 100%; text-align: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); border-radius: 22px; padding: 32px 24px; }
+  .logo { width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 20px; background: #064e3b; border: 2px solid #6ee7b7; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { font-size: 14px; opacity: 0.92; line-height: 1.55; margin: 6px 0; }
+  button { margin-top: 18px; width: 100%; padding: 15px; border: none; border-radius: 14px; background: #fff; color: #065f46; font-size: 16px; font-weight: 900; cursor: pointer; }
+  button:disabled { opacity: 0.65; }
+  .steps { text-align: left; font-size: 13.5px; margin-top: 18px; line-height: 1.7; }
+  #status { font-size: 13px; margin-top: 12px; min-height: 18px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">JL</div>
+    <h1>JL Production Tracker</h1>
+    <p>Android App v1.3 (Mobile View) • মাত্র 70 KB</p>
+    <button id="dlBtn" type="button">📱 APK Download Koro</button>
+    <div id="status"></div>
+    <div class="steps">
+      <b>Install korar niyom:</b><br>
+      1. Download howa file-tay tap koro<br>
+      2. Phone "unknown app" permission chaile <b>Allow</b> dao<br>
+      3. Install kore app khule PIN diye login koro
+    </div>
+  </div>
+<script>
+  const btn = document.getElementById("dlBtn");
+  const status = document.getElementById("status");
+  async function downloadApk() {
+    btn.disabled = true;
+    status.textContent = "Download shuru hochchhe...";
+    try {
+      const res = await fetch("./JL-Production-Tracker.apk.b64", { cache: "no-store" });
+      if (!res.ok) throw new Error("fetch failed");
+      const b64 = (await res.text()).replace(/\s+/g, "");
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: "application/vnd.android.package-archive" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "JL-Production-Tracker.apk";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      status.textContent = "Download hoye gele file-tay tap kore install koro ✅";
+    } catch (e) {
+      status.textContent = "Download hoyni, abar try koro.";
+    }
+    btn.disabled = false;
+  }
+  btn.addEventListener("click", downloadApk);
+</script>
+</body>
+</html>
