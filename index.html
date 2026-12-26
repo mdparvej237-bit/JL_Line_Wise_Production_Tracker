@@ -45,7 +45,7 @@
     .login-pin-field { font-size: 17px; letter-spacing: 5px; }
     .login-submit-btn { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(135deg, #059669, #0d9488, #06b6d4); color: #fff; font-size: 14.5px; font-weight: 800; cursor: pointer; }
     .forgot-pin-btn { background: transparent; border: none; color: #0e7490; font-size: 12.5px; font-weight: 800; text-decoration: underline; cursor: pointer; margin-top: 12px; display: inline-block; }
-    .workspace-layout { display: flex; min-height: 100dvh; position: relative; z-index: 2; }
+    .workspace-layout { display: flex; min-height: 100dvh; position: relative; z-index: auto; }
     .sidebar { width: var(--sidebar-w); flex-shrink: 0; background: rgba(255,255,255,0.98); border-right: 1px solid var(--border-soft); padding: 10px 10px; display: flex; flex-direction: column; justify-content: space-between; position: sticky; top: 0; height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 980; pointer-events: auto; }
     .sidebar-brand { background: linear-gradient(135deg, #ecfdf5, #fefce8, #ecfeff); border: 1px solid #6ee7b7; border-radius: 14px; padding: 9px 10px; margin-bottom: 8px; }
     .brand-name { font-size: 12.5px; font-weight: 800; } .brand-meta { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
@@ -73,7 +73,7 @@
     .m-nav-item.active { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
     .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.38); z-index: 970; }
     .sidebar-backdrop.open { display: block; }
-    .main-area { flex: 1; min-width: 0; padding: 48px 22px 50px; text-align: center; }
+    .main-area { flex: 1; min-width: 0; padding: 48px 22px 50px; text-align: center; position: relative; z-index: 2; }
     .page-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .page-title { font-size: 21px; font-weight: 800; } .page-sub { font-size: 12.5px; color: var(--text-sub); }
     .chip-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
