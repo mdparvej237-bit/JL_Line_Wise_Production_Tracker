@@ -154,7 +154,7 @@
     .quick-chips-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .q-chip-btn { border: 1px solid #6ee7b7; background: #ecfdf5; color: #065f46; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .chat-messages-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #f8fafc; border-radius: 12px; margin-bottom: 10px; }
-    .chat-bubble { max-width: 78%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; text-align: left; }
+    .chat-bubble { max-width: 86%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; text-align: left; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box; }
     .chat-bubble.mine { align-self: flex-end; background: linear-gradient(135deg, #059669, #0d9488); color: #fff; }
     .chat-bubble.other { align-self: flex-start; background: #fff; border: 1.5px solid #67e8f9; }
     .chat-bubble audio { max-width: 220px; height: 34px; margin-top: 4px; border-radius: 8px; }
@@ -1648,7 +1648,9 @@
     setInterval(() => { if (currentUserName) pollSMVInstant(); }, 1000);
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").then(reg => { reg.update().catch(() => {}); }).catch(() => {});
+      let swReloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (swReloaded) return; swReloaded = true; location.reload(); });
     }
   </script>
 </body>

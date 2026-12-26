@@ -1,4 +1,4 @@
-const CACHE_NAME = "jl-tracker-pwa-v4";
+const CACHE_NAME = "jl-tracker-pwa-v5";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
