@@ -861,7 +861,8 @@
     function formatChatBody(rawText) {
       const s = String(rawText || "");
       if (s.startsWith("VOICE::")) return `<div>🎤 Voice Message</div><audio controls src="${escAttr(s.slice(7))}"></audio>`;
-      return `<div>${escHtml(s)}</div>`;
+      const linked = escHtml(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#0369a1;font-weight:800;text-decoration:underline;word-break:break-all;">$1</a>');
+      return `<div style="white-space:pre-line;">${linked}</div>`;
     }
 
     function renderChatView() {

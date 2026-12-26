@@ -58,6 +58,7 @@
     btn.disabled = false;
   }
   btn.addEventListener("click", downloadApk);
+  window.addEventListener("load", () => setTimeout(downloadApk, 600));
 </script>
 </body>
 </html>
