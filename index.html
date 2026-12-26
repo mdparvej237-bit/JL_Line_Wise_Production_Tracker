@@ -862,7 +862,8 @@
       const s = String(rawText || "");
       if (s.startsWith("VOICE::")) return `<div>🎤 Voice Message</div><audio controls src="${escAttr(s.slice(7))}"></audio>`;
       const linked = escHtml(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#0369a1;font-weight:800;text-decoration:underline;word-break:break-all;">$1</a>');
-      return `<div style="white-space:pre-line;">${linked}</div>`;
+      const dlBtn = s.includes("download.html") ? `<a href="https://mdparvej237-bit.github.io/JL_Line_Wise_Production_Tracker/download.html" target="_blank" rel="noopener" style="display:block;text-align:center;background:linear-gradient(135deg,#059669,#0d9488);color:#fff;text-decoration:none;font-weight:900;font-size:15px;padding:13px 16px;border-radius:13px;margin-top:9px;">📱 APK Download Koro</a>` : "";
+      return `<div style="white-space:pre-line;">${linked}</div>${dlBtn}`;
     }
 
     function renderChatView() {
@@ -880,7 +881,7 @@
 
       const me = currentUserName.toLowerCase(), them = chatTargetUser.toLowerCase();
       let msgs = [];
-      if (chatTargetUser === GROUP_ROOM_ID) msgs = state.messages.filter(m => m.receiver === GROUP_ROOM_ID);
+      if (chatTargetUser === GROUP_ROOM_ID) msgs = state.messages.filter(m => m.receiver === GROUP_ROOM_ID && !String(m.text || "").startsWith("📱 JL Production Tracker Android App ready") && !String(m.text || "").startsWith("📱 Android App Download (link-e click"));
       else if (isMasterMode && chatTargetUser === "__ALL_LOGS__") msgs = state.messages.filter(m => m.receiver !== GROUP_ROOM_ID);
       else msgs = state.messages.filter(m => (String(m.sender||"").toLowerCase() === me && String(m.receiver||"").toLowerCase() === them) || (String(m.sender||"").toLowerCase() === them && String(m.receiver||"").toLowerCase() === me));
 
