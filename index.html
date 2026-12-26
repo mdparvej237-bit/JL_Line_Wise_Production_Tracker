@@ -678,7 +678,7 @@
 
     let accessLevel = null, isMasterMode = false;
     let currentUserName = "", chatTargetUser = GROUP_ROOM_ID, adminDraftColors = [], hiddenStyleKeys = [], deletedSmvStack = [], deletedRawStack = [], editingRawIndex = null, editingExtraIndex = null;
-    let pendingRawEdits = {}, pendingAdds = 0, lastSeenDmCounts = {}, isSyncingSheet = false;
+    let pendingRawEdits = {}, pendingAdds = 0, lastSeenDmCounts = {}, isSyncingSheet = false, isSyncingSMV = false;
     let lastNotifiedMsgCount = -1, mediaRecorder = null, audioChunks = [], isRecordingVoice = false;
     let subConEntries = [];
     try { subConEntries = JSON.parse(localStorage.getItem(SUBCON_KEY) || "[]"); } catch (e) {}
@@ -753,7 +753,7 @@
       currentUserName = String(nameVal || "").trim() || "Floor User"; accessLevel = isAdminRole ? "admin" : "operator"; chatTargetUser = GROUP_ROOM_ID;
       document.getElementById("activeUserTag").textContent = `${currentUserName}`;
       document.getElementById("loginPage").classList.add("hidden"); document.getElementById("appShell").classList.remove("hidden");
-      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); pollChatInstant(); fetchSheetData(false); fetchExtraFromSheet(false);
+      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); pollChatInstant(); fetchSheetData(false); fetchExtraFromSheet(false); pollSMVInstant();
       showToast(`Welcome ${currentUserName}`);
     }
     function handleFirstTimeRegistration() {
@@ -1041,6 +1041,30 @@
       } catch (e) { syncBadge.textContent = "Cache Mode"; } finally { isSyncingSheet = false; }
     }
 
+    async function pollSMVInstant() {
+      if (isSyncingSMV || !currentUserName) return;
+      isSyncingSMV = true;
+      try {
+        const r = await callAppsScript({ action: "getSMV" });
+        if (r && r.status === "success" && Array.isArray(r.styles)) {
+          const oldHash = JSON.stringify(state.styles);
+          const newHash = JSON.stringify(r.styles);
+          if (oldHash !== newHash) {
+            state.styles = r.styles;
+            saveCache();
+            syncDropdowns();
+            renderAdminView();
+            renderSmvViewOnly();
+            const badge = document.getElementById("smvSpeedBadge");
+            if (badge) badge.textContent = "SMV Live Updated!";
+            setTimeout(() => { if (badge) badge.textContent = "SMV Sync: < 1s"; }, 2500);
+          }
+        }
+      } catch (e) {} finally {
+        isSyncingSMV = false;
+      }
+    }
+
     async function fetchExtraFromSheet(notify = false) {
       if (editingExtraIndex !== null) return;
       const badge = document.getElementById("extraSyncBadge");
@@ -1279,12 +1303,16 @@
 
     function submitProductionEntry() {
       const selectedDate = String(entryDate.value || "").trim(); if (!selectedDate) return showToast("Select a Date first");
+      const opVal = entryOperation.value;
+      const isSecondOp = (opVal === "2nd Linking" || opVal === "2nd Trimming");
       const smv = getSelectedSMV(), prod = +entryProd.value || 0, mp = +entryMP.value || 0, wh = +entryWH.value || 0, smp = +entrySubMP.value || 0, swh = +entrySubWH.value || 0;
-      if (!entryBuyer.value || !entryStyle.value || !entryColor.value || prod <= 0 || smv <= 0) return showToast("Complete all fields");
+      if (!entryBuyer.value || !entryStyle.value || !entryColor.value || prod <= 0 || (!isSecondOp && smv <= 0)) {
+        return showToast("Complete all fields (Buyer, Style, Color, Prod & SMV)");
+      }
       const totalMP = mp + smp;
       const sah = Number(((prod * smv) / 60).toFixed(2));
       const twh = Number(((mp * wh) + (smp * swh)).toFixed(2));
-      const rec = { date: selectedDate, operation: entryOperation.value, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: totalMP, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
+      const rec = { date: selectedDate, operation: opVal, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: totalMP, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
       state.entries.push(rec); saveCache(); renderAllReports(); resetEntryForm(true);
       pendingAdds++; syncBadge.textContent = "Saving..."; showToast(`Saving for ${selectedDate}...`);
       callAppsScript({ action: "addProduction", ...rec, dateText: "'" + selectedDate })
@@ -1614,6 +1642,7 @@
     loadCache();
     setInterval(() => { if (currentUserName) pollChatInstant(); }, 1500);
     setInterval(() => { if (currentUserName) { sendHeartbeat(); } }, 10000);
+    setInterval(() => { if (currentUserName) pollSMVInstant(); }, 1000);
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
