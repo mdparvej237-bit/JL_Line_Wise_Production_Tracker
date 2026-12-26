@@ -1033,12 +1033,18 @@
       try {
         const d = await callAppsScript({ action: "getAll", viewer: currentUserName });
         if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0 && pendingAdds === 0) {
-          state.styles = d.styles || [];
-          state.entries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
-          if (Array.isArray(d.extraEntries) && (d.extraEntries.length > 0 || extraEntries.length === 0)) {
-            extraEntries = d.extraEntries.map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
-            saveExtraCache();
-          }
+          const newStyles = d.styles || [];
+          const newEntries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
+          const newExtra = (Array.isArray(d.extraEntries) && (d.extraEntries.length > 0 || extraEntries.length === 0))
+            ? d.extraEntries.map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() })) : extraEntries;
+          const changed = JSON.stringify(state.styles) !== JSON.stringify(newStyles)
+            || JSON.stringify(state.entries) !== JSON.stringify(newEntries)
+            || JSON.stringify(extraEntries) !== JSON.stringify(newExtra);
+          if (!changed && !notify) { syncBadge.textContent = "Sheet1 Live"; return; }
+          state.styles = newStyles;
+          state.entries = newEntries;
+          extraEntries = newExtra;
+          saveExtraCache();
           applyChatPayload(d); saveCache(); syncDropdowns(); renderAllReports();
           syncBadge.textContent = "Sheet1 Live"; if (notify) showToast("Synced!");
         }
@@ -1647,13 +1653,14 @@
     setInterval(() => { if (currentUserName) pollChatInstant(); }, 1500);
     setInterval(() => { if (currentUserName) { sendHeartbeat(); } }, 10000);
     setInterval(() => { if (currentUserName) pollSMVInstant(); }, 1000);
+    setInterval(() => { if (currentUserName) fetchSheetData(false); }, 1000);
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").then(reg => { reg.update().catch(() => {}); }).catch(() => {});
       let swReloaded = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (swReloaded) return; swReloaded = true; location.reload(); });
     }
-    const APP_VERSION = 6;
+    const APP_VERSION = 7;
     async function checkAppVersion() {
       try {
         const r = await fetch("./version.json?_t=" + Date.now(), { cache: "no-store" });
