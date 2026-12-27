@@ -663,6 +663,23 @@
     </div>
   </div>
 
+
+  <button type="button" id="jlBotBtn" onclick="toggleJlBot()" style="position:fixed;right:16px;bottom:86px;z-index:1200;width:54px;height:54px;border-radius:50%;border:none;background:linear-gradient(135deg,#059669,#0d9488);color:#fff;font-size:25px;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;">🤖</button>
+  <div id="jlBotPanel" style="display:none;position:fixed;right:12px;bottom:150px;z-index:1201;width:min(340px,calc(100vw - 24px));max-height:62dvh;background:#fff;border-radius:18px;box-shadow:0 16px 44px rgba(0,0,0,.3);overflow:hidden;font-family:inherit;">
+    <div style="background:linear-gradient(135deg,#064e3b,#0d9488);color:#fff;padding:13px 15px;font-weight:900;">🤖 JL Help Bot <span style="float:right;cursor:pointer;" onclick="toggleJlBot()">✕</span></div>
+    <div id="jlBotMsgs" style="padding:12px;overflow-y:auto;max-height:38dvh;font-size:13.5px;line-height:1.55;color:#134e4a;"></div>
+    <div style="padding:0 12px 8px;display:flex;flex-wrap:wrap;gap:6px;">
+      <button type="button" onclick="askJlBot('kivabe entry dibo')" style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer;">Kivabe entry dibo?</button>
+      <button type="button" onclick="askJlBot('data save hocche na')" style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer;">Data save hochchhe na</button>
+      <button type="button" onclick="askJlBot('report dekhte pacchi na')" style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer;">Report dekhchhi na</button>
+      <button type="button" onclick="askJlBot('app download')" style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer;">App download</button>
+      <button type="button" onclick="askJlBot('server check')" style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer;">Server check koro</button>
+    </div>
+    <div style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid #e2e8f0;">
+      <input id="jlBotInput" placeholder="Proshno likho..." style="flex:1;border:1px solid #cbd5e1;border-radius:11px;padding:10px;font-size:13.5px;" onkeydown="if(event.key==='Enter')askJlBot()" />
+      <button type="button" onclick="askJlBot()" style="border:none;background:#059669;color:#fff;border-radius:11px;padding:0 15px;font-weight:900;cursor:pointer;">➤</button>
+    </div>
+  </div>
   <div class="toast" id="toastEl"></div>
 
   <script>
@@ -804,6 +821,7 @@
     }
 
     function applyChatPayload(data) {
+      setTimeout(() => { try { jlBotGroupScan(); } catch (e) {} }, 300);
       const rawUsers = Array.isArray(data.users) ? data.users.slice() : [];
       rawUsers.sort((a, b) => {
         if (Boolean(a.online) !== Boolean(b.online)) return a.online ? -1 : 1;
@@ -865,6 +883,85 @@
       const linked = escHtml(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#0369a1;font-weight:800;text-decoration:underline;word-break:break-all;">$1</a>');
       const dlBtn = s.includes("download.html") ? `<a href="https://mdparvej237-bit.github.io/JL_Line_Wise_Production_Tracker/download.html" target="_blank" rel="noopener" style="display:block;text-align:center;background:linear-gradient(135deg,#059669,#0d9488);color:#fff;text-decoration:none;font-weight:900;font-size:15px;padding:13px 16px;border-radius:13px;margin-top:9px;">📱 APK Download Koro</a>` : "";
       return `<div style="white-space:pre-line;">${linked}</div>${dlBtn}`;
+    }
+
+
+    // --- JL Help Bot: in-app help + group auto-reply (master device only) ---
+    function jlBotAnswer(qRaw) {
+      const q = String(qRaw || "").toLowerCase();
+      if (/save|udao|vanish|hariye|add hocche na|nicche na|joma/.test(q))
+        return "Data save na hole: 1) Net on achhe kina dekho. 2) App/page ekbar bondho kore abar khulo. 3) Abar entry dao — server-e na pouchano porjonto app nijei retry korbe, entry udao hobe na. Upor-e 'Saving... retry' dekhale ektu opekkha koro, 'Sheet1 Live' dekhale save hoyeche. Tao na hole group-e line number shoho screenshot dao.";
+      if (/entry|kivabe|niom|niyom|input/.test(q))
+        return "Entry dewar niyom: 1) Floor Entry page-e jao. 2) Date, Operation (Linking/Trimming), Line, Buyer, Style, Color select koro. 3) Production qty, MP ar W.H bosao. 4) Save/Submit chap dao. 'Saved' lekha asle hoye geche, 1 second-e sobai dekhte pabe.";
+      if (/report|dekhte|dekha|update/.test(q))
+        return "Report-e data na dekhle: 1) Date thik select korecho kina dekho. 2) App/page ekbar bondho kore abar khulo. 3) 1-2 second opekkha koro, data nijei update hobe — Sync chapte hobe na. Tao na asle group-e screenshot dao.";
+      if (/download|install|apk|app/.test(q))
+        return "Android app download: Chat page-er upore boro green 'APK Download' button-e click koro, file-ta install koro, unknown app permission chaile Allow dao. Link: https://mdparvej237-bit.github.io/JL_Line_Wise_Production_Tracker/download.html";
+      if (/login|pin|password|dhukte/.test(q))
+        return "Login problem hole: nijer name ar PIN thik dao. PIN vule gele 'Forgot PIN' theke notun PIN set koro. Tao na hole group-e screenshot dao, Parvej sir dekhben.";
+      if (/smv/.test(q))
+        return "SMV dekhte: SMV Directory page-e Buyer/Style diye search koro. Style na thakle group-e Buyer + Style + SMV likhe dao, admin add kore diben.";
+      if (/chat|message|voice/.test(q))
+        return "Chat: Group & Private Chat page-e Public Group-e sobai message korte pare, name-e click kore private message-o jay. Mic button-e voice message pathano jay.";
+      if (/server|check|slow|problem/.test(q))
+        return "Server check korte niche 'Server check koro' button chap dao, ami ekhoni check kore bolchhi.";
+      return "Bujhlam na puropuri. Tumi likhte paro: 'kivabe entry dibo', 'data save hocche na', 'report dekhte pacchi na', 'app download'. Boro problem hole group-e screenshot dao.";
+    }
+    async function jlBotServerCheck() {
+      const t0 = Date.now();
+      try {
+        const d = await callAppsScript({ action: "getAll", viewer: currentUserName || "bot" });
+        const ms = Date.now() - t0;
+        if (d && d.status === "success")
+          return `✅ Server thik achhe. Response time ${ms}ms, mot entry ${(d.entries || []).length} ta. Data entry dile 1 second-e sobai dekhte pabe.`;
+        return "⚠️ Server theke thik response asheni. Net check kore app reopen koro, tao hole group-e screenshot dao.";
+      } catch (e) {
+        return "⚠️ Server-e pouchano jachchhe na. Internet check koro, app bondho kore abar khulo. Tao na hole group-e screenshot dao.";
+      }
+    }
+    function toggleJlBot() {
+      const p = document.getElementById("jlBotPanel");
+      const open = p.style.display !== "block";
+      p.style.display = open ? "block" : "none";
+      if (open && !document.getElementById("jlBotMsgs").innerHTML)
+        jlBotSay("Assalamu alaikum! Ami JL Help Bot 🤖 Entry, report, download ba data save niye proshno koro, ami bole dichchhi.");
+    }
+    function jlBotSay(text, mine) {
+      const box = document.getElementById("jlBotMsgs");
+      box.innerHTML += `<div style="margin:7px 0;text-align:${mine ? "right" : "left"};"><span style="display:inline-block;padding:9px 12px;border-radius:14px;background:${mine ? "#059669" : "#ecfdf5"};color:${mine ? "#fff" : "#134e4a"};white-space:pre-line;">${escHtml(text)}</span></div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+    async function askJlBot(preset) {
+      const input = document.getElementById("jlBotInput");
+      const q = String(preset || input.value || "").trim();
+      if (!q) return;
+      input.value = "";
+      jlBotSay(q, true);
+      if (/server|check/.test(q.toLowerCase())) jlBotSay(await jlBotServerCheck());
+      else jlBotSay(jlBotAnswer(q));
+    }
+    let jlBotReplied = {};
+    try { jlBotReplied = JSON.parse(localStorage.getItem("jl_bot_replied") || "{}"); } catch (e) {}
+    async function jlBotGroupScan() {
+      // Only the master device auto-replies, so one reply per question.
+      if (!/parvej/i.test(currentUserName || "")) return;
+      const msgs = (state.messages || []).filter(m => m.receiver === GROUP_ROOM_ID);
+      for (const m of msgs.slice(-8)) {
+        const text = String(m.text || "");
+        if (!text || text.startsWith("🤖") || text.startsWith("VOICE::")) continue;
+        if (/parvej/i.test(String(m.sender || ""))) continue;
+        const q = text.toLowerCase();
+        const isQuestion = /save|udao|vanish|kivabe|entry dibo|report|dekhte|download|install|login|pin|smv|server|problem|hocche na|pacchi na|parchi na/.test(q);
+        if (!isQuestion) continue;
+        const sig = (m.sender + "|" + (m.time || "") + "|" + text.slice(0, 60)).toLowerCase();
+        if (jlBotReplied[sig]) continue;
+        jlBotReplied[sig] = Date.now();
+        try { localStorage.setItem("jl_bot_replied", JSON.stringify(jlBotReplied)); } catch (e) {}
+        let ans = jlBotAnswer(text);
+        if (/save|udao|vanish|server|problem|hocche na/.test(q)) ans += "\n" + (await jlBotServerCheck());
+        callAppsScript({ action: "sendChat", sender: currentUserName, viewer: currentUserName, receiver: GROUP_ROOM_ID,
+          message: `🤖 JL Help Bot — ${m.sender}, ${ans}` }).catch(() => {});
+      }
     }
 
     function renderChatView() {
@@ -1708,7 +1805,7 @@
       let swReloaded = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (swReloaded) return; swReloaded = true; location.reload(); });
     }
-    const APP_VERSION = 8;
+    const APP_VERSION = 9;
     async function checkAppVersion() {
       try {
         const r = await fetch("./version.json?_t=" + Date.now(), { cache: "no-store" });
