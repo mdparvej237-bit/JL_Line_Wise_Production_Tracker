@@ -755,7 +755,7 @@
       currentUserName = String(nameVal || "").trim() || "Floor User"; accessLevel = isAdminRole ? "admin" : "operator"; chatTargetUser = GROUP_ROOM_ID;
       document.getElementById("activeUserTag").textContent = `${currentUserName}`;
       document.getElementById("loginPage").classList.add("hidden"); document.getElementById("appShell").classList.remove("hidden");
-      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); pollChatInstant(); fetchSheetData(false); fetchExtraFromSheet(false); pollSMVInstant();
+      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); resumePendingQueue(); fetchSheetData(false); fetchExtraFromSheet(false);
       showToast(`Welcome ${currentUserName}`);
     }
     function handleFirstTimeRegistration() {
@@ -1027,14 +1027,64 @@
       renderChatView();
     }
 
+
+    // --- Reliable entry queue: an entry never vanishes. It stays on this
+    // device (persisted) and keeps retrying until the server confirms it,
+    // and polls merge server data with still-pending local entries. ---
+    const PENDING_KEY = "jl_pending_entries_v1";
+    let pendingQueue = [];
+    try { pendingQueue = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]"); } catch (e) { pendingQueue = []; }
+    function savePendingQueue() { try { localStorage.setItem(PENDING_KEY, JSON.stringify(pendingQueue)); } catch (e) {} }
+    function entryMatchKey(r) {
+      return [r.date, r.operation, r.line, r.buyer, r.style, r.color, r.totalProduction].join("|").toLowerCase();
+    }
+    function sendPendingEntry(rec) {
+      if (rec._sending) return;
+      rec._sending = true;
+      const clean = { ...rec }; delete clean._pid; delete clean._pending; delete clean._sending;
+      callAppsScript({ action: "addProduction", ...clean, dateText: "'" + rec.date })
+        .then(r => {
+          rec._sending = false;
+          if (r && r.status === "success") {
+            if (r.savedRow) rec.rowIndex = r.savedRow;
+            rec._confirmed = true;
+            savePendingQueue(); saveCache();
+            syncBadge.textContent = "Sheet1 Live";
+            showToast(`Saved for ${rec.date}!`);
+            fetchSheetData(false);
+          } else {
+            syncBadge.textContent = "Saving... retry";
+            setTimeout(() => sendPendingEntry(rec), 4000);
+          }
+        })
+        .catch(() => {
+          rec._sending = false;
+          syncBadge.textContent = "Saving... retry";
+          setTimeout(() => sendPendingEntry(rec), 4000);
+        });
+    }
+    function resumePendingQueue() {
+      pendingQueue.forEach(rec => {
+        if (!state.entries.some(e => e._pid === rec._pid)) state.entries.push(rec);
+        if (!rec._confirmed) sendPendingEntry(rec);
+      });
+      if (pendingQueue.length) { saveCache(); renderAllReports(); }
+    }
+
     async function fetchSheetData(notify = false) {
-      if (isSyncingSheet || editingRawIndex !== null || Object.keys(pendingRawEdits).length > 0 || pendingAdds > 0) return;
+      if (isSyncingSheet || editingRawIndex !== null || Object.keys(pendingRawEdits).length > 0) return;
       isSyncingSheet = true;
       try {
         const d = await callAppsScript({ action: "getAll", viewer: currentUserName });
-        if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0 && pendingAdds === 0) {
+        if (d && d.status === "success" && editingRawIndex === null && Object.keys(pendingRawEdits).length === 0) {
           const newStyles = d.styles || [];
-          const newEntries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
+          const serverEntries = (d.entries || []).map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() }));
+          const serverKeys = new Set(serverEntries.map(entryMatchKey));
+          const serverRows = new Set(serverEntries.map(r => String(r.rowIndex || "")));
+          pendingQueue = pendingQueue.filter(rec =>
+            !(rec.rowIndex && serverRows.has(String(rec.rowIndex))) && !serverKeys.has(entryMatchKey(rec)));
+          savePendingQueue();
+          const newEntries = serverEntries.concat(pendingQueue);
           const newExtra = (Array.isArray(d.extraEntries) && (d.extraEntries.length > 0 || extraEntries.length === 0))
             ? d.extraEntries.map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() })) : extraEntries;
           const changed = JSON.stringify(state.styles) !== JSON.stringify(newStyles)
@@ -1323,12 +1373,12 @@
       const sah = Number(((prod * smv) / 60).toFixed(2));
       const twh = Number(((mp * wh) + (smp * swh)).toFixed(2));
       const rec = { date: selectedDate, operation: opVal, line: entryLine.value, buyer: entryBuyer.value, style: entryStyle.value, color: entryColor.value, smv, totalProduction: prod, totalSAH: sah, totalWH: twh, ttlMP: totalMP, wh, efficiency: twh > 0 ? Number(((sah / twh) * 100).toFixed(2)) : 0, subMP: smp, subWH: swh };
+      rec._pid = Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      rec._pending = true;
+      pendingQueue.push(rec); savePendingQueue();
       state.entries.push(rec); saveCache(); renderAllReports(); resetEntryForm(true);
-      pendingAdds++; syncBadge.textContent = "Saving..."; showToast(`Saving for ${selectedDate}...`);
-      callAppsScript({ action: "addProduction", ...rec, dateText: "'" + selectedDate })
-        .then(r => { if (r && r.status === "success") { if (r.savedRow) { rec.rowIndex = r.savedRow; saveCache(); } syncBadge.textContent = "Sheet1 Live"; showToast(`Saved for ${selectedDate}!`); } else syncBadge.textContent = "Save Error"; })
-        .catch(() => { syncBadge.textContent = "Offline / Retry"; })
-        .finally(() => { pendingAdds = Math.max(0, pendingAdds - 1); });
+      syncBadge.textContent = "Saving..."; showToast(`Saving for ${selectedDate}...`);
+      sendPendingEntry(rec);
     }
 
     function onEditRawBuyerChange(keepStyle, keepColor) {
@@ -1650,9 +1700,7 @@
     linkFrom.value = linkTo.value = trimFrom.value = trimTo.value = kpiFrom.value = kpiTo.value = rep3Date.value = rep2Date.value = auditDate.value = yIso;
 
     loadCache();
-    setInterval(() => { if (currentUserName) pollChatInstant(); }, 1500);
     setInterval(() => { if (currentUserName) { sendHeartbeat(); } }, 10000);
-    setInterval(() => { if (currentUserName) pollSMVInstant(); }, 1000);
     setInterval(() => { if (currentUserName) fetchSheetData(false); }, 1000);
 
     if ("serviceWorker" in navigator) {
@@ -1660,7 +1708,7 @@
       let swReloaded = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (swReloaded) return; swReloaded = true; location.reload(); });
     }
-    const APP_VERSION = 7;
+    const APP_VERSION = 8;
     async function checkAppVersion() {
       try {
         const r = await fetch("./version.json?_t=" + Date.now(), { cache: "no-store" });
