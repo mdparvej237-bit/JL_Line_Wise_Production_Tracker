@@ -891,6 +891,8 @@
       const q = String(qRaw || "").toLowerCase();
       if (/save|udao|vanish|hariye|add hocche na|nicche na|joma/.test(q))
         return "Data save na hole: 1) Net on achhe kina dekho. 2) App/page ekbar bondho kore abar khulo. 3) Abar entry dao — server-e na pouchano porjonto app nijei retry korbe, entry udao hobe na. Upor-e 'Saving... retry' dekhale ektu opekkha koro, 'Sheet1 Live' dekhale save hoyeche. Tao na hole group-e line number shoho screenshot dao.";
+      if (/delete|muche|kete|ডিলেট|মুছ/.test(q))
+        return "Entry delete: 1) Daily Raw Entry Log page-e jao. 2) Entry-r dan diker lal Delete button-e click koro. 3) Confirm OK dao. Vul hole upore Undo Delete click korlei ferot asbe.";
       if (/entry|kivabe|niom|niyom|input/.test(q))
         return "Entry dewar niyom: 1) Floor Entry page-e jao. 2) Date, Operation (Linking/Trimming), Line, Buyer, Style, Color select koro. 3) Production qty, MP ar W.H bosao. 4) Save/Submit chap dao. 'Saved' lekha asle hoye geche, 1 second-e sobai dekhte pabe.";
       if (/report|dekhte|dekha|update/.test(q))
@@ -1805,7 +1807,7 @@
       let swReloaded = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (swReloaded) return; swReloaded = true; location.reload(); });
     }
-    const APP_VERSION = 9;
+    const APP_VERSION = 10;
     async function checkAppVersion() {
       try {
         const r = await fetch("./version.json?_t=" + Date.now(), { cache: "no-store" });
