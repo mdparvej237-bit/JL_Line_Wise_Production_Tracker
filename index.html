@@ -772,7 +772,7 @@
       currentUserName = String(nameVal || "").trim() || "Floor User"; accessLevel = isAdminRole ? "admin" : "operator"; chatTargetUser = GROUP_ROOM_ID;
       document.getElementById("activeUserTag").textContent = `${currentUserName}`;
       document.getElementById("loginPage").classList.add("hidden"); document.getElementById("appShell").classList.remove("hidden");
-      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); resumePendingQueue(); fetchSheetData(false); fetchExtraFromSheet(false);
+      applyRoleVisibility(); activateTabDirectly("entry"); sendHeartbeat(); resumePendingQueue(); resumePendingExtraQueue(); fetchSheetData(false); fetchExtraFromSheet(false);
       showToast(`Welcome ${currentUserName}`);
     }
     function handleFirstTimeRegistration() {
@@ -796,7 +796,11 @@
 
     async function callAppsScript(paramsObj) {
       const qs = new URLSearchParams({ ...paramsObj, isMaster: isMasterMode ? "true" : "false", masterPin: isMasterMode ? _masterPin : "", _t: Date.now() });
-      const res = await fetch(`${APPS_SCRIPT_URL}?${qs}`, { method: "GET", redirect: "follow", cache: "no-store" });
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000);
+      let res;
+      try { res = await fetch(`${APPS_SCRIPT_URL}?${qs}`, { method: "GET", redirect: "follow", cache: "no-store", signal: ctrl.signal }); }
+      finally { clearTimeout(timer); }
       return await res.json();
     }
     async function sendHeartbeat() { if (!currentUserName) return; try { const r = await callAppsScript({ action: "heartbeat", name: currentUserName, viewer: currentUserName }); if (r && r.status === "success") applyChatPayload(r); } catch (e) {} }
@@ -1170,6 +1174,50 @@
       if (pendingQueue.length) { saveCache(); renderAllReports(); }
     }
 
+
+    const PENDING_EXTRA_KEY = "jl_pending_extra_v1";
+    let pendingExtraQueue = [];
+    try { pendingExtraQueue = JSON.parse(localStorage.getItem(PENDING_EXTRA_KEY) || "[]"); } catch (e) { pendingExtraQueue = []; }
+    function savePendingExtraQueue() { try { localStorage.setItem(PENDING_EXTRA_KEY, JSON.stringify(pendingExtraQueue)); } catch (e) {} }
+    function extraMatchKey(r) { return [r.date, r.floor, r.operation, r.buyer, r.style, r.color, r.totalProduction].join("|").toLowerCase(); }
+    function sendPendingExtra(rec) {
+      if (rec._sending) return;
+      rec._sending = true;
+      const clean = { ...rec }; delete clean._pid; delete clean._pending; delete clean._sending; delete clean._confirmed;
+      const badge = document.getElementById("extraSyncBadge");
+      callAppsScript({ action: "addExtraProduction", ...clean })
+        .then(r => {
+          rec._sending = false;
+          if (r && r.status === "success") {
+            if (r.savedRow) rec.rowIndex = r.savedRow;
+            rec._confirmed = true; savePendingExtraQueue();
+            if (badge) badge.textContent = "ExtraProduction Live";
+            showToast("Saved to ExtraProduction tab!");
+            fetchSheetData(false);
+          } else {
+            if (badge) badge.textContent = "Saving... retry";
+            setTimeout(() => sendPendingExtra(rec), 4000);
+          }
+        })
+        .catch(() => {
+          rec._sending = false;
+          if (badge) badge.textContent = "Saving... retry";
+          setTimeout(() => sendPendingExtra(rec), 4000);
+        });
+    }
+    function resumePendingExtraQueue() {
+      pendingExtraQueue.forEach(rec => {
+        if (!extraEntries.some(e => e._pid === rec._pid)) extraEntries.push(rec);
+        if (!rec._confirmed) sendPendingExtra(rec);
+      });
+      if (pendingExtraQueue.length) { saveExtraCache(); renderAllReports(); }
+    }
+    // Watchdog: every 10s resend anything still unconfirmed.
+    setInterval(() => {
+      pendingQueue.forEach(rec => { if (!rec._confirmed) sendPendingEntry(rec); });
+      pendingExtraQueue.forEach(rec => { if (!rec._confirmed) sendPendingExtra(rec); });
+    }, 10000);
+
     async function fetchSheetData(notify = false) {
       if (isSyncingSheet || editingRawIndex !== null || Object.keys(pendingRawEdits).length > 0) return;
       isSyncingSheet = true;
@@ -1184,8 +1232,14 @@
             !(rec.rowIndex && serverRows.has(String(rec.rowIndex))) && !serverKeys.has(entryMatchKey(rec)));
           savePendingQueue();
           const newEntries = serverEntries.concat(pendingQueue);
-          const newExtra = (Array.isArray(d.extraEntries) && (d.extraEntries.length > 0 || extraEntries.length === 0))
-            ? d.extraEntries.map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() })) : extraEntries;
+          const serverExtra = Array.isArray(d.extraEntries)
+            ? d.extraEntries.map(r => ({ ...r, date: String(r.date || "").replace(/^'/, "").trim() })) : [];
+          const extraKeys = new Set(serverExtra.map(extraMatchKey));
+          const extraRows = new Set(serverExtra.map(r => String(r.rowIndex || "")));
+          pendingExtraQueue = pendingExtraQueue.filter(rec =>
+            !(rec.rowIndex && extraRows.has(String(rec.rowIndex))) && !extraKeys.has(extraMatchKey(rec)));
+          savePendingExtraQueue();
+          const newExtra = serverExtra.concat(pendingExtraQueue);
           const changed = JSON.stringify(state.styles) !== JSON.stringify(newStyles)
             || JSON.stringify(state.entries) !== JSON.stringify(newEntries)
             || JSON.stringify(extraEntries) !== JSON.stringify(newExtra);
@@ -1310,34 +1364,17 @@
       if (!dt || !buyer || !style || !color || prod <= 0) return showToast("Select Date, Buyer, Style, Color & Qty");
 
       const rec = { date: dt, floor, operation: op, buyer, style, color, totalProduction: prod };
+      rec._pid = Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      rec._pending = true;
+      pendingExtraQueue.push(rec); savePendingExtraQueue();
       extraEntries.push(rec);
       saveExtraCache();
       document.getElementById("extraProd").value = "";
       renderAllReports();
-
       const badge = document.getElementById("extraSyncBadge");
       if (badge) badge.textContent = "Saving...";
-
-      callAppsScript({ action: "addExtraProduction", ...rec })
-        .then(r => {
-          if (r && r.status === "success") {
-            if (r.savedRow) rec.rowIndex = r.savedRow;
-            if (Array.isArray(r.extraEntries) && r.extraEntries.length > 0) {
-              extraEntries = r.extraEntries.map(x => ({ ...x, date: String(x.date || "").replace(/^'/, "").trim() }));
-            }
-            saveExtraCache();
-            renderAllReports();
-            if (badge) badge.textContent = "ExtraProduction Live";
-            showToast("Saved to ExtraProduction tab!");
-          } else {
-            if (badge) badge.textContent = "Save Error";
-            showToast("Sheet Error: " + (r?.message || "Unknown action"));
-          }
-        })
-        .catch(() => {
-          if (badge) badge.textContent = "Offline / Retry";
-          showToast("Saved locally (Google Sheet unreachable)");
-        });
+      showToast("Saving extra production...");
+      sendPendingExtra(rec);
     }
     function onEditExtraBuyerChange(keepStyle, keepColor) {
       const b = editExtraBuyer.value.trim().toLowerCase(), list = b ? state.styles.filter(s => String(s.buyer || "").trim().toLowerCase() === b) : state.styles;
@@ -1807,7 +1844,7 @@
       let swReloaded = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (swReloaded) return; swReloaded = true; location.reload(); });
     }
-    const APP_VERSION = 10;
+    const APP_VERSION = 11;
     async function checkAppVersion() {
       try {
         const r = await fetch("./version.json?_t=" + Date.now(), { cache: "no-store" });
